@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>सब्जेक्टिव VVI | NS Study Academy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#f8fafc;font-family:system-ui,'Noto Sans Devanagari',sans-serif;line-height:1.7}header{padding:16px;background:#121e31;border-bottom:1px solid #34445e}a{color:#facc15;text-decoration:none}main{max-width:850px;margin:auto;padding:16px}.card{background:#17243a;border:1px solid #34445e;border-radius:14px;padding:15px;margin:13px 0}.muted{color:#b7c3d4;font-size:13px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.tabs button,button{border:1px solid #475569;background:#1d2b43;color:white;border-radius:9px;padding:10px;cursor:pointer;font:inherit}.tabs button.active,.print{background:#facc15;color:#171717;font-weight:700}.qa{border-bottom:1px solid #34445e;padding:12px 0}.q{font-weight:800;color:#fde68a}.ans{white-space:pre-line}.warn{background:#101827;border-left:3px solid #facc15;padding:12px;border-radius:8px}.tag{font-size:12px;color:#86efac}
+</style></head><body><header><a href="./">← NS Study Academy</a><h1>✍️ सब्जेक्टिव VVI प्रश्न-उत्तर</h1><div class="muted">कक्षा 12 • बिहार बोर्ड परीक्षा 2027</div></header><main>
+<div class="warn"><b>जरूरी:</b> यह शुरुआती अध्ययन-सामग्री है, संपूर्ण प्रश्न-संग्रह या आधिकारिक/Verified PYQ नहीं। उत्तरों को अपनी निर्धारित बिहार बोर्ड पाठ्यपुस्तक और नवीनतम पाठ्यक्रम से मिलाएँ।</div>
+<div class="tabs" id="tabs"></div><div id="content"></div><button class="print" onclick="window.print()">प्रिंट / PDF सेव करें</button>
+</main><script>
+const data={
+Physics:{label:'भौतिक विज्ञान',items:[
+['वैद्युत आवेश तथा क्षेत्र','कूलॉम का नियम लिखिए।','दो स्थिर बिंदु आवेशों के बीच लगने वाला वैद्युत बल उनके आवेशों के गुणनफल के समानुपाती तथा उनके बीच की दूरी के वर्ग के व्युत्क्रमानुपाती होता है। निर्वात में F = (1/4πε₀) × |q₁q₂|/r²।'],
+['स्थिरवैद्युत विभव तथा धारिता','विद्युत विभव की परिभाषा एवं SI मात्रक लिखिए।','किसी बिंदु पर विद्युत विभव, अनंत से उस बिंदु तक इकाई धन परीक्षण आवेश को धीरे-धीरे लाने में किए गए कार्य के बराबर होता है। SI मात्रक वोल्ट (V) है।'],
+['विद्युत धारा','ओम का नियम लिखिए।','ताप और अन्य भौतिक अवस्थाएँ स्थिर रहने पर चालक के सिरों के बीच विभवांतर उसमें प्रवाहित धारा के समानुपाती होता है। V = IR।'],
+['गतिमान आवेश और चुंबकत्व','लॉरेंज बल क्या है?','विद्युत तथा चुंबकीय क्षेत्र में गतिमान आवेश पर लगने वाला कुल बल F = q(E + v × B) होता है। केवल चुंबकीय बल का परिमाण qvB sinθ है।'],
+['चुंबकत्व एवं द्रव्य','चुंबकीय क्षेत्र रेखाओं के दो गुण लिखिए।','चुंबकीय क्षेत्र रेखाएँ बंद वक्र होती हैं। किसी बिंदु पर स्पर्शरेखा क्षेत्र की दिशा बताती है तथा दो क्षेत्र रेखाएँ कभी एक-दूसरे को नहीं काटतीं।'],
+['वैद्युतचुंबकीय प्रेरण','फैराडे के विद्युतचुंबकीय प्रेरण के नियम का कथन लिखिए।','किसी परिपथ से संबद्ध चुंबकीय फ्लक्स में परिवर्तन होने पर उसमें प्रेरित विद्युत वाहक बल उत्पन्न होता है। ε = −dΦB/dt; ऋण चिह्न लेंज के नियम को दर्शाता है।'],
+['प्रत्यावर्ती धारा','प्रत्यावर्ती धारा का RMS मान क्या है?','प्रत्यावर्ती धारा का वह स्थिर धारा मान जो समान प्रतिरोध में समान समय में उतनी ही ऊष्मा उत्पन्न करे, RMS मान कहलाता है। साइन तरंग के लिए Irms = I₀/√2।'],
+['वैद्युतचुंबकीय तरंगें','विद्युतचुंबकीय तरंगों के दो गुण लिखिए।','ये अनुप्रस्थ तरंगें हैं और निर्वात में प्रकाश की चाल से चलती हैं। इनके संचरण के लिए भौतिक माध्यम आवश्यक नहीं होता।'],
+['किरण प्रकाशिकी एवं प्रकाशिक यंत्र','लेंस की शक्ति की परिभाषा एवं मात्रक लिखिए।','लेंस की फोकस दूरी के मीटर में व्युत्क्रम को उसकी शक्ति कहते हैं। P = 1/f। SI मात्रक डायोप्टर (D) है।'],
+['तरंग प्रकाशिकी','व्यतिकरण क्या है?','सुसंगत प्रकाश तरंगों के अध्यारोपण से कुछ स्थानों पर तीव्रता बढ़ना और कुछ स्थानों पर घटना व्यतिकरण कहलाता है।'],
+['विकिरण तथा द्रव्य की द्वैत प्रकृति','फोटोइलेक्ट्रिक प्रभाव क्या है?','उपयुक्त आवृत्ति का प्रकाश किसी धातु की सतह पर पड़ने से इलेक्ट्रॉनों का उत्सर्जन होता है। इसे प्रकाश-विद्युत प्रभाव कहते हैं।'],
+['परमाणु','बोर के परमाणु मॉडल की एक मुख्य परिकल्पना लिखिए।','इलेक्ट्रॉन परमाणु में कुछ निश्चित स्थिर कक्षाओं में घूमते हैं और इन कक्षाओं में रहते हुए ऊर्जा का विकिरण नहीं करते।'],
+['नाभिक','द्रव्यमान क्षति से क्या तात्पर्य है?','नाभिक के सभी स्वतंत्र न्यूक्लिऑनों के द्रव्यमानों के योग और नाभिक के वास्तविक द्रव्यमान का अंतर द्रव्यमान क्षति कहलाता है।'],
+['अर्धचालक इलेक्ट्रॉनिकी','p-प्रकार अर्धचालक कैसे बनाया जाता है?','शुद्ध सिलिकॉन या जर्मेनियम में त्रिसंयोजी अशुद्धि मिलाने से p-प्रकार अर्धचालक बनता है। इसमें होल बहुसंख्यक आवेश वाहक होते हैं।']
+]},
+Chemistry:{label:'रसायन विज्ञान',items:[
+['ठोस अवस्था','क्रिस्टलीय और अमोर्फ ठोस में दो अंतर लिखिए।','क्रिस्टलीय ठोस में कणों की नियमित दीर्घ-परासी व्यवस्था होती है और निश्चित गलनांक होता है। अमोर्फ ठोस में नियमित दीर्घ-परासी व्यवस्था नहीं होती तथा वे एक ताप-परास में नरम होते हैं।'],
+['विलयन','मोलरता की परिभाषा एवं सूत्र लिखिए।','एक लीटर विलयन में उपस्थित विलेय के मोलों की संख्या मोलरता कहलाती है। M = विलेय के मोल / विलयन का आयतन (लीटर)।'],
+['वैद्युत रसायन','फैराडे का प्रथम नियम लिखिए।','इलेक्ट्रोलाइट में प्रवाहित विद्युत की मात्रा के समानुपाती इलेक्ट्रोड पर मुक्त या निक्षेपित पदार्थ का द्रव्यमान होता है। m ∝ Q।'],
+['रासायनिक बलगतिकी','अभिक्रिया की दर की परिभाषा लिखिए।','किसी अभिकारक या उत्पाद की सांद्रता में प्रति इकाई समय होने वाला परिवर्तन अभिक्रिया की दर कहलाता है।'],
+['पृष्ठ रसायन','अधिशोषण क्या है?','किसी पदार्थ के कणों का दूसरे पदार्थ की सतह पर एकत्र होना अधिशोषण कहलाता है। यह पृष्ठीय घटना है।'],
+['तत्वों के निष्कर्षण के सिद्धांत एवं प्रक्रम','धातुकर्म से क्या तात्पर्य है?','अयस्क से धातु का निष्कर्षण तथा उसे शुद्ध करने की प्रक्रियाओं के समूह को धातुकर्म कहते हैं।'],
+['p-ब्लॉक तत्व','हैलोजन किस समूह के तत्व हैं?','आधुनिक आवर्त सारणी के समूह 17 के तत्व हैलोजन कहलाते हैं। इनके बाह्यतम कोश में सात इलेक्ट्रॉन होते हैं।'],
+['d एवं f-ब्लॉक तत्व','संक्रमण तत्व किसे कहते हैं?','वे तत्व जिनके परमाणु या सामान्य आयन में d-उपकक्षा आंशिक रूप से भरी होती है, संक्रमण तत्व कहलाते हैं।'],
+['उपसहसंयोजन यौगिक','लिगैंड किसे कहते हैं?','केंद्रीय धातु परमाणु या आयन को इलेक्ट्रॉन युग्म देकर उपसहसंयोजन बंध बनाने वाले आयन या अणु लिगैंड कहलाते हैं।'],
+['हैलोऐल्केन तथा हैलोऐरीन','न्यूक्लियोफाइल किसे कहते हैं?','इलेक्ट्रॉन-समृद्ध आयन या अणु जो इलेक्ट्रॉन युग्म देकर नया सहसंयोजक बंध बनाता है, न्यूक्लियोफाइल कहलाता है।'],
+['ऐल्कोहॉल, फिनॉल एवं ईथर','फिनॉल, ऐल्कोहॉल से अधिक अम्लीय क्यों है?','फिनॉल से H⁺ निकलने पर बना फिनॉक्साइड आयन अनुनाद द्वारा स्थिर होता है। ऐल्कॉक्साइड आयन में ऐसी अनुनादी स्थिरता नहीं होती।'],
+['ऐल्डिहाइड, कीटोन एवं कार्बोक्सिलिक अम्ल','कार्बोक्सिलिक अम्ल का क्रियात्मक समूह लिखिए।','कार्बोक्सिलिक अम्ल का क्रियात्मक समूह –COOH है। उदाहरण: एथेनोइक अम्ल CH₃COOH।'],
+['ऐमीन','ऐमीन को अमोनिया का व्युत्पन्न क्यों कहते हैं?','ऐमीन में अमोनिया के एक, दो या तीन हाइड्रोजन परमाणु ऐल्किल या ऐरिल समूहों से प्रतिस्थापित होते हैं।'],
+['जैव-अणु','प्रोटीन के निर्माण खंड क्या हैं?','प्रोटीन अमीनो अम्लों के बहुलक हैं। अमीनो अम्ल पेप्टाइड बंध द्वारा जुड़ते हैं।']
+]},
+Biology:{label:'जीव विज्ञान',items:[
+['जीवों में जनन','अलैंगिक जनन की परिभाषा लिखिए।','जिस जनन में एक ही जनक भाग लेता है और युग्मकों का निर्माण तथा निषेचन नहीं होता, उसे अलैंगिक जनन कहते हैं।'],
+['पुष्पी पादपों में लैंगिक जनन','परागण क्या है?','परागकोष से परागकणों का उसी पुष्प या उसी जाति के दूसरे पुष्प के वर्तिकाग्र तक पहुँचना परागण कहलाता है।'],
+['मानव जनन','मानव में निषेचन कहाँ होता है?','मानव में निषेचन सामान्यतः अंडवाहिनी के एम्पुलरी-इस्थमिक संधि क्षेत्र में होता है।'],
+['जनन स्वास्थ्य','जनन स्वास्थ्य का अर्थ लिखिए।','जनन के सभी पहलुओं में शारीरिक, भावनात्मक, व्यवहारिक और सामाजिक रूप से स्वस्थ होना जनन स्वास्थ्य कहलाता है।'],
+['वंशागति तथा विविधता के सिद्धांत','मेंडल का पृथक्करण नियम लिखिए।','युग्मक निर्माण के समय किसी लक्षण के दोनों कारक एक-दूसरे से अलग हो जाते हैं और प्रत्येक युग्मक में केवल एक कारक जाता है।'],
+['वंशागति का आणविक आधार','DNA का पूरा नाम और एक कार्य लिखिए।','DNA का पूरा नाम डीऑक्सीराइबोन्यूक्लिक अम्ल है। यह आनुवंशिक सूचना का संग्रह और पीढ़ी-दर-पीढ़ी संचरण करता है।'],
+['विकास','प्राकृतिक वरण क्या है?','पर्यावरण के अनुकूल वंशानुगत लक्षण वाले जीवों के जीवित रहने और प्रजनन की संभावना अधिक होती है। इस प्रक्रिया को प्राकृतिक वरण कहते हैं।'],
+['मानव स्वास्थ्य तथा रोग','प्रतिरक्षा क्या है?','रोगजनकों और बाहरी हानिकारक पदार्थों से शरीर की रक्षा करने की क्षमता प्रतिरक्षा कहलाती है।'],
+['खाद्य उत्पादन में वृद्धि की कार्यनीतियाँ','पादप प्रजनन का एक उद्देश्य लिखिए।','अधिक उपज, रोग-प्रतिरोध, बेहतर गुणवत्ता और प्रतिकूल परिस्थितियों को सहने वाली नई फसल किस्में विकसित करना पादप प्रजनन के उद्देश्य हैं।'],
+['मानव कल्याण में सूक्ष्मजीव','दही बनाने में कौन-सा सूक्ष्मजीव सहायक है?','लैक्टोबैसिलस जैसे लैक्टिक अम्ल बैक्टीरिया दूध के लैक्टोज को लैक्टिक अम्ल में बदलते हैं, जिससे दही बनता है।'],
+['जैव प्रौद्योगिकी: सिद्धांत एवं प्रक्रम','PCR का उपयोग क्या है?','PCR तकनीक द्वारा किसी विशिष्ट DNA खंड की अनेक प्रतियाँ प्रयोगशाला में बनाई जाती हैं।'],
+['जैव प्रौद्योगिकी एवं उसके उपयोग','Bt कपास क्या है?','Bt कपास एक आनुवंशिक रूप से रूपांतरित कपास है जिसमें Bacillus thuringiensis से प्राप्त जीन की सहायता से कुछ कीटों के विरुद्ध प्रतिरोध विकसित किया जाता है।'],
+['जीव और समष्टियाँ','जनसंख्या घनत्व क्या है?','किसी निश्चित क्षेत्र या आयतन में किसी जाति के व्यक्तियों की संख्या जनसंख्या घनत्व कहलाती है।'],
+['पारितंत्र','खाद्य शृंखला क्या है?','पारितंत्र में जीवों के बीच भोजन और ऊर्जा के स्थानांतरण का क्रम खाद्य शृंखला कहलाता है।'],
+['जैव विविधता एवं संरक्षण','जैव विविधता का अर्थ लिखिए।','किसी क्षेत्र में पाए जाने वाले जीवों, उनकी आनुवंशिक विविधता और पारितंत्रों की विविधता को जैव विविधता कहते हैं।']
+]},
+Mathematics:{label:'गणित',items:[
+['संबंध एवं फलन','एकैकी फलन किसे कहते हैं?','यदि प्रांत के अलग-अलग अवयवों के प्रतिबिंब सह-प्रांत में अलग-अलग हों, तो फलन एकैकी कहलाता है।'],
+['प्रतिलोम त्रिकोणमितीय फलन','sin⁻¹x का मुख्य मान परिसर लिखिए।','sin⁻¹x का मुख्य मान परिसर [−π/2, π/2] है तथा इसका प्रांत [−1,1] है।'],
+['आव्यूह','आव्यूह का क्रम क्या होता है?','किसी आव्यूह में पंक्तियों की संख्या m और स्तंभों की संख्या n हो, तो उसका क्रम m × n कहलाता है।'],
+['सारणिक','सारणिक का मान |a b; c d| के लिए लिखिए।','द्वितीय कोटि सारणिक का मान ad − bc होता है।'],
+['सांतत्य तथा अवकलनीयता','किसी बिंदु पर फलन के सतत होने की शर्त लिखिए।','x=a पर f सतत है यदि lim(x→a) f(x) = f(a), अर्थात बायाँ और दायाँ सीमा मान तथा फलन का मान समान हों।'],
+['अवकलज के अनुप्रयोग','अवकलज का ज्यामितीय अर्थ क्या है?','किसी वक्र पर दिए गए बिंदु पर अवकलज उस बिंदु पर खींची गई स्पर्शरेखा की ढाल बताता है।'],
+['समाकलन','अवकलन और समाकलन में संबंध लिखिए।','समाकलन अवकलन की प्रतिलोम प्रक्रिया है। यदि F′(x)=f(x), तो ∫f(x)dx=F(x)+C।'],
+['समाकलनों के अनुप्रयोग','वक्र के नीचे क्षेत्रफल निकालने का सामान्य सूत्र लिखिए।','यदि y=f(x) और f(x) धनात्मक है, तो x=a से x=b तक क्षेत्रफल A=∫ₐᵇ f(x) dx होता है।'],
+['अवकल समीकरण','अवकल समीकरण की कोटि किसे कहते हैं?','अवकल समीकरण में उपस्थित उच्चतम कोटि के अवकलज की कोटि, उस समीकरण की कोटि कहलाती है।'],
+['सदिश बीजगणित','दो सदिशों का अदिश गुणनफल लिखिए।','यदि सदिश a और b के बीच कोण θ है, तो a·b = |a||b|cosθ। इसका परिणाम एक अदिश राशि है।'],
+['त्रिविमीय ज्यामिति','दिशा अनुपात क्या हैं?','किसी रेखा के समानांतर सदिश के घटक उस रेखा के दिशा अनुपात कहलाते हैं।'],
+['रैखिक प्रोग्रामन','रैखिक प्रोग्रामन का उद्देश्य फलन क्या है?','वह रैखिक फलन जिसे दी गई बाधाओं के अंतर्गत अधिकतम या न्यूनतम करना हो, उद्देश्य फलन कहलाता है।'],
+['प्रायिकता','सशर्त प्रायिकता का सूत्र लिखिए।','यदि P(B) शून्य नहीं है, तो P(A|B)=P(A∩B)/P(B)।']
+]},
+Hindi:{label:'हिंदी',items:[
+['बातचीत','“बातचीत” पाठ का मुख्य उद्देश्य लिखिए।','बालकृष्ण भट्ट के इस पाठ में बातचीत के महत्व को बताया गया है। बातचीत से विचारों का आदान-प्रदान होता है और व्यक्ति का सामाजिक तथा बौद्धिक विकास होता है।'],
+['उसने कहा था','“उसने कहा था” कहानी का केंद्रीय भाव लिखिए।','चंद्रधर शर्मा गुलेरी की कहानी प्रेम, वचन-पालन, कर्तव्य और त्याग की भावना को प्रस्तुत करती है। लहना सिंह का चरित्र वचन के प्रति निष्ठा दिखाता है।'],
+['संपूर्ण क्रांति','संपूर्ण क्रांति से क्या आशय है?','संपूर्ण क्रांति का आशय समाज और व्यवस्था में व्यापक परिवर्तन से है। इसमें राजनीतिक, सामाजिक, आर्थिक, शैक्षिक और नैतिक सुधार शामिल हैं।'],
+['अर्धनारीश्वर','“अर्धनारीश्वर” शीर्षक का आशय लिखिए।','यह शीर्षक स्त्री और पुरुष के पूरक तथा समान महत्व को दर्शाता है। समाज के संतुलित विकास के लिए दोनों का सम्मान आवश्यक है।'],
+['रोज','“रोज” पाठ में किस जीवन-स्थिति का चित्रण है?','पाठ में रोजमर्रा के जीवन की एकरसता, घरेलू दिनचर्या और मानवीय संबंधों की जटिलता का चित्रण मिलता है। उत्तर लिखते समय पाठ के प्रसंग जोड़ें।'],
+['एक लेख और एक पत्र','लेख और पत्र में एक अंतर लिखिए।','लेख किसी विषय पर व्यवस्थित विचार और जानकारी प्रस्तुत करता है, जबकि पत्र किसी व्यक्ति या संस्था को संबोधित लिखित संदेश होता है।'],
+['ओ सदानीरा','“ओ सदानीरा” में नदी का महत्व स्पष्ट कीजिए।','नदी प्रकृति, जीवन, संस्कृति और सभ्यता का आधार है। पाठ में नदी के माध्यम से पर्यावरण और मानवीय जीवन के संबंध को समझाया गया है।'],
+['सिपाही की माँ','“सिपाही की माँ” का प्रमुख भाव लिखिए।','इस रचना में युद्ध के कारण परिवार पर पड़ने वाले प्रभाव, माँ की चिंता और मानवीय संवेदना को उभारा गया है।'],
+['प्रगीत और समाज','प्रगीत की एक विशेषता लिखिए।','प्रगीत में कवि के निजी भावों और अनुभूतियों की संक्षिप्त, संगीतात्मक तथा प्रभावशाली अभिव्यक्ति होती है।'],
+['जूठन','“जूठन” शीर्षक का सामाजिक संकेत क्या है?','शीर्षक जातिगत भेदभाव, सामाजिक अपमान और असमानता की कठोर वास्तविकता की ओर संकेत करता है।'],
+['हँसते हुए मेरा अकेलापन','शीर्षक में कौन-सा विरोधाभास है?','“हँसते हुए” और “अकेलापन” साथ आकर बाहरी व्यवहार और भीतर की भावनात्मक स्थिति के अंतर को प्रकट करते हैं।'],
+['पुत्र-वियोग','“पुत्र-वियोग” का प्रमुख रस/भाव क्या है?','इस रचना का प्रमुख भाव करुणा और पुत्र से बिछुड़ने का दुख है।'],
+['उषा','“उषा” कविता में किस समय का चित्रण है?','कविता में भोर के समय आकाश और प्रकृति के बदलते रंगों का चित्रात्मक वर्णन है।'],
+['जन-जन का चेहरा एक','शीर्षक का मूल संदेश लिखिए।','शीर्षक मानव समानता, एकता और साझा मानवीय पहचान का संदेश देता है।'],
+['अधिनायक','“अधिनायक” कविता में किस पर व्यंग्य है?','कविता सत्ता, व्यक्तिपूजा और शासक के महिमामंडन की प्रवृत्ति पर व्यंग्य करती है।'],
+['प्यारे नन्हें बेटे को','कविता में किसे संबोधित किया गया है?','कविता में नन्हें बेटे को संबोधित करके उसके भविष्य और जीवन के प्रति भाव व्यक्त किए गए हैं।'],
+['हार-जीत','“हार-जीत” से क्या जीवन-संदेश मिलता है?','जीवन में हार और जीत दोनों अनुभव महत्वपूर्ण हैं। मनुष्य को परिणाम से सीखकर निरंतर प्रयास करते रहना चाहिए।'],
+['गाँव का घर','“गाँव का घर” में किसका चित्रण प्रमुख है?','रचना में गाँव, घर, स्मृतियों और ग्रामीण जीवन से जुड़े आत्मीय संबंधों का चित्रण प्रमुख है।']
+]},
+English:{label:'अंग्रेज़ी',items:[
+['The Last Lesson','Why was the last lesson important to Franz?','It made Franz realize the value of his language and education. He regretted neglecting his lessons and understood how deeply language is connected with identity and freedom.'],
+['Lost Spring','What does “Lost Spring” describe?','Anees Jung presents the lost childhood of poor children who are forced into labour. The chapter draws attention to poverty, exploitation and the denial of education.'],
+['Deep Water','How did Douglas overcome his fear of water?','Douglas faced his fear through systematic training, practice and determination. His experience shows that courage and persistent effort can help a person overcome fear.'],
+['The Rattrap','What changed the peddler’s attitude?','The kindness and trust shown by Edla Willmansson touched the peddler. Her compassion encouraged him to leave dishonesty behind and act with dignity.'],
+['Indigo','Why did Gandhi go to Champaran?','Gandhi went to Champaran to investigate the exploitation of indigo sharecroppers and help them secure justice. The episode demonstrated the power of truth and non-violent resistance.'],
+['Poets and Pancakes','What does the chapter reveal about Gemini Studios?','Asokamitran gives a humorous account of life at Gemini Studios, its people, hierarchy and working culture. It also comments on the world of films.'],
+['The Interview','Why do some people dislike interviews?','Some people feel interviews invade privacy or present an incomplete image of a person. Others consider them an important source of information and public understanding.'],
+['Going Places','Why does Sophie create fantasies?','Sophie dreams of an exciting future beyond her ordinary life. Her fantasies show her youthful imagination and her desire to escape social and economic limitations.'],
+['My Mother at Sixty-Six','What fear does the poet experience?','The poet feels the fear of losing her ageing mother. She notices her mother’s tired appearance and tries to hide her anxiety with a hopeful smile.'],
+['Keeping Quiet','What does Pablo Neruda ask people to do?','The poet asks people to pause, remain still for a moment and reflect. This silence may encourage understanding, peace and respect for nature.'],
+['A Thing of Beauty','How is a thing of beauty a joy forever?','A beautiful thing gives lasting happiness and comfort. Its memory continues to inspire people and helps them rise above sadness and despair.'],
+['A Roadside Stand','What do the roadside people want?','The rural people hope that passing city travellers will stop and buy their goods. They want a fair chance to improve their difficult economic condition.'],
+['Aunt Jennifer’s Tigers','What do the tigers symbolize?','The fearless tigers symbolize freedom, confidence and strength, contrasting with Aunt Jennifer’s restricted and burdened life.'],
+['The Third Level','What is the third level?','The third level is presented as an imaginary extra level at Grand Central Station. It represents Charley’s desire to escape the stress of modern life.'],
+['The Tiger King','What is the central theme of the story?','The story satirizes pride, misuse of power and the foolish attempt to control fate. The king’s obsession with hunting tigers leads to irony.'],
+['Journey to the End of the Earth','Why is Antarctica important?','Antarctica preserves clues about Earth’s past climate and helps scientists understand environmental change. It reminds humanity of the need to protect the planet.'],
+['The Enemy','What conflict does Dr Sadao face?','Dr Sadao faces a conflict between his duty as a doctor and his responsibility to his country during wartime. His decision highlights humanity and compassion.'],
+['On the Face of It','What does Mr Lamb teach Derry?','Mr Lamb encourages Derry to look beyond appearance, interact with the world and value life. He helps Derry develop confidence and a positive outlook.'],
+['Memories of Childhood','What common issue appears in both accounts?','Both accounts describe discrimination and humiliation based on social identity. They show the importance of dignity, education and resistance to injustice.'],
+['Reading, Writing & Grammar','Change into passive voice: “The teacher praised the student.”','The student was praised by the teacher. In the simple past passive, use was/were + past participle.']
+]}
+};
+const names=Object.keys(data);let active=names[0];
+function render(){document.getElementById('tabs').innerHTML=names.map(n=>'<button class="'+(n===active?'active':'')+'" onclick="active=\''+n+'\';render()">'+n+'</button>').join('');const d=data[active];document.getElementById('content').innerHTML='<div class="card"><span class="tag">प्रारंभिक अध्यायवार सेट</span><h2>'+d.label+'</h2><p class="muted">'+d.items.length+' प्रश्न-उत्तर • प्रत्येक उत्तर को साफ लिखावट में अभ्यास करें।</p>'+d.items.map((x,i)=>'<div class="qa"><div class="q">प्रश्न '+(i+1)+': '+x[1]+'</div><div class="ans"><b>उत्तर:</b> '+x[2]+'</div></div>').join('')+'</div>'}
+render();
+</script></body></html>
