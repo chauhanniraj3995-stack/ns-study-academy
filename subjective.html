@@ -115,8 +115,8 @@ English:{label:'अंग्रेज़ी',items:[
 ]}
 };
 const names=Object.keys(data);let active=names[0],selectedChapter='*';
-function render(){
- document.getElementById('tabs').innerHTML=names.map(n=>'<button class="'+(n===active?'active':'')+'" onclick="active=\\''+n+'\\';selectedChapter=\\'*\\';render()">'+n+'</button>').join('');
+function chooseSubject(n){active=n;selectedChapter="*";render();}\nfunction render(){
+ document.getElementById('tabs').innerHTML=names.map(n=>'<button class="'+(n===active?'active':'')+'" data-subject="'+n+'" onclick="chooseSubject(this.dataset.subject)">'+n+'</button>').join('');
  const d=data[active],chapters=[...new Set(d.items.map(x=>x[0]))];
  const shown=selectedChapter==='*'?d.items:d.items.filter(x=>x[0]===selectedChapter);
  document.getElementById('content').innerHTML='<div class="card"><span class="tag">प्रारंभिक अध्यायवार सेट</span><h2>'+d.label+'</h2><p class="muted">'+shown.length+' / '+d.items.length+' प्रश्न-उत्तर • अध्याय चुनकर अभ्यास करें।</p><label for="chapterFilter">अध्याय चुनें</label><select class="filter" id="chapterFilter" onchange="selectedChapter=this.value;render()"><option value="*">सभी अध्याय</option>'+chapters.map(c=>'<option value="'+c+'" '+(selectedChapter===c?'selected':'')+'>'+c+'</option>').join('')+'</select>'+shown.map((x,i)=>'<div class="qa"><div class="q">प्रश्न '+(i+1)+': '+x[1]+'</div><div class="ans"><b>उत्तर:</b> '+x[2]+'</div></div>').join('')+'</div>';
