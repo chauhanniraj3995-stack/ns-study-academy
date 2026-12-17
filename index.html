@@ -52,7 +52,7 @@ const bank=[
 {subject:'Biology',chapter:13,q:'पारितंत्र में ऊर्जा प्रवाह सामान्यतः कैसा होता है?',o:['एकदिशीय','चक्रीय','दोनों दिशाओं में समान','रुक-रुककर'],a:0,e:'ऊर्जा उत्पादकों से उपभोक्ताओं और अपघटकों की ओर एकदिशीय बहती है।'},
 {subject:'Mathematics',chapter:2,q:'किसी आव्यूह का क्रम m×n बताता है?',o:['पंक्तियाँ और स्तंभ','केवल सारणिक','केवल अवयवों का योग','केवल विकर्ण'],a:0,e:'m पंक्तियाँ और n स्तंभ होने पर क्रम m×n होता है।'},
 {subject:'Mathematics',chapter:2,q:'दो आव्यूहों का योग कब संभव है?',o:['जब क्रम समान हो','हर स्थिति में','जब सारणिक शून्य हो','जब दोनों विकर्ण हों'],a:0,e:'आव्यूह जोड़ने के लिए दोनों का क्रम समान होना चाहिए।'},
-{subject:'Mathematics',chapter:3,q:'यदि |A|=0 हो, तो वर्ग आव्यूह A कहलाता है?',o:['एकवचन','अव्युत्क्रमणीय नहीं','इकाई','तिर्यक'],a:0,e:'शून्य सारणिक वाला वर्ग आव्यूह एकवचन (singular) होता है।'},
+{subject:'Mathematics',chapter:3,q:'यदि |A|=0 हो, तो वर्ग आव्यूह A कहलाता है?',o:['एकवचन','व्युत्क्रमणीय','इकाई','तिर्यक'],a:0,e:'शून्य सारणिक वाला वर्ग आव्यूह एकवचन (singular) होता है।'},
 {subject:'Mathematics',chapter:4,q:'d/dx (xⁿ) का मान है?',o:['nxⁿ⁻¹','xⁿ⁺¹','n/x','xⁿ'],a:0,e:'घातांक नियम के अनुसार अवकलज nxⁿ⁻¹ है।'},
 {subject:'Mathematics',chapter:6,q:'∫1 dx का मान है?',o:['x+C','1+C','0','x²+C'],a:0,e:'1 का अनिश्चित समाकल x+C है।'},
 {subject:'Mathematics',chapter:8,q:'अवकल समीकरण की कोटि किससे तय होती है?',o:['उच्चतम अवकलज','चर की संख्या','स्थिरांक','गुणांक'],a:0,e:'उच्चतम क्रम के अवकलज की कोटि ही अवकल समीकरण की कोटि है।'},
@@ -67,16 +67,16 @@ const bank=[
 {subject:'Hindi',chapter:17,q:'“गाँव का घर” कविता के कवि हैं?',o:['ज्ञानेन्द्रपति','त्रिलोचन','नागार्जुन','केदारनाथ सिंह'],a:0,e:'“गाँव का घर” ज्ञानेन्द्रपति की कविता है।'},
 {subject:'Hindi',chapter:-1,q:'भाषा की सबसे छोटी लिखित इकाई क्या कहलाती है?',o:['वर्ण','वाक्य','अनुच्छेद','पैराग्राफ'],a:0,e:'लिखित भाषा की मूल इकाई वर्ण/अक्षर है।'},
 {subject:'Hindi',chapter:-1,q:'जिस समास में तीसरा अर्थ प्रधान हो, वह है?',o:['बहुव्रीहि','द्वंद्व','अव्ययीभाव','तत्पुरुष'],a:0,e:'बहुव्रीहि समास में समस्त पद किसी अन्य व्यक्ति/वस्तु का बोध कराता है।'},
-{subject:'Hindi',chapter:9,q:'औपचारिक पत्र में विषय कहाँ लिखा जाता है?',o:['संबोधन से पहले','हस्ताक्षर के बाद','पते से पहले','अंत में'],a:0,e:'औपचारिक पत्र में प्राप्तकर्ता के पते के बाद विषय लिखा जाता है।'},
+{subject:'Hindi',chapter:-1,q:'औपचारिक पत्र में विषय कहाँ लिखा जाता है?',o:['संबोधन से पहले','हस्ताक्षर के बाद','पते से पहले','अंत में'],a:0,e:'औपचारिक पत्र में प्राप्तकर्ता के पते के बाद विषय लिखा जाता है।'},
 {subject:'English',chapter:1,q:'Who wrote “Lost Spring”?',o:['Anees Jung','Alphonse Daudet','Kamala Das','John Keats'],a:0,e:'“Lost Spring” is written by Anees Jung.'},
 {subject:'English',chapter:2,q:'Who is the narrator of “Deep Water”?',o:['William O. Douglas','M. Hamel','Charley','Gandhi'],a:0,e:'William O. Douglas narrates “Deep Water”.'},
 {subject:'English',chapter:3,q:'Who wrote “The Rattrap”?',o:['Selma Lagerlöf','Anees Jung','John Keats','Robert Frost'],a:0,e:'“The Rattrap” was written by Selma Lagerlöf.'},
 {subject:'English',chapter:4,q:'“Indigo” is written by whom?',o:['Louis Fischer','Anees Jung','Pearl S. Buck','Susan Hill'],a:0,e:'Louis Fischer wrote “Indigo”.'},
-{subject:'English',chapter:5,q:'Who wrote “My Mother at Sixty-Six”?',o:['Kamala Das','Pablo Neruda','John Keats','Robert Frost'],a:0,e:'Kamala Das is the poet.'},
-{subject:'English',chapter:6,q:'“Keeping Quiet” is written by:',o:['Pablo Neruda','John Keats','Robert Frost','Kamala Das'],a:0,e:'Pablo Neruda wrote “Keeping Quiet”.'},
-{subject:'English',chapter:7,q:'Who wrote “A Thing of Beauty”?',o:['John Keats','Robert Frost','Kamala Das','Pablo Neruda'],a:0,e:'John Keats wrote the poem.'},
-{subject:'English',chapter:8,q:'“A Roadside Stand” is written by:',o:['Robert Frost','John Keats','Pablo Neruda','Adrienne Rich'],a:0,e:'Robert Frost wrote “A Roadside Stand”.'},
-{subject:'English',chapter:9,q:'Who wrote “The Tiger King”?',o:['Kalki','Jack Finney','Susan Hill','Anees Jung'],a:0,e:'“The Tiger King” is written by Kalki.'}
+{subject:'English',chapter:8,q:'Who wrote “My Mother at Sixty-Six”?',o:['Kamala Das','Pablo Neruda','John Keats','Robert Frost'],a:0,e:'Kamala Das is the poet.'},
+{subject:'English',chapter:9,q:'“Keeping Quiet” is written by:',o:['Pablo Neruda','John Keats','Robert Frost','Kamala Das'],a:0,e:'Pablo Neruda wrote “Keeping Quiet”.'},
+{subject:'English',chapter:10,q:'Who wrote “A Thing of Beauty”?',o:['John Keats','Robert Frost','Kamala Das','Pablo Neruda'],a:0,e:'John Keats wrote the poem.'},
+{subject:'English',chapter:11,q:'“A Roadside Stand” is written by:',o:['Robert Frost','John Keats','Pablo Neruda','Adrienne Rich'],a:0,e:'Robert Frost wrote “A Roadside Stand”.'},
+{subject:'English',chapter:14,q:'Who wrote “The Tiger King”?',o:['Kalki','Jack Finney','Susan Hill','Anees Jung'],a:0,e:'“The Tiger King” is written by Kalki.'}
 
 ,{subject:'Physics',chapter:4,q:'डायामैग्नेटिक पदार्थ चुंबकीय क्षेत्र में सामान्यतः क्या करते हैं?',o:['कमजोर प्रतिकर्षित होते हैं','मजबूत आकर्षित होते हैं','हमेशा स्थायी चुंबक बनते हैं','कोई प्रभाव नहीं'],a:0,e:'डायामैग्नेटिक पदार्थ बाहरी चुंबकीय क्षेत्र से कमजोर प्रतिकर्षित होते हैं।'}
 ,{subject:'Physics',chapter:11,q:'बोर मॉडल में इलेक्ट्रॉन की कक्षा का कोणीय संवेग होता है?',o:['nh/2π','h/n','nh','शून्य'],a:0,e:'बोर के अनुसार mvr = nh/2π होता है।'}
