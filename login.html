@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>लॉगिन – NS Study Academy</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#17243a;--line:#34445e;--gold:#facc15;--muted:#b7c3d4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f8fafc;font-family:system-ui,'Noto Sans Devanagari',sans-serif;min-height:100vh;display:grid;place-items:center;padding:18px}
+main{width:min(100%,430px)}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 50px #0005}
+.brand{text-align:center;margin-bottom:20px}.brand img{width:70px;height:70px;border-radius:18px;object-fit:cover}.muted{color:var(--muted);font-size:14px;line-height:1.55}
+button,input{width:100%;padding:13px;border-radius:11px;font:inherit;margin-top:10px}
+button{cursor:pointer;border:1px solid var(--line);background:#22324d;color:white;font-weight:700}
+.primary{background:var(--gold);color:#171717;border:0}.google{background:#fff;color:#202124}
+input{background:#0d1728;color:white;border:1px solid var(--line)}
+#status{padding:11px;background:#101827;border-radius:10px;margin-top:14px;line-height:1.5;font-size:13px}
+.hidden{display:none}.divider{text-align:center;color:var(--muted);margin:14px}
+a{color:var(--gold)}small{color:var(--muted)}
+</style>
+</head>
+<body><main><div class="card">
+<div class="brand"><img src="./logo.jpg" onerror="this.src='./icon.svg'" alt="NS Study Academy logo"><h2>NS Study Academy</h2><div class="muted">पढ़ाई शुरू करने के लिए लॉगिन करें</div></div>
+<button id="google" class="google" type="button">Google से लॉगिन करें</button>
+<div class="divider">या मोबाइल नंबर से</div>
+<label for="phone">मोबाइल नंबर (भारत: +91)</label><input id="phone" type="tel" inputmode="tel" placeholder="+91XXXXXXXXXX" autocomplete="tel">
+<div id="recaptcha-container"></div>
+<button id="send" class="primary" type="button">OTP भेजें</button>
+<div id="otp-area" class="hidden"><label for="otp">SMS में आया OTP</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="6 अंकों का OTP"><button id="verify" class="primary" type="button">OTP सत्यापित करें</button></div>
+<div id="status" role="status">लॉगिन सेवा सेटअप की प्रतीक्षा में है।</div>
+<p class="muted"><small>लॉगिन करने पर आपकी Google/फोन पहचान Firebase Authentication से सत्यापित होगी। अपना OTP किसी से साझा न करें।</small></p>
+</div></main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="./firebase-config.js"></script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id),status=$('status');
+ const say=t=>status.textContent=t;
+ const cfg=window.NS_FIREBASE_CONFIG;
+ if(!cfg||!cfg.apiKey||cfg.apiKey==='PASTE_API_KEY_HERE'){
+   say('Firebase अभी कनेक्ट नहीं है। पहले Firebase प्रोजेक्ट बनाकर firebase-config.js में Web App की जानकारी डालनी होगी।');
+   $('google').disabled=$('send').disabled=true;return;
+ }
+ try{
+   firebase.initializeApp(cfg);
+   const auth=firebase.auth();
+   auth.onAuthStateChanged(user=>{
+     if(user){say('लॉगिन सफल। वेबसाइट खोल रहे हैं…');location.replace('./index.html');}
+   });
+   $('google').onclick=async()=>{
+     try{const p=new firebase.auth.GoogleAuthProvider();await auth.signInWithPopup(p);}
+     catch(e){say('Google लॉगिन नहीं हुआ: '+e.message);}
+   };
+   let verifier,confirmation;
+   $('send').onclick=async()=>{
+     const phone=$('phone').value.trim();
+     if(!/^\+[1-9]\d{7,14}$/.test(phone)){say('देश कोड सहित नंबर लिखें, जैसे +91XXXXXXXXXX');return;}
+     try{
+       verifier=new firebase.auth.RecaptchaVerifier('recaptcha-container',{size:'normal'},auth);
+       await verifier.render();
+       confirmation=await auth.signInWithPhoneNumber(phone,verifier);
+       $('otp-area').classList.remove('hidden');say('OTP भेज दिया गया है। SMS में आया OTP यहाँ डालें।');
+     }catch(e){say('OTP नहीं भेजा जा सका: '+e.message);if(verifier){try{verifier.clear()}catch(_){}}}
+   };
+   $('verify').onclick=async()=>{
+     try{if(!confirmation)throw new Error('पहले OTP मँगाएँ।');await confirmation.confirm($('otp').value.trim());}
+     catch(e){say('OTP सत्यापन नहीं हुआ: '+e.message);}
+   };
+ }catch(e){say('Firebase सेटअप में समस्या: '+e.message);}
+})();
+</script>
+</body></html>
