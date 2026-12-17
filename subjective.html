@@ -115,7 +115,8 @@ English:{label:'अंग्रेज़ी',items:[
 ]}
 };
 const names=Object.keys(data);let active=names[0],selectedChapter='*';
-function chooseSubject(n){active=n;selectedChapter="*";render();}\nfunction render(){
+function chooseSubject(n){active=n;selectedChapter="*";render();}
+function render(){
  document.getElementById('tabs').innerHTML=names.map(n=>'<button class="'+(n===active?'active':'')+'" data-subject="'+n+'" onclick="chooseSubject(this.dataset.subject)">'+n+'</button>').join('');
  const d=data[active],chapters=[...new Set(d.items.map(x=>x[0]))];
  const shown=selectedChapter==='*'?d.items:d.items.filter(x=>x[0]===selectedChapter);
