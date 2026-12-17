@@ -1,51 +1,158 @@
 <!doctype html>
-<html lang="hi">
-<head>
+<html lang="hi"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827"><title>टॉपर स्टाइल हैंडराइटिंग नोट्स | NS Study Academy</title>
+<meta name="theme-color" content="#101827">
+<title>हाथ से लिखे जैसे संपूर्ण अध्यायवार नोट्स | NS Study Academy</title>
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Kalam&display=swap");
 *{box-sizing:border-box}body{margin:0;background:#0b1220;color:#f8fafc;font-family:system-ui,'Noto Sans Devanagari',sans-serif}
 header{padding:16px;background:#121e31;border-bottom:1px solid #34445e}a{color:#facc15;text-decoration:none}
-main{max-width:850px;margin:auto;padding:16px 14px 40px}.muted{color:#b7c3d4;font-size:13px;line-height:1.6}
-.intro,.note-card{background:#17243a;border:1px solid #34445e;border-radius:16px;padding:15px;margin:13px 0}
-.pill{display:inline-block;background:#3a3215;color:#fde68a;border-radius:20px;padding:5px 10px;font-size:12px}
-.paper{font-family:'Kalam','Noto Sans Devanagari',cursive;background:repeating-linear-gradient(to bottom,#fff 0px,#fff 34px,#c9ddf4 35px);color:#18365e;border-radius:9px;padding:17px 17px 18px 49px;line-height:2.05;position:relative;box-shadow:0 5px 15px #0004;font-family:'Noto Sans Devanagari',system-ui,sans-serif;overflow:hidden}
-.paper:before{content:"";position:absolute;left:34px;top:0;bottom:0;border-left:2px solid #e99b9b}
-.paper h2{font-family:'Kalam','Noto Sans Devanagari',cursive;font-size:22px;color:#173d78;margin:0 0 7px;line-height:1.8}
-.paper p{font-family:'Kalam','Noto Sans Devanagari',cursive;font-size:18px;margin:0;min-height:34px}.paper .heading{font-weight:800;color:#174a91}.paper .vvi{color:#a12626;font-weight:800}
-.paper .formula{font-weight:800;color:#145b46;letter-spacing:.2px}
-.qa-title{font-family:'Kalam','Noto Sans Devanagari',cursive;font-size:21px;color:#a12626;font-weight:700;margin:12px 0 3px}.qa{font-family:'Kalam','Noto Sans Devanagari',cursive;font-size:18px;line-height:1.85;color:#17365f;border-bottom:1px dashed #9bb5d5;padding:5px 0}.qa b{color:#a12626}.answer{margin-top:10px;padding:10px 12px;background:#eef5ff;border-left:3px solid #2563eb;color:#18365e;border-radius:7px;line-height:1.8}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar button,button{border:0;border-radius:10px;padding:10px 13px;font:inherit;font-weight:700;cursor:pointer}
-.toolbar button{background:#263b5c;color:#fff}.toolbar button.active{background:#facc15;color:#171717}
-.print{background:#facc15;color:#171717;width:100%;margin-top:12px}
-.subject{display:none}.subject.active{display:block}
-.tip{background:#101827;border-left:3px solid #facc15;border-radius:8px;padding:12px;line-height:1.7;color:#dbe5f2;font-size:13px}
-@media print{body{background:white;color:#111}header,.intro,.toolbar,.tip,.print,.muted.top{display:none!important}main{max-width:none;padding:0}.subject{display:block!important;break-after:page}.note-card{border:0;margin:0;padding:0;break-inside:avoid}.paper{box-shadow:none;border:1px solid #ddd;margin-top:8px}.paper p{color:#17365f}}
-</style></head>
-<body><header><a href="./">← NS Study Academy</a><h1>✍️ टॉपर स्टाइल हैंडराइटिंग नोट्स</h1><div class="muted">Bihar Board • Class 12 • Exam 2027</div></header>
+main{max-width:900px;margin:auto;padding:15px 12px 40px}.muted{color:#b7c3d4;font-size:13px;line-height:1.6}
+.intro,.panel{background:#17243a;border:1px solid #34445e;border-radius:15px;padding:14px;margin:12px 0}
+.tag{display:inline-block;background:#3a3215;color:#fde68a;border-radius:20px;padding:5px 10px;font-size:12px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.tabs button,.filter,button{font:inherit;cursor:pointer;border:1px solid #475569;border-radius:10px;padding:10px}
+.tabs button{background:#1d2b43;color:#fff}.tabs button.active{background:#facc15;color:#171717;font-weight:800}
+.filter{width:100%;margin:7px 0;background:#1d2b43;color:white}
+.paper{background:repeating-linear-gradient(to bottom,#fff 0px,#fff 35px,#c9ddf4 36px);color:#18365e;border-radius:8px;padding:18px 16px 22px 48px;line-height:2.05;position:relative;box-shadow:0 5px 15px #0004;font-family:'Kalam','Noto Sans Devanagari',cursive;overflow:hidden}
+.paper:before{content:"";position:absolute;left:33px;top:0;bottom:0;border-left:2px solid #e99b9b}
+.paper h2{font-size:22px;color:#173d78;margin:0 0 10px;line-height:1.7}
+.qa{font-size:18px;line-height:1.95;padding:8px 0 10px;border-bottom:1px dashed #9bb5d5;white-space:pre-line}
+.q{font-weight:800;color:#a12626}.ans{color:#17365f}.ans b{color:#145b46}
+.tip{background:#101827;border-left:3px solid #facc15;border-radius:8px;padding:12px;color:#dbe5f2;font-size:13px;line-height:1.7;margin:12px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{background:#263b5c;color:#fff}.actions .print{background:#facc15;color:#171717;font-weight:800}
+@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Noto+Sans+Devanagari:wght@400;500;700;800&display=swap');
+@media print{body{background:white;color:#111}header,.intro,.tabs,.filter,.actions,.tip.top{display:none!important}main{max-width:none;padding:0}.panel{border:0;margin:0;padding:0}.paper{box-shadow:none;border:1px solid #ddd}.qa{break-inside:avoid}}
+</style></head><body>
+<header><a href="./">← NS Study Academy</a><h1>✍️ हाथ से लिखी कॉपी जैसे नोट्स</h1><div class="muted">Bihar Board • Class 12 • Exam 2027</div></header>
 <main>
-<div class="intro"><span class="pill">कॉपी जैसे नोट्स</span><h2>हाथ से लिखी कॉपी जैसा पूरा प्रश्न-उत्तर</h2><p class="muted">हैंडराइटिंग-स्टाइल अक्षर, कॉपी की लाइनें, लाल मार्जिन, नीली स्याही और हर टॉपिक के साथ प्रश्न तथा पूरा उत्तर।</p></div>
-<div class="toolbar" aria-label="विषय चुनें">
-<button class="active" onclick="pick('physics',this)">Physics</button><button onclick="pick('chemistry',this)">Chemistry</button><button onclick="pick('biology',this)">Biology</button><button onclick="pick('math',this)">Mathematics</button><button onclick="pick('hindi',this)">Hindi</button><button onclick="pick('english',this)">English</button>
-</div>
-<section id="physics" class="subject active">
-<div class="note-card"><span class="pill">Physics • अध्याय 1</span><div class="paper"><h2>वैद्युत आवेश तथा क्षेत्र</h2><p class="heading">1. विद्युत आवेश (Electric Charge)</p><p>पदार्थ का वह गुण जिसके कारण वह विद्युत बल का अनुभव करता है, विद्युत आवेश कहलाता है।</p><p>SI मात्रक — कूलॉम (C)। आवेश दो प्रकार के होते हैं: धनात्मक और ऋणात्मक।</p><p>समान आवेश एक-दूसरे को प्रतिकर्षित तथा विपरीत आवेश आकर्षित करते हैं।</p><p class="heading">2. कूलॉम का नियम</p><p>दो स्थिर बिंदु आवेशों के बीच बल, आवेशों के गुणनफल के समानुपाती तथा दूरी के वर्ग के व्युत्क्रमानुपाती होता है।</p><p class="formula">F = (1 / 4πε₀) × |q₁q₂| / r²</p><p class="heading">3. विद्युत क्षेत्र</p><p>किसी बिंदु पर रखे इकाई धन परीक्षण आवेश पर लगने वाला बल विद्युत क्षेत्र कहलाता है।</p><p class="formula">E = F / q₀ ; SI मात्रक = N/C</p><p class="vvi">★ VVI: आवेश संरक्षण, आवेश का क्वांटीकरण और कूलॉम का नियम।</p></div><div class="answer"><b>परीक्षा में लिखने योग्य परिभाषा:</b> विद्युत क्षेत्र किसी बिंदु पर इकाई धन परीक्षण आवेश पर लगने वाला विद्युत बल है।</div></div>
-<div class="note-card"><span class="pill">Physics • अध्याय 2</span><div class="paper"><h2>स्थिरवैद्युत विभव तथा धारिता</h2><p>विद्युत विभव = अनंत से इकाई धन आवेश को किसी बिंदु तक लाने में किया गया कार्य।</p><p class="formula">V = W/q ; SI मात्रक = वोल्ट (V)</p><p>धारिता चालक की आवेश संग्रह करने की क्षमता है।</p><p class="formula">C = Q/V ; SI मात्रक = फैरड (F)</p><p class="vvi">★ VVI: विभव, विभवांतर और संधारित्र की धारिता की परिभाषा व सूत्र।</p></div></div><div class="note-card"><span class="pill">Physics • प्रश्न-उत्तर अभ्यास</span><div class="paper"><div class="qa-title">अध्याय 1 और 2 — लिखित उत्तर</div><div class="qa"><b>प्रश्न 1. आवेश संरक्षण का नियम लिखिए।</b><br><b>उत्तर:</b> किसी विलगित निकाय का कुल विद्युत आवेश नियत रहता है। आवेश न उत्पन्न किया जा सकता है, न नष्ट; यह केवल एक वस्तु से दूसरी वस्तु में स्थानांतरित होता है।</div><div class="qa"><b>प्रश्न 2. आवेश के क्वांटीकरण से क्या समझते हैं?</b><br><b>उत्तर:</b> किसी वस्तु का कुल आवेश मूल आवेश का पूर्णांक गुणज होता है। q = ne, जहाँ n पूर्णांक तथा e = 1.6 × 10⁻¹⁹ C है।</div><div class="qa"><b>प्रश्न 3. विद्युत फ्लक्स की परिभाषा एवं SI मात्रक लिखिए।</b><br><b>उत्तर:</b> किसी सतह से गुजरने वाले विद्युत क्षेत्र का माप विद्युत फ्लक्स कहलाता है। समरूप क्षेत्र में Φ = EA cosθ तथा SI मात्रक N m²/C है।</div><div class="qa"><b>प्रश्न 4. विद्युत विभवांतर किसे कहते हैं?</b><br><b>उत्तर:</b> एकांक धन आवेश को एक बिंदु से दूसरे बिंदु तक ले जाने में किए गए कार्य को विभवांतर कहते हैं। V = W/q; मात्रक वोल्ट है।</div><div class="qa"><b>प्रश्न 5. संधारित्र की धारिता का सूत्र लिखिए।</b><br><b>उत्तर:</b> किसी चालक का आवेश और विभव के अनुपात को धारिता कहते हैं। C = Q/V; SI मात्रक फैरड है।</div></div></div></section>
-<section id="chemistry" class="subject">
-<div class="note-card"><span class="pill">Chemistry • अध्याय 1</span><div class="paper"><h2>ठोस अवस्था (Solid State)</h2><p class="heading">1. ठोसों के प्रकार</p><p>क्रिस्टलीय ठोस — कण नियमित एवं निश्चित ज्यामितीय क्रम में व्यवस्थित रहते हैं।</p><p>अक्रिस्टलीय ठोस — कणों में दीर्घ परासी क्रम नहीं पाया जाता।</p><p class="heading">2. इकाई सेल में प्रभावी कण</p><p>सरल घनीय (SC) = 1 कण; अंतःकेंद्रित घनीय (BCC) = 2 कण।</p><p>फलक-केंद्रित घनीय (FCC) = 4 कण।</p><p class="heading">3. समन्वय संख्या</p><p>SC = 6, BCC = 8 तथा FCC = 12।</p><p class="formula">घनत्व: ρ = ZM / (a³Nₐ)</p><p class="vvi">★ VVI: SC, BCC, FCC में कणों की संख्या, समन्वय संख्या और घनत्व सूत्र।</p></div><div class="answer"><b>याद रखें:</b> Z = इकाई सेल में प्रभावी कणों की संख्या, M = मोलर द्रव्यमान, a = भुजा की लंबाई।</div></div>
-<div class="note-card"><span class="pill">Chemistry • अध्याय 2</span><div class="paper"><h2>विलयन (Solutions)</h2><p>विलयन दो या दो से अधिक पदार्थों का समांगी मिश्रण है।</p><p>विलायक वह घटक है जिसकी मात्रा सामान्यतः अधिक होती है। विलेय वह है जो विलायक में घुलता है।</p><p class="formula">मोलरता (M) = विलेय के मोल / विलयन का आयतन (लीटर)</p><p class="vvi">★ VVI: मोलरता, मोललता और राउल्ट का नियम।</p></div></div><div class="note-card"><span class="pill">Chemistry • प्रश्न-उत्तर अभ्यास</span><div class="paper"><div class="qa-title">अध्याय 1 और 2 — लिखित उत्तर</div><div class="qa"><b>प्रश्न 1. क्रिस्टलीय तथा अक्रिस्टलीय ठोस में अंतर लिखिए।</b><br><b>उत्तर:</b> क्रिस्टलीय ठोसों में कण नियमित दीर्घ-परासी क्रम में व्यवस्थित होते हैं और इनका गलनांक निश्चित होता है। अक्रिस्टलीय ठोसों में ऐसा क्रम नहीं होता तथा ये ताप की सीमा में नरम होते हैं।</div><div class="qa"><b>प्रश्न 2. FCC इकाई सेल में प्रभावी कणों की संख्या ज्ञात कीजिए।</b><br><b>उत्तर:</b> 8 कोनों से 8 × 1/8 = 1 कण तथा 6 फलकों से 6 × 1/2 = 3 कण मिलते हैं। अतः कुल कण = 4।</div><div class="qa"><b>प्रश्न 3. BCC की समन्वय संख्या कितनी है?</b><br><b>उत्तर:</b> BCC संरचना में प्रत्येक कण के निकटतम पड़ोसियों की संख्या 8 होती है। इसलिए समन्वय संख्या 8 है।</div><div class="qa"><b>प्रश्न 4. मोलरता की परिभाषा एवं सूत्र लिखिए।</b><br><b>उत्तर:</b> एक लीटर विलयन में उपस्थित विलेय के मोलों की संख्या मोलरता कहलाती है। M = विलेय के मोल / विलयन का आयतन (लीटर)।</div><div class="qa"><b>प्रश्न 5. राउल्ट का नियम लिखिए।</b><br><b>उत्तर:</b> आदर्श विलयन में किसी वाष्पशील घटक का आंशिक वाष्पदाब उसके मोल-अंश और शुद्ध घटक के वाष्पदाब के गुणनफल के बराबर होता है। pᵢ = xᵢpᵢ°।</div></div></div></section>
-<section id="biology" class="subject">
-<div class="note-card"><span class="pill">Biology • अध्याय 3</span><div class="paper"><h2>मानव जनन (Human Reproduction)</h2><p class="heading">1. पुरुष जनन तंत्र</p><p>मुख्य अंग — वृषण, शुक्रवाहिका, सहायक ग्रंथियाँ और शिश्न।</p><p>वृषण में शुक्राणुओं का निर्माण होता है।</p><p class="heading">2. स्त्री जनन तंत्र</p><p>मुख्य अंग — अंडाशय, अंडवाहिनी, गर्भाशय, गर्भाशय ग्रीवा और योनि।</p><p>अंडाशय में अंडाणु बनते हैं तथा स्त्री हार्मोन स्रावित होते हैं।</p><p class="heading">3. निषेचन एवं आरोपण</p><p>मानव में निषेचन सामान्यतः अंडवाहिनी के एम्पुलरी-इस्थमिक क्षेत्र में होता है।</p><p>भ्रूण का गर्भाशय की भीतरी परत में जुड़ना आरोपण कहलाता है।</p><p class="vvi">★ VVI: जनन अंगों के नाम, शुक्राणु निर्माण, निषेचन और आरोपण।</p></div><div class="answer"><b>उत्तर लिखने की युक्ति:</b> परिभाषा के बाद स्थान और कार्य लिखें। जहाँ पूछा जाए, साफ नामांकित चित्र बनाएँ।</div></div><div class="note-card"><span class="pill">Biology • प्रश्न-उत्तर अभ्यास</span><div class="paper"><div class="qa-title">मानव जनन — लिखित उत्तर</div><div class="qa"><b>प्रश्न 1. शुक्राणुओं का निर्माण कहाँ होता है?</b><br><b>उत्तर:</b> शुक्राणुओं का निर्माण वृषण की शुक्रजनक नलिकाओं में शुक्राणुजनन प्रक्रिया द्वारा होता है।</div><div class="qa"><b>प्रश्न 2. अंडोत्सर्ग क्या है?</b><br><b>उत्तर:</b> परिपक्व अंडाशयी पुटिका के फटने से अंडाणु का अंडाशय से मुक्त होना अंडोत्सर्ग कहलाता है।</div><div class="qa"><b>प्रश्न 3. मानव में निषेचन कहाँ होता है?</b><br><b>उत्तर:</b> मानव में निषेचन सामान्यतः अंडवाहिनी के एम्पुलरी-इस्थमिक संधि क्षेत्र में होता है।</div><div class="qa"><b>प्रश्न 4. आरोपण किसे कहते हैं?</b><br><b>उत्तर:</b> ब्लास्टोसिस्ट का गर्भाशय की भीतरी परत (एंडोमेट्रियम) में स्थापित होना आरोपण कहलाता है।</div></div></div></section>
-<section id="math" class="subject">
-<div class="note-card"><span class="pill">Mathematics • अध्याय 3</span><div class="paper"><h2>आव्यूह (Matrices)</h2><p>संख्याओं या अवयवों को पंक्तियों और स्तंभों में सजाने से आव्यूह बनता है।</p><p>यदि किसी आव्यूह में m पंक्तियाँ और n स्तंभ हों, तो उसका क्रम m × n होता है।</p><p>जिस आव्यूह में पंक्तियों की संख्या स्तंभों की संख्या के बराबर हो, वह वर्ग आव्यूह है।</p><p>शून्य आव्यूह के सभी अवयव शून्य होते हैं।</p><p class="formula">A = [aᵢⱼ]ₘₓₙ</p><p class="vvi">★ VVI: आव्यूह का क्रम, प्रकार, समान आव्यूह और जोड़।</p></div><div class="answer"><b>उदाहरण:</b> 2 पंक्तियों और 3 स्तंभों वाले आव्यूह का क्रम 2 × 3 होगा।</div></div><div class="note-card"><span class="pill">Mathematics • प्रश्न-उत्तर अभ्यास</span><div class="paper"><div class="qa-title">आव्यूह — लिखित उत्तर</div><div class="qa"><b>प्रश्न 1. आव्यूह की कोटि किसे कहते हैं?</b><br><b>उत्तर:</b> किसी आव्यूह में पंक्तियों और स्तंभों की संख्या के क्रम को उसकी कोटि कहते हैं। m पंक्तियों और n स्तंभों के लिए कोटि m × n होगी।</div><div class="qa"><b>प्रश्न 2. विकर्ण आव्यूह क्या है?</b><br><b>उत्तर:</b> ऐसा वर्ग आव्यूह जिसके मुख्य विकर्ण के अतिरिक्त सभी अवयव शून्य हों, विकर्ण आव्यूह कहलाता है।</div><div class="qa"><b>प्रश्न 3. इकाई आव्यूह किसे कहते हैं?</b><br><b>उत्तर:</b> वह वर्ग आव्यूह जिसके मुख्य विकर्ण के सभी अवयव 1 तथा शेष अवयव 0 हों, इकाई आव्यूह कहलाता है।</div></div></div></section>
-<section id="hindi" class="subject">
-<div class="note-card"><span class="pill">Hindi • पाठ 1</span><div class="paper"><h2>बातचीत — बालकृष्ण भट्ट</h2><p class="heading">पाठ का केंद्रीय भाव</p><p>इस पाठ में बातचीत के महत्व और मनुष्य के सामाजिक जीवन में उसकी उपयोगिता को बताया गया है।</p><p>बातचीत के माध्यम से व्यक्ति अपने विचार, अनुभव और भावनाएँ दूसरों तक पहुँचाता है।</p><p>अच्छी बातचीत के लिए स्पष्टता, सरलता, विनम्रता और उचित भाषा आवश्यक हैं।</p><p class="vvi">★ VVI: लेखक का नाम, पाठ का उद्देश्य तथा बातचीत का महत्व।</p></div><div class="answer"><b>उत्तर लिखने का तरीका:</b> पहले लेखक/पाठ का परिचय, फिर मुख्य विचार और अंत में निष्कर्ष लिखें।</div></div><div class="note-card"><span class="pill">Hindi • प्रश्न-उत्तर अभ्यास</span><div class="paper"><div class="qa-title">बातचीत — लिखित उत्तर</div><div class="qa"><b>प्रश्न 1. ‘बातचीत’ पाठ के लेखक कौन हैं?</b><br><b>उत्तर:</b> ‘बातचीत’ पाठ के लेखक बालकृष्ण भट्ट हैं।</div><div class="qa"><b>प्रश्न 2. बातचीत का मुख्य उद्देश्य क्या है?</b><br><b>उत्तर:</b> बातचीत का मुख्य उद्देश्य अपने विचारों, भावों और अनुभवों को दूसरों तक पहुँचाना तथा आपसी समझ को मजबूत बनाना है।</div><div class="qa"><b>प्रश्न 3. अच्छी बातचीत की विशेषताएँ लिखिए।</b><br><b>उत्तर:</b> अच्छी बातचीत सरल, स्पष्ट, स्वाभाविक, विनम्र और विषय के अनुकूल होती है। इसमें सुनने वाले का सम्मान भी आवश्यक है।</div></div></div></section>
-<section id="english" class="subject">
-<div class="note-card"><span class="pill">English • Prose 1</span><div class="paper"><h2>The Last Lesson — Alphonse Daudet</h2><p class="heading">Central idea</p><p>The story highlights the importance of one's language and the pain of losing the freedom to learn it.</p><p>Franz is worried because he has not prepared his lesson.</p><p>M. Hamel announces that it is their last French lesson.</p><p>The story teaches us to value education, language and freedom.</p><p class="vvi">★ VVI: Character of Franz, M. Hamel and the central idea.</p></div><div class="answer"><b>Exam tip:</b> Write a direct opening sentence, add two supporting points and finish with the message of the story.</div></div><div class="note-card"><span class="pill">English • Questions & Answers</span><div class="paper"><div class="qa-title">The Last Lesson — Written Answers</div><div class="qa"><b>Q1. Who is the author of “The Last Lesson”?</b><br><b>Ans.</b> Alphonse Daudet is the author of “The Last Lesson”.</div><div class="qa"><b>Q2. Why was Franz afraid of going to school?</b><br><b>Ans.</b> Franz was afraid because he had not prepared the lesson on participles and expected his teacher to question him.</div><div class="qa"><b>Q3. What announcement did M. Hamel make?</b><br><b>Ans.</b> M. Hamel announced that it was their last French lesson because an order had come from Berlin to teach only German in the schools of Alsace and Lorraine.</div><div class="qa"><b>Q4. What is the message of the story?</b><br><b>Ans.</b> The story teaches us to value our language, education and freedom.</div></div></div></section>
-<div class="tip">ध्यान दें: ये हैंडराइटिंग-स्टाइल प्रश्न-उत्तर का पहला विस्तारित सेट है। अभी सभी 6 विषयों के सभी अध्याय पूरे नहीं हुए हैं; आगे हर अध्याय के सभी महत्वपूर्ण प्रश्नों के पूरे उत्तर जोड़ने होंगे। परीक्षा में लिखने से पहले अपने बिहार बोर्ड की निर्धारित पुस्तक से मिलान करें। प्रिंट / PDF सेव करने पर चुने हुए विषय के नोट्स प्रिंट होंगे।</div>
-<button class="print" onclick="window.print()">🖨️ नोट्स प्रिंट करें / PDF सेव करें</button>
+<div class="intro"><span class="tag">छहों विषय • अध्यायवार प्रश्न-उत्तर</span><h2>टॉपर कॉपी स्टाइल अध्ययन नोट्स</h2><p class="muted">कॉपी की लाइनें, लाल मार्जिन, हस्तलिखित शैली, प्रश्न लाल रंग में और उत्तर नीली स्याही में। अध्याय चुनें और पूरा उपलब्ध उत्तर पढ़ें।</p></div>
+<div class="tabs" id="tabs"></div>
+<div class="panel"><div id="chapterMeta" class="muted"></div><label for="chapterFilter">अध्याय चुनें</label><select class="filter" id="chapterFilter"></select><div class="paper" id="paper"></div><div class="actions"><button class="print" onclick="window.print()">🖨️ इस विषय के नोट्स PDF में सेव करें</button><button onclick="showAll()">सभी अध्याय दिखाएँ</button></div></div>
+<div class="tip"><b>पढ़ाई के लिए जरूरी:</b> सभी विषयों के सभी सूचीबद्ध अध्यायों में कम-से-कम एक लिखित प्रश्न और उत्तर जोड़ा गया है। यह पहला अध्यायवार आधार सेट है, पूर्ण प्रश्न बैंक या सत्यापित PYQ संग्रह नहीं। कुछ उत्तरों को अपनी निर्धारित BSEB पुस्तक और 2027 के नवीनतम पाठ्यक्रम से मिलाकर पढ़ें। अगले अपडेट में हर अध्याय के 2/3/5 अंक वाले अतिरिक्त प्रश्न, संख्यात्मक हल, चित्र और व्युत्पत्तियाँ बढ़ाई जाएँगी।</div>
 </main>
 <script>
-function pick(id,btn){document.querySelectorAll('.subject').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.toolbar button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');}
+const data={
+Physics:{label:'भौतिक विज्ञान',items:[
+['वैद्युत आवेश तथा क्षेत्र','कूलॉम का नियम लिखिए।','दो स्थिर बिंदु आवेशों के बीच लगने वाला वैद्युत बल उनके आवेशों के गुणनफल के समानुपाती तथा उनके बीच की दूरी के वर्ग के व्युत्क्रमानुपाती होता है। निर्वात में F = (1/4πε₀) × |q₁q₂|/r²।'],
+['स्थिरवैद्युत विभव तथा धारिता','विद्युत विभव की परिभाषा एवं SI मात्रक लिखिए।','किसी बिंदु पर विद्युत विभव, अनंत से उस बिंदु तक इकाई धन परीक्षण आवेश को धीरे-धीरे लाने में किए गए कार्य के बराबर होता है। SI मात्रक वोल्ट (V) है।'],
+['विद्युत धारा','ओम का नियम लिखिए।','ताप और अन्य भौतिक अवस्थाएँ स्थिर रहने पर चालक के सिरों के बीच विभवांतर उसमें प्रवाहित धारा के समानुपाती होता है। V = IR।'],
+['गतिमान आवेश और चुंबकत्व','लॉरेंज बल क्या है?','विद्युत तथा चुंबकीय क्षेत्र में गतिमान आवेश पर लगने वाला कुल बल F = q(E + v × B) होता है। केवल चुंबकीय बल का परिमाण qvB sinθ है।'],
+['चुंबकत्व एवं द्रव्य','चुंबकीय क्षेत्र रेखाओं के दो गुण लिखिए।','चुंबकीय क्षेत्र रेखाएँ बंद वक्र होती हैं। किसी बिंदु पर स्पर्शरेखा क्षेत्र की दिशा बताती है तथा दो क्षेत्र रेखाएँ कभी एक-दूसरे को नहीं काटतीं।'],
+['वैद्युतचुंबकीय प्रेरण','फैराडे के विद्युतचुंबकीय प्रेरण के नियम का कथन लिखिए।','किसी परिपथ से संबद्ध चुंबकीय फ्लक्स में परिवर्तन होने पर उसमें प्रेरित विद्युत वाहक बल उत्पन्न होता है। ε = −dΦB/dt; ऋण चिह्न लेंज के नियम को दर्शाता है।'],
+['प्रत्यावर्ती धारा','प्रत्यावर्ती धारा का RMS मान क्या है?','प्रत्यावर्ती धारा का वह स्थिर धारा मान जो समान प्रतिरोध में समान समय में उतनी ही ऊष्मा उत्पन्न करे, RMS मान कहलाता है। साइन तरंग के लिए Irms = I₀/√2।'],
+['वैद्युतचुंबकीय तरंगें','विद्युतचुंबकीय तरंगों के दो गुण लिखिए।','ये अनुप्रस्थ तरंगें हैं और निर्वात में प्रकाश की चाल से चलती हैं। इनके संचरण के लिए भौतिक माध्यम आवश्यक नहीं होता।'],
+['किरण प्रकाशिकी एवं प्रकाशिक यंत्र','लेंस की शक्ति की परिभाषा एवं मात्रक लिखिए।','लेंस की फोकस दूरी के मीटर में व्युत्क्रम को उसकी शक्ति कहते हैं। P = 1/f। SI मात्रक डायोप्टर (D) है।'],
+['तरंग प्रकाशिकी','व्यतिकरण क्या है?','सुसंगत प्रकाश तरंगों के अध्यारोपण से कुछ स्थानों पर तीव्रता बढ़ना और कुछ स्थानों पर घटना व्यतिकरण कहलाता है।'],
+['विकिरण तथा द्रव्य की द्वैत प्रकृति','फोटोइलेक्ट्रिक प्रभाव क्या है?','उपयुक्त आवृत्ति का प्रकाश किसी धातु की सतह पर पड़ने से इलेक्ट्रॉनों का उत्सर्जन होता है। इसे प्रकाश-विद्युत प्रभाव कहते हैं।'],
+['परमाणु','बोर के परमाणु मॉडल की एक मुख्य परिकल्पना लिखिए।','इलेक्ट्रॉन परमाणु में कुछ निश्चित स्थिर कक्षाओं में घूमते हैं और इन कक्षाओं में रहते हुए ऊर्जा का विकिरण नहीं करते।'],
+['नाभिक','द्रव्यमान क्षति से क्या तात्पर्य है?','नाभिक के सभी स्वतंत्र न्यूक्लिऑनों के द्रव्यमानों के योग और नाभिक के वास्तविक द्रव्यमान का अंतर द्रव्यमान क्षति कहलाता है।'],
+['अर्धचालक इलेक्ट्रॉनिकी','p-प्रकार अर्धचालक कैसे बनाया जाता है?','शुद्ध सिलिकॉन या जर्मेनियम में त्रिसंयोजी अशुद्धि मिलाने से p-प्रकार अर्धचालक बनता है। इसमें होल बहुसंख्यक आवेश वाहक होते हैं।']
+]},
+Chemistry:{label:'रसायन विज्ञान',items:[
+['ठोस अवस्था','क्रिस्टलीय और अमोर्फ ठोस में दो अंतर लिखिए।','क्रिस्टलीय ठोस में कणों की नियमित दीर्घ-परासी व्यवस्था होती है और निश्चित गलनांक होता है। अमोर्फ ठोस में नियमित दीर्घ-परासी व्यवस्था नहीं होती तथा वे एक ताप-परास में नरम होते हैं।'],
+['विलयन','मोलरता की परिभाषा एवं सूत्र लिखिए।','एक लीटर विलयन में उपस्थित विलेय के मोलों की संख्या मोलरता कहलाती है। M = विलेय के मोल / विलयन का आयतन (लीटर)।'],
+['वैद्युत रसायन','फैराडे का प्रथम नियम लिखिए।','इलेक्ट्रोलाइट में प्रवाहित विद्युत की मात्रा के समानुपाती इलेक्ट्रोड पर मुक्त या निक्षेपित पदार्थ का द्रव्यमान होता है। m ∝ Q।'],
+['रासायनिक बलगतिकी','अभिक्रिया की दर की परिभाषा लिखिए।','किसी अभिकारक या उत्पाद की सांद्रता में प्रति इकाई समय होने वाला परिवर्तन अभिक्रिया की दर कहलाता है।'],
+['पृष्ठ रसायन','अधिशोषण क्या है?','किसी पदार्थ के कणों का दूसरे पदार्थ की सतह पर एकत्र होना अधिशोषण कहलाता है। यह पृष्ठीय घटना है।'],
+['तत्वों के निष्कर्षण के सिद्धांत एवं प्रक्रम','धातुकर्म से क्या तात्पर्य है?','अयस्क से धातु का निष्कर्षण तथा उसे शुद्ध करने की प्रक्रियाओं के समूह को धातुकर्म कहते हैं।'],
+['p-ब्लॉक तत्व','हैलोजन किस समूह के तत्व हैं?','आधुनिक आवर्त सारणी के समूह 17 के तत्व हैलोजन कहलाते हैं। इनके बाह्यतम कोश में सात इलेक्ट्रॉन होते हैं।'],
+['d एवं f-ब्लॉक तत्व','संक्रमण तत्व किसे कहते हैं?','वे तत्व जिनके परमाणु या सामान्य आयन में d-उपकक्षा आंशिक रूप से भरी होती है, संक्रमण तत्व कहलाते हैं।'],
+['उपसहसंयोजन यौगिक','लिगैंड किसे कहते हैं?','केंद्रीय धातु परमाणु या आयन को इलेक्ट्रॉन युग्म देकर उपसहसंयोजन बंध बनाने वाले आयन या अणु लिगैंड कहलाते हैं।'],
+['हैलोऐल्केन तथा हैलोऐरीन','न्यूक्लियोफाइल किसे कहते हैं?','इलेक्ट्रॉन-समृद्ध आयन या अणु जो इलेक्ट्रॉन युग्म देकर नया सहसंयोजक बंध बनाता है, न्यूक्लियोफाइल कहलाता है।'],
+['ऐल्कोहॉल, फिनॉल एवं ईथर','फिनॉल, ऐल्कोहॉल से अधिक अम्लीय क्यों है?','फिनॉल से H⁺ निकलने पर बना फिनॉक्साइड आयन अनुनाद द्वारा स्थिर होता है। ऐल्कॉक्साइड आयन में ऐसी अनुनादी स्थिरता नहीं होती।'],
+['ऐल्डिहाइड, कीटोन एवं कार्बोक्सिलिक अम्ल','कार्बोक्सिलिक अम्ल का क्रियात्मक समूह लिखिए।','कार्बोक्सिलिक अम्ल का क्रियात्मक समूह –COOH है। उदाहरण: एथेनोइक अम्ल CH₃COOH।'],
+['ऐमीन','ऐमीन को अमोनिया का व्युत्पन्न क्यों कहते हैं?','ऐमीन में अमोनिया के एक, दो या तीन हाइड्रोजन परमाणु ऐल्किल या ऐरिल समूहों से प्रतिस्थापित होते हैं।'],
+['जैव-अणु','प्रोटीन के निर्माण खंड क्या हैं?','प्रोटीन अमीनो अम्लों के बहुलक हैं। अमीनो अम्ल पेप्टाइड बंध द्वारा जुड़ते हैं।']
+]},
+Biology:{label:'जीव विज्ञान',items:[
+['जीवों में जनन','अलैंगिक जनन की परिभाषा लिखिए।','जिस जनन में एक ही जनक भाग लेता है और युग्मकों का निर्माण तथा निषेचन नहीं होता, उसे अलैंगिक जनन कहते हैं।'],
+['पुष्पी पादपों में लैंगिक जनन','परागण क्या है?','परागकोष से परागकणों का उसी पुष्प या उसी जाति के दूसरे पुष्प के वर्तिकाग्र तक पहुँचना परागण कहलाता है।'],
+['मानव जनन','मानव में निषेचन कहाँ होता है?','मानव में निषेचन सामान्यतः अंडवाहिनी के एम्पुलरी-इस्थमिक संधि क्षेत्र में होता है।'],
+['जनन स्वास्थ्य','जनन स्वास्थ्य का अर्थ लिखिए।','जनन के सभी पहलुओं में शारीरिक, भावनात्मक, व्यवहारिक और सामाजिक रूप से स्वस्थ होना जनन स्वास्थ्य कहलाता है।'],
+['वंशागति तथा विविधता के सिद्धांत','मेंडल का पृथक्करण नियम लिखिए।','युग्मक निर्माण के समय किसी लक्षण के दोनों कारक एक-दूसरे से अलग हो जाते हैं और प्रत्येक युग्मक में केवल एक कारक जाता है।'],
+['वंशागति का आणविक आधार','DNA का पूरा नाम और एक कार्य लिखिए।','DNA का पूरा नाम डीऑक्सीराइबोन्यूक्लिक अम्ल है। यह आनुवंशिक सूचना का संग्रह और पीढ़ी-दर-पीढ़ी संचरण करता है।'],
+['विकास','प्राकृतिक वरण क्या है?','पर्यावरण के अनुकूल वंशानुगत लक्षण वाले जीवों के जीवित रहने और प्रजनन की संभावना अधिक होती है। इस प्रक्रिया को प्राकृतिक वरण कहते हैं।'],
+['मानव स्वास्थ्य तथा रोग','प्रतिरक्षा क्या है?','रोगजनकों और बाहरी हानिकारक पदार्थों से शरीर की रक्षा करने की क्षमता प्रतिरक्षा कहलाती है।'],
+['खाद्य उत्पादन में वृद्धि की कार्यनीतियाँ','पादप प्रजनन का एक उद्देश्य लिखिए।','अधिक उपज, रोग-प्रतिरोध, बेहतर गुणवत्ता और प्रतिकूल परिस्थितियों को सहने वाली नई फसल किस्में विकसित करना पादप प्रजनन के उद्देश्य हैं।'],
+['मानव कल्याण में सूक्ष्मजीव','दही बनाने में कौन-सा सूक्ष्मजीव सहायक है?','लैक्टोबैसिलस जैसे लैक्टिक अम्ल बैक्टीरिया दूध के लैक्टोज को लैक्टिक अम्ल में बदलते हैं, जिससे दही बनता है।'],
+['जैव प्रौद्योगिकी: सिद्धांत एवं प्रक्रम','PCR का उपयोग क्या है?','PCR तकनीक द्वारा किसी विशिष्ट DNA खंड की अनेक प्रतियाँ प्रयोगशाला में बनाई जाती हैं।'],
+['जैव प्रौद्योगिकी एवं उसके उपयोग','Bt कपास क्या है?','Bt कपास एक आनुवंशिक रूप से रूपांतरित कपास है जिसमें Bacillus thuringiensis से प्राप्त जीन की सहायता से कुछ कीटों के विरुद्ध प्रतिरोध विकसित किया जाता है।'],
+['जीव और समष्टियाँ','जनसंख्या घनत्व क्या है?','किसी निश्चित क्षेत्र या आयतन में किसी जाति के व्यक्तियों की संख्या जनसंख्या घनत्व कहलाती है।'],
+['पारितंत्र','खाद्य शृंखला क्या है?','पारितंत्र में जीवों के बीच भोजन और ऊर्जा के स्थानांतरण का क्रम खाद्य शृंखला कहलाता है।'],
+['जैव विविधता एवं संरक्षण','जैव विविधता का अर्थ लिखिए।','किसी क्षेत्र में पाए जाने वाले जीवों, उनकी आनुवंशिक विविधता और पारितंत्रों की विविधता को जैव विविधता कहते हैं।']
+]},
+Mathematics:{label:'गणित',items:[
+['संबंध एवं फलन','एकैकी फलन किसे कहते हैं?','यदि प्रांत के अलग-अलग अवयवों के प्रतिबिंब सह-प्रांत में अलग-अलग हों, तो फलन एकैकी कहलाता है।'],
+['प्रतिलोम त्रिकोणमितीय फलन','sin⁻¹x का मुख्य मान परिसर लिखिए।','sin⁻¹x का मुख्य मान परिसर [−π/2, π/2] है तथा इसका प्रांत [−1,1] है।'],
+['आव्यूह','आव्यूह का क्रम क्या होता है?','किसी आव्यूह में पंक्तियों की संख्या m और स्तंभों की संख्या n हो, तो उसका क्रम m × n कहलाता है।'],
+['सारणिक','सारणिक का मान |a b; c d| के लिए लिखिए।','द्वितीय कोटि सारणिक का मान ad − bc होता है।'],
+['सांतत्य तथा अवकलनीयता','किसी बिंदु पर फलन के सतत होने की शर्त लिखिए।','x=a पर f सतत है यदि lim(x→a) f(x) = f(a), अर्थात बायाँ और दायाँ सीमा मान तथा फलन का मान समान हों।'],
+['अवकलज के अनुप्रयोग','अवकलज का ज्यामितीय अर्थ क्या है?','किसी वक्र पर दिए गए बिंदु पर अवकलज उस बिंदु पर खींची गई स्पर्शरेखा की ढाल बताता है।'],
+['समाकलन','अवकलन और समाकलन में संबंध लिखिए।','समाकलन अवकलन की प्रतिलोम प्रक्रिया है। यदि F′(x)=f(x), तो ∫f(x)dx=F(x)+C।'],
+['समाकलनों के अनुप्रयोग','वक्र के नीचे क्षेत्रफल निकालने का सामान्य सूत्र लिखिए।','यदि y=f(x) और f(x) धनात्मक है, तो x=a से x=b तक क्षेत्रफल A=∫ₐᵇ f(x) dx होता है।'],
+['अवकल समीकरण','अवकल समीकरण की कोटि किसे कहते हैं?','अवकल समीकरण में उपस्थित उच्चतम कोटि के अवकलज की कोटि, उस समीकरण की कोटि कहलाती है।'],
+['सदिश बीजगणित','दो सदिशों का अदिश गुणनफल लिखिए।','यदि सदिश a और b के बीच कोण θ है, तो a·b = |a||b|cosθ। इसका परिणाम एक अदिश राशि है।'],
+['त्रिविमीय ज्यामिति','दिशा अनुपात क्या हैं?','किसी रेखा के समानांतर सदिश के घटक उस रेखा के दिशा अनुपात कहलाते हैं।'],
+['रैखिक प्रोग्रामन','रैखिक प्रोग्रामन का उद्देश्य फलन क्या है?','वह रैखिक फलन जिसे दी गई बाधाओं के अंतर्गत अधिकतम या न्यूनतम करना हो, उद्देश्य फलन कहलाता है।'],
+['प्रायिकता','सशर्त प्रायिकता का सूत्र लिखिए।','यदि P(B) शून्य नहीं है, तो P(A|B)=P(A∩B)/P(B)।']
+]},
+Hindi:{label:'हिंदी',items:[
+['बातचीत','“बातचीत” पाठ का मुख्य उद्देश्य लिखिए।','बालकृष्ण भट्ट के इस पाठ में बातचीत के महत्व को बताया गया है। बातचीत से विचारों का आदान-प्रदान होता है और व्यक्ति का सामाजिक तथा बौद्धिक विकास होता है।'],
+['उसने कहा था','“उसने कहा था” कहानी का केंद्रीय भाव लिखिए।','चंद्रधर शर्मा गुलेरी की कहानी प्रेम, वचन-पालन, कर्तव्य और त्याग की भावना को प्रस्तुत करती है। लहना सिंह का चरित्र वचन के प्रति निष्ठा दिखाता है।'],
+['संपूर्ण क्रांति','संपूर्ण क्रांति से क्या आशय है?','संपूर्ण क्रांति का आशय समाज और व्यवस्था में व्यापक परिवर्तन से है। इसमें राजनीतिक, सामाजिक, आर्थिक, शैक्षिक और नैतिक सुधार शामिल हैं।'],
+['अर्धनारीश्वर','“अर्धनारीश्वर” शीर्षक का आशय लिखिए।','यह शीर्षक स्त्री और पुरुष के पूरक तथा समान महत्व को दर्शाता है। समाज के संतुलित विकास के लिए दोनों का सम्मान आवश्यक है।'],
+['रोज','“रोज” पाठ में किस जीवन-स्थिति का चित्रण है?','पाठ में रोजमर्रा के जीवन की एकरसता, घरेलू दिनचर्या और मानवीय संबंधों की जटिलता का चित्रण मिलता है। उत्तर लिखते समय पाठ के प्रसंग जोड़ें।'],
+['एक लेख और एक पत्र','लेख और पत्र में एक अंतर लिखिए।','लेख किसी विषय पर व्यवस्थित विचार और जानकारी प्रस्तुत करता है, जबकि पत्र किसी व्यक्ति या संस्था को संबोधित लिखित संदेश होता है।'],
+['ओ सदानीरा','“ओ सदानीरा” में नदी का महत्व स्पष्ट कीजिए।','नदी प्रकृति, जीवन, संस्कृति और सभ्यता का आधार है। पाठ में नदी के माध्यम से पर्यावरण और मानवीय जीवन के संबंध को समझाया गया है।'],
+['सिपाही की माँ','“सिपाही की माँ” का प्रमुख भाव लिखिए।','इस रचना में युद्ध के कारण परिवार पर पड़ने वाले प्रभाव, माँ की चिंता और मानवीय संवेदना को उभारा गया है।'],
+['प्रगीत और समाज','प्रगीत की एक विशेषता लिखिए।','प्रगीत में कवि के निजी भावों और अनुभूतियों की संक्षिप्त, संगीतात्मक तथा प्रभावशाली अभिव्यक्ति होती है।'],
+['जूठन','“जूठन” शीर्षक का सामाजिक संकेत क्या है?','शीर्षक जातिगत भेदभाव, सामाजिक अपमान और असमानता की कठोर वास्तविकता की ओर संकेत करता है।'],
+['हँसते हुए मेरा अकेलापन','शीर्षक में कौन-सा विरोधाभास है?','“हँसते हुए” और “अकेलापन” साथ आकर बाहरी व्यवहार और भीतर की भावनात्मक स्थिति के अंतर को प्रकट करते हैं।'],
+['पुत्र-वियोग','“पुत्र-वियोग” का प्रमुख रस/भाव क्या है?','इस रचना का प्रमुख भाव करुणा और पुत्र से बिछुड़ने का दुख है।'],
+['उषा','“उषा” कविता में किस समय का चित्रण है?','कविता में भोर के समय आकाश और प्रकृति के बदलते रंगों का चित्रात्मक वर्णन है।'],
+['जन-जन का चेहरा एक','शीर्षक का मूल संदेश लिखिए।','शीर्षक मानव समानता, एकता और साझा मानवीय पहचान का संदेश देता है।'],
+['अधिनायक','“अधिनायक” कविता में किस पर व्यंग्य है?','कविता सत्ता, व्यक्तिपूजा और शासक के महिमामंडन की प्रवृत्ति पर व्यंग्य करती है।'],
+['प्यारे नन्हें बेटे को','कविता में किसे संबोधित किया गया है?','कविता में नन्हें बेटे को संबोधित करके उसके भविष्य और जीवन के प्रति भाव व्यक्त किए गए हैं।'],
+['हार-जीत','“हार-जीत” से क्या जीवन-संदेश मिलता है?','जीवन में हार और जीत दोनों अनुभव महत्वपूर्ण हैं। मनुष्य को परिणाम से सीखकर निरंतर प्रयास करते रहना चाहिए।'],
+['गाँव का घर','“गाँव का घर” में किसका चित्रण प्रमुख है?','रचना में गाँव, घर, स्मृतियों और ग्रामीण जीवन से जुड़े आत्मीय संबंधों का चित्रण प्रमुख है।']
+]},
+English:{label:'अंग्रेज़ी',items:[
+['The Last Lesson','Why was the last lesson important to Franz?','It made Franz realize the value of his language and education. He regretted neglecting his lessons and understood how deeply language is connected with identity and freedom.'],
+['Lost Spring','What does “Lost Spring” describe?','Anees Jung presents the lost childhood of poor children who are forced into labour. The chapter draws attention to poverty, exploitation and the denial of education.'],
+['Deep Water','How did Douglas overcome his fear of water?','Douglas faced his fear through systematic training, practice and determination. His experience shows that courage and persistent effort can help a person overcome fear.'],
+['The Rattrap','What changed the peddler’s attitude?','The kindness and trust shown by Edla Willmansson touched the peddler. Her compassion encouraged him to leave dishonesty behind and act with dignity.'],
+['Indigo','Why did Gandhi go to Champaran?','Gandhi went to Champaran to investigate the exploitation of indigo sharecroppers and help them secure justice. The episode demonstrated the power of truth and non-violent resistance.'],
+['Poets and Pancakes','What does the chapter reveal about Gemini Studios?','Asokamitran gives a humorous account of life at Gemini Studios, its people, hierarchy and working culture. It also comments on the world of films.'],
+['The Interview','Why do some people dislike interviews?','Some people feel interviews invade privacy or present an incomplete image of a person. Others consider them an important source of information and public understanding.'],
+['Going Places','Why does Sophie create fantasies?','Sophie dreams of an exciting future beyond her ordinary life. Her fantasies show her youthful imagination and her desire to escape social and economic limitations.'],
+['My Mother at Sixty-Six','What fear does the poet experience?','The poet feels the fear of losing her ageing mother. She notices her mother’s tired appearance and tries to hide her anxiety with a hopeful smile.'],
+['Keeping Quiet','What does Pablo Neruda ask people to do?','The poet asks people to pause, remain still for a moment and reflect. This silence may encourage understanding, peace and respect for nature.'],
+['A Thing of Beauty','How is a thing of beauty a joy forever?','A beautiful thing gives lasting happiness and comfort. Its memory continues to inspire people and helps them rise above sadness and despair.'],
+['A Roadside Stand','What do the roadside people want?','The rural people hope that passing city travellers will stop and buy their goods. They want a fair chance to improve their difficult economic condition.'],
+['Aunt Jennifer’s Tigers','What do the tigers symbolize?','The fearless tigers symbolize freedom, confidence and strength, contrasting with Aunt Jennifer’s restricted and burdened life.'],
+['The Third Level','What is the third level?','The third level is presented as an imaginary extra level at Grand Central Station. It represents Charley’s desire to escape the stress of modern life.'],
+['The Tiger King','What is the central theme of the story?','The story satirizes pride, misuse of power and the foolish attempt to control fate. The king’s obsession with hunting tigers leads to irony.'],
+['Journey to the End of the Earth','Why is Antarctica important?','Antarctica preserves clues about Earth’s past climate and helps scientists understand environmental change. It reminds humanity of the need to protect the planet.'],
+['The Enemy','What conflict does Dr Sadao face?','Dr Sadao faces a conflict between his duty as a doctor and his responsibility to his country during wartime. His decision highlights humanity and compassion.'],
+['On the Face of It','What does Mr Lamb teach Derry?','Mr Lamb encourages Derry to look beyond appearance, interact with the world and value life. He helps Derry develop confidence and a positive outlook.'],
+['Memories of Childhood','What common issue appears in both accounts?','Both accounts describe discrimination and humiliation based on social identity. They show the importance of dignity, education and resistance to injustice.'],
+['Reading, Writing & Grammar','Change into passive voice: “The teacher praised the student.”','The student was praised by the teacher. In the simple past passive, use was/were + past participle.']
+]}
+};
+const names=Object.keys(data);let active=names[0],selectedChapter='*';
+function pickSubject(name){active=name;selectedChapter='*';render();}
+function showAll(){selectedChapter='*';render();}
+function render(){
+ const tabs=document.getElementById('tabs');
+ tabs.innerHTML=names.map(n=>'<button type="button" class="'+(n===active?'active':'')+'" data-name="'+n+'">'+n+'</button>').join('');
+ tabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>pickSubject(b.dataset.name)));
+ const d=data[active],items=d.items;
+ const sel=document.getElementById('chapterFilter');
+ sel.innerHTML='<option value="*">सभी अध्याय</option>'+items.map((x,i)=>'<option value="'+i+'">'+(i+1)+'. '+x[0]+'</option>').join('');
+ sel.value=selectedChapter;
+ sel.onchange=()=>{selectedChapter=sel.value;render();};
+ const shown=selectedChapter==='*'?items:items.filter((x,i)=>String(i)===selectedChapter);
+ document.getElementById('chapterMeta').textContent=d.label+' • '+shown.length+' / '+items.length+' अध्याय';
+ document.getElementById('paper').innerHTML='<h2>'+d.label+' — प्रश्न एवं उत्तर</h2>'+shown.map((x,i)=>'<div class="qa"><div class="q">प्रश्न '+(selectedChapter==='*'?i+1:1)+': '+x[1]+'</div><div class="ans"><b>उत्तर:</b> '+x[2]+'</div></div>').join('');
+}
+render();
 </script></body></html>
