@@ -4,17 +4,17 @@ A mobile-first study website for Bihar Board Class 12 learners.
 
 ## Included
 - Six subject areas: Physics, Chemistry, Biology, Mathematics, Hindi and English.
-- Chapter lists and estimated study durations.
-- 60 starter MCQs (10 per subject), with answer feedback and short explanations.
-- Chapter practice where chapter-tagged questions exist; otherwise the app clearly falls back to mixed subject practice.
-- Whole-subject mixed practice and progress counters saved in the browser on the same device.
-- A small practice model set for each subject, plus links to the BSEB model-paper directory and a clearly labeled third-party mirror index.
-- Printable sample notes.
+- Chapter lists and estimated study durations for all listed chapters.
+- 105 starter MCQs, with at least one chapter-tagged question for every listed chapter, plus short explanations.
+- Chapter-wise practice, whole-subject mixed practice and a full mixed test.
+- Answer feedback and progress counters saved in the browser on the same device.
+- A short practice model set for each subject, plus links to the BSEB model-paper directory and a clearly labeled third-party mirror index.
+- Printable sample notes and a repeated-topic practice page.
 
 ## Important limitations
-- This is not yet a complete textbook question bank: 60 starter MCQs do not cover every chapter.
-- The notes page currently contains only selected short examples, not complete chapter-wise notes.
-- The practice sets are academy-created exercises, not official BSEB papers. PYQs are not marked verified unless checked against the original paper.
+- The 105 MCQs are a starter bank, not a complete question bank or a guarantee of exam questions. Several chapters have only one starter question.
+- The notes page currently contains selected short examples, not complete chapter-wise notes.
+- Academy practice sets are not official BSEB papers. A question is not called a verified PYQ unless it is checked against the original paper.
 - Progress is stored locally in the browser and may not carry over to another device or browser.
 - This is an independent student project, not an official BSEB app.
 
