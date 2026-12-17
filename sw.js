@@ -1,1 +1,18 @@
-const CACHE='ns-study-academy-v7';const FILES=['./','./index.html','./manifest.json','./logo.jpg','./logo.jpg?v=6','./notes.html','./model-papers.html','./repeated-questions.html','./subjective.html'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(cached=>cached||fetch(e.request).then(res=>{const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return res}).catch(()=>caches.match('./index.html'))))});
+const CACHE='ns-study-academy-v8';
+const FILES=['./','./index.html','./manifest.json','./logo.jpg','./logo.jpg?v=7','./icon.svg','./notes.html','./model-papers.html','./repeated-questions.html','./subjective.html'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('ns-study-academy-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{
+ if(event.request.method!=='GET')return;
+ const request=event.request;
+ event.respondWith(caches.match(request).then(cached=>{
+  if(cached)return cached;
+  return fetch(request).then(response=>{
+   if(response&&response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(request,copy));}
+   return response;
+  }).catch(()=>{
+   if(request.mode==='navigate')return caches.match('./index.html');
+   return new Response('ऑफलाइन हैं। इंटरनेट चालू करके दोबारा कोशिश करें।',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+  });
+ }));
+});
