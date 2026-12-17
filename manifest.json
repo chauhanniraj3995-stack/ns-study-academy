@@ -12,6 +12,12 @@
       "sizes": "96x96",
       "type": "image/jpeg",
       "purpose": "any maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }
