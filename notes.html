@@ -141,6 +141,14 @@ English:{label:'अंग्रेज़ी',items:[
 const names=Object.keys(data);let active=names[0],selectedChapter='*';
 function pickSubject(name){active=name;selectedChapter='*';render();}
 function showAll(){selectedChapter='*';render();}
+function longGuide(subject,x){
+ if(subject==='Physics') return 'परिभाषा/नियम लिखें, फिर संबंधित सूत्र स्पष्ट रूप से लिखें। प्रत्येक प्रतीक का अर्थ और SI मात्रक बताएं। आवश्यक हो तो नामांकित चित्र बनाएं तथा दिए गए मानों से चरणबद्ध हल करें।';
+ if(subject==='Chemistry') return 'पहले परिभाषा या सिद्धांत लिखें। फिर संबंधित सूत्र/रासायनिक समीकरण, प्रत्येक पद का अर्थ और उपयुक्त उदाहरण दें। अभिक्रिया हो तो आवश्यक दशाएँ और उत्पाद भी लिखें।';
+ if(subject==='Biology') return 'परिभाषा के बाद संबंधित संरचना या प्रक्रिया को क्रमवार समझाएं। भागों के नाम, उनके कार्य और प्रक्रिया का परिणाम लिखें। जहाँ लागू हो, साफ नामांकित चित्र बनाएं।';
+ if(subject==='Mathematics') return 'दिए गए मान और ज्ञात करना है लिखें। प्रयुक्त सूत्र/प्रमेय बताकर हर गणना चरण-दर-चरण करें। अंतिम उत्तर स्पष्ट लिखें और जहाँ आवश्यक हो सही इकाई दें।';
+ if(subject==='Hindi') return 'उत्तर को भूमिका, पाठ/कविता के प्रसंग, मुख्य भाव या तर्क, उपयुक्त उदाहरण और निष्कर्ष में बाँटकर लिखें। लेखक/कवि का नाम सही लिखें और प्रश्न से बाहर की बातें न जोड़ें।';
+ return 'उत्तर को स्पष्ट अंग्रेज़ी में लिखें। पहले सीधे प्रश्न का उत्तर दें, फिर पाठ से संबंधित कारण या घटना समझाएं और अंत में मुख्य संदेश/निष्कर्ष लिखें। व्याकरण और वर्तनी जाँचें।';
+}
 function render(){
  const tabs=document.getElementById('tabs');
  tabs.innerHTML=names.map(n=>'<button type="button" class="'+(n===active?'active':'')+'" data-name="'+n+'">'+n+'</button>').join('');
@@ -152,7 +160,7 @@ function render(){
  sel.onchange=()=>{selectedChapter=sel.value;render();};
  const shown=selectedChapter==='*'?items:items.filter((x,i)=>String(i)===selectedChapter);
  document.getElementById('chapterMeta').textContent=d.label+' • '+shown.length+' / '+items.length+' अध्याय';
- document.getElementById('paper').innerHTML='<h2>'+d.label+' — प्रश्न एवं उत्तर</h2>'+shown.map((x,i)=>'<div class="qa"><div class="q">प्रश्न '+(selectedChapter==='*'?i+1:1)+': '+x[1]+'</div><div class="ans"><b>उत्तर:</b> '+x[2]+'</div></div>').join('');
+ document.getElementById('paper').innerHTML='<h2>'+d.label+' — प्रश्न एवं उत्तर</h2>'+shown.map((x,i)=>'<div class="qa"><div class="q">प्रश्न '+(selectedChapter==='*'?i+1:1)+': '+x[1]+'</div><div class="ans"><b>2 अंक का संक्षिप्त उत्तर:</b> '+x[2]+'</div><div class="ans"><b>5 अंक के उत्तर में शामिल करें:</b> '+longGuide(active,x)+'</div></div>').join('');
 }
 render();
 </script></body></html>
