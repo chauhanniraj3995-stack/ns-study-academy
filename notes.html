@@ -4,17 +4,18 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827"><title>टॉपर स्टाइल हैंडराइटिंग नोट्स | NS Study Academy</title>
 <style>
+@import url("https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Kalam&display=swap");
 *{box-sizing:border-box}body{margin:0;background:#0b1220;color:#f8fafc;font-family:system-ui,'Noto Sans Devanagari',sans-serif}
 header{padding:16px;background:#121e31;border-bottom:1px solid #34445e}a{color:#facc15;text-decoration:none}
 main{max-width:850px;margin:auto;padding:16px 14px 40px}.muted{color:#b7c3d4;font-size:13px;line-height:1.6}
 .intro,.note-card{background:#17243a;border:1px solid #34445e;border-radius:16px;padding:15px;margin:13px 0}
 .pill{display:inline-block;background:#3a3215;color:#fde68a;border-radius:20px;padding:5px 10px;font-size:12px}
-.paper{background:repeating-linear-gradient(to bottom,#fff 0px,#fff 34px,#c9ddf4 35px);color:#18365e;border-radius:9px;padding:17px 17px 18px 49px;line-height:2.05;position:relative;box-shadow:0 5px 15px #0004;font-family:'Noto Sans Devanagari',system-ui,sans-serif;overflow:hidden}
+.paper{font-family:'Kalam','Noto Sans Devanagari',cursive;background:repeating-linear-gradient(to bottom,#fff 0px,#fff 34px,#c9ddf4 35px);color:#18365e;border-radius:9px;padding:17px 17px 18px 49px;line-height:2.05;position:relative;box-shadow:0 5px 15px #0004;font-family:'Noto Sans Devanagari',system-ui,sans-serif;overflow:hidden}
 .paper:before{content:"";position:absolute;left:34px;top:0;bottom:0;border-left:2px solid #e99b9b}
-.paper h2{font-size:18px;color:#173d78;margin:0 0 7px;line-height:1.8}
-.paper p{margin:0;min-height:34px}.paper .heading{font-weight:800;color:#174a91}.paper .vvi{color:#a12626;font-weight:800}
+.paper h2{font-family:'Kalam','Noto Sans Devanagari',cursive;font-size:22px;color:#173d78;margin:0 0 7px;line-height:1.8}
+.paper p{font-family:'Kalam','Noto Sans Devanagari',cursive;font-size:18px;margin:0;min-height:34px}.paper .heading{font-weight:800;color:#174a91}.paper .vvi{color:#a12626;font-weight:800}
 .paper .formula{font-weight:800;color:#145b46;letter-spacing:.2px}
-.answer{margin-top:10px;padding:10px 12px;background:#eef5ff;border-left:3px solid #2563eb;color:#18365e;border-radius:7px;line-height:1.8}
+.qa-title{font-family:'Kalam','Noto Sans Devanagari',cursive;font-size:21px;color:#a12626;font-weight:700;margin:12px 0 3px}.qa{font-family:'Kalam','Noto Sans Devanagari',cursive;font-size:18px;line-height:1.85;color:#17365f;border-bottom:1px dashed #9bb5d5;padding:5px 0}.qa b{color:#a12626}.answer{margin-top:10px;padding:10px 12px;background:#eef5ff;border-left:3px solid #2563eb;color:#18365e;border-radius:7px;line-height:1.8}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar button,button{border:0;border-radius:10px;padding:10px 13px;font:inherit;font-weight:700;cursor:pointer}
 .toolbar button{background:#263b5c;color:#fff}.toolbar button.active{background:#facc15;color:#171717}
 .print{background:#facc15;color:#171717;width:100%;margin-top:12px}
@@ -24,7 +25,7 @@ main{max-width:850px;margin:auto;padding:16px 14px 40px}.muted{color:#b7c3d4;fon
 </style></head>
 <body><header><a href="./">← NS Study Academy</a><h1>✍️ टॉपर स्टाइल हैंडराइटिंग नोट्स</h1><div class="muted">Bihar Board • Class 12 • Exam 2027</div></header>
 <main>
-<div class="intro"><span class="pill">कॉपी जैसे नोट्स</span><h2>साफ-सुथरे, परीक्षा-उपयोगी नोट्स</h2><p class="muted">नीली स्याही, कॉपी की लाइनें, लाल रंग में VVI और अलग से सूत्र/मुख्य बिंदु। इन्हें पढ़कर अपनी कॉपी में लिखने का अभ्यास करें।</p></div>
+<div class="intro"><span class="pill">कॉपी जैसे नोट्स</span><h2>हाथ से लिखी कॉपी जैसा पूरा प्रश्न-उत्तर</h2><p class="muted">हैंडराइटिंग-स्टाइल अक्षर, कॉपी की लाइनें, लाल मार्जिन, नीली स्याही और हर टॉपिक के साथ प्रश्न तथा पूरा उत्तर।</p></div>
 <div class="toolbar" aria-label="विषय चुनें">
 <button class="active" onclick="pick('physics',this)">Physics</button><button onclick="pick('chemistry',this)">Chemistry</button><button onclick="pick('biology',this)">Biology</button><button onclick="pick('math',this)">Mathematics</button><button onclick="pick('hindi',this)">Hindi</button><button onclick="pick('english',this)">English</button>
 </div>
@@ -42,7 +43,7 @@ main{max-width:850px;margin:auto;padding:16px 14px 40px}.muted{color:#b7c3d4;fon
 <div class="note-card"><span class="pill">Hindi • पाठ 1</span><div class="paper"><h2>बातचीत — बालकृष्ण भट्ट</h2><p class="heading">पाठ का केंद्रीय भाव</p><p>इस पाठ में बातचीत के महत्व और मनुष्य के सामाजिक जीवन में उसकी उपयोगिता को बताया गया है।</p><p>बातचीत के माध्यम से व्यक्ति अपने विचार, अनुभव और भावनाएँ दूसरों तक पहुँचाता है।</p><p>अच्छी बातचीत के लिए स्पष्टता, सरलता, विनम्रता और उचित भाषा आवश्यक हैं।</p><p class="vvi">★ VVI: लेखक का नाम, पाठ का उद्देश्य तथा बातचीत का महत्व।</p></div><div class="answer"><b>उत्तर लिखने का तरीका:</b> पहले लेखक/पाठ का परिचय, फिर मुख्य विचार और अंत में निष्कर्ष लिखें।</div></div></section>
 <section id="english" class="subject">
 <div class="note-card"><span class="pill">English • Prose 1</span><div class="paper"><h2>The Last Lesson — Alphonse Daudet</h2><p class="heading">Central idea</p><p>The story highlights the importance of one's language and the pain of losing the freedom to learn it.</p><p>Franz is worried because he has not prepared his lesson.</p><p>M. Hamel announces that it is their last French lesson.</p><p>The story teaches us to value education, language and freedom.</p><p class="vvi">★ VVI: Character of Franz, M. Hamel and the central idea.</p></div><div class="answer"><b>Exam tip:</b> Write a direct opening sentence, add two supporting points and finish with the message of the story.</div></div></section>
-<div class="tip">ध्यान दें: ये नए, साफ-सुथरे नोट्स के नमूने हैं; अभी सभी 6 विषयों के सभी अध्याय पूरे नहीं हुए हैं। परीक्षा में लिखने से पहले अपने बिहार बोर्ड की निर्धारित पुस्तक से मिलान करें। प्रिंट / PDF सेव करने पर चुने हुए विषय के नोट्स प्रिंट होंगे।</div>
+<div class="tip">ध्यान दें: ये हैंडराइटिंग-स्टाइल प्रश्न-उत्तर का पहला विस्तारित सेट है। अभी सभी 6 विषयों के सभी अध्याय पूरे नहीं हुए हैं; आगे हर अध्याय के सभी महत्वपूर्ण प्रश्नों के पूरे उत्तर जोड़ने होंगे। परीक्षा में लिखने से पहले अपने बिहार बोर्ड की निर्धारित पुस्तक से मिलान करें। प्रिंट / PDF सेव करने पर चुने हुए विषय के नोट्स प्रिंट होंगे।</div>
 <button class="print" onclick="window.print()">🖨️ नोट्स प्रिंट करें / PDF सेव करें</button>
 </main>
 <script>
