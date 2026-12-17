@@ -9,11 +9,12 @@ A mobile-first study website for Bihar Board Class 12 learners.
 - Chapter-wise practice, whole-subject mixed practice and a full mixed test.
 - Answer feedback and progress counters saved in the browser on the same device.
 - A short practice model set for each subject, plus links to the BSEB model-paper directory and a clearly labeled third-party mirror index.
-- Printable sample notes and a repeated-topic practice page.
+- Printable sample notes, a repeated-topic practice page, and a chapter-wise starter subjective Q&A page covering all six listed subjects.
 
 ## Important limitations
 - The 105 MCQs are a starter bank, not a complete question bank or a guarantee of exam questions. Several chapters have only one starter question.
-- The notes page currently contains selected short examples, not complete chapter-wise notes.
+- The notes page still contains selected short examples, not complete chapter-wise notes.
+- The subjective page is a starter set (one question per listed chapter), not a complete board-question archive; answers should be checked against the current prescribed textbook and syllabus.
 - Academy practice sets are not official BSEB papers. A question is not called a verified PYQ unless it is checked against the original paper.
 - Progress is stored locally in the browser and may not carry over to another device or browser.
 - This is an independent student project, not an official BSEB app.
