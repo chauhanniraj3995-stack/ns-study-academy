@@ -1,0 +1,12 @@
+// Firebase Web App configuration template for NS Study Academy.
+// After creating your Firebase Web App, copy its config values here
+// and save this file as firebase-config.js (do not paste passwords or OTPs).
+// Firebase web config is public client configuration; protect data with Firebase Security Rules.
+window.NS_FIREBASE_CONFIG = {
+  apiKey: "PASTE_API_KEY_HERE",
+  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+  projectId: "PASTE_PROJECT_ID",
+  storageBucket: "PASTE_PROJECT_ID.firebasestorage.app",
+  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
+  appId: "PASTE_APP_ID"
+};
