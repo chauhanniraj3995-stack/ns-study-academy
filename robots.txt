@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chauhanniraj3995-stack.github.io/ns-study-academy/sitemap.xml
