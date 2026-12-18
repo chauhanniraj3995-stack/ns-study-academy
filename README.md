@@ -24,3 +24,10 @@ Open `index.html` in a browser. For install/offline support, serve this folder o
 
 ## Deploy
 GitHub Pages is configured for the `main` branch and root folder in repository Settings → Pages.
+
+
+## AI हेल्पलाइन
+- मोबाइल-फ्रेंडली हिंदी AI चैट पेज: `ai-help.html`.
+- सुरक्षित Cloudflare Worker backend: `worker/ai-help.js`.
+- Cloudflare secret, model और deploy निर्देश: `AI-HELPLINE-SETUP.md`.
+- Worker deploy और secret configure होने तक चैट पेज live AI जवाब नहीं देगा; API key को कभी frontend या GitHub में न रखें.
