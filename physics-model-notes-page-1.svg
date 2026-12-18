@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+<defs><pattern id="lines" width="900" height="42" patternUnits="userSpaceOnUse"><path d="M0 41.5H900" stroke="#b9d8ef" stroke-width="1.5"/></pattern></defs>
+<rect width="900" height="1200" fill="#fffdf4"/><rect x="0" y="0" width="900" height="1200" fill="url(#lines)"/>
+<path d="M105 0V1200" stroke="#e99a9a" stroke-width="2"/>
+<rect x="28" y="24" width="844" height="1150" rx="12" fill="none" stroke="#d8c9a7" stroke-width="3"/>
+<text x="450" y="78" text-anchor="middle" font-size="39" font-weight="bold" fill="#183b72" font-family="Kalam, 'Comic Sans MS', sans-serif">NS STUDY ACADEMY</text>
+<text x="450" y="125" text-anchor="middle" font-size="29" fill="#a12b24" font-family="Kalam, 'Comic Sans MS', sans-serif">कक्षा 12 • भौतिक विज्ञान • मॉडल पेपर 2027</text>
+<text x="135" y="180" font-size="31" font-weight="bold" fill="#173e7a" font-family="Kalam, 'Comic Sans MS', sans-serif">महत्वपूर्ण प्रश्न–उत्तर — पेज 1</text>
+<text x="135" y="240" font-size="26" font-weight="bold" fill="#173e7a" font-family="Kalam, 'Comic Sans MS', sans-serif">प्र.1 विद्युत आवेश का SI मात्रक क्या है?</text>
+<text x="150" y="280" font-size="23" fill="#202b45" font-family="Kalam, 'Comic Sans MS', sans-serif">उत्तर: कूलॉम (C)। आवेश का प्रतीक q है।</text>
+<text x="135" y="385" font-size="26" font-weight="bold" fill="#173e7a" font-family="Kalam, 'Comic Sans MS', sans-serif">प्र.2 कूलॉम का नियम लिखिए।</text>
+<text x="150" y="425" font-size="23" fill="#202b45" font-family="Kalam, 'Comic Sans MS', sans-serif">उत्तर: दो स्थिर बिंदु आवेशों के बीच बल, आवेशों के गुणनफल के समानुपाती और दूरी के वर्ग के व्युत्क्रमानुपाती होता है।</text>
+<text x="165" y="461" font-size="22" fill="#a12b24" font-family="Kalam, 'Comic Sans MS', sans-serif">F = (1 / 4πε₀) × |q₁q₂| / r²</text><text x="135" y="530" font-size="26" font-weight="bold" fill="#173e7a" font-family="Kalam, 'Comic Sans MS', sans-serif">प्र.3 विद्युत विभवांतर की परिभाषा एवं SI इकाई लिखें।</text>
+<text x="150" y="570" font-size="23" fill="#202b45" font-family="Kalam, 'Comic Sans MS', sans-serif">उत्तर: प्रति इकाई धन परीक्षण आवेश को एक बिंदु से दूसरे बिंदु तक ले जाने में किया गया कार्य विभवांतर है।</text>
+<text x="165" y="606" font-size="22" fill="#a12b24" font-family="Kalam, 'Comic Sans MS', sans-serif">V = W/q ; SI इकाई = वोल्ट (V)</text><text x="135" y="675" font-size="26" font-weight="bold" fill="#173e7a" font-family="Kalam, 'Comic Sans MS', sans-serif">प्र.4 संधारित्र की धारिता किसे कहते हैं?</text>
+<text x="150" y="715" font-size="23" fill="#202b45" font-family="Kalam, 'Comic Sans MS', sans-serif">उत्तर: किसी चालक/संधारित्र पर आवेश और विभवांतर के अनुपात को धारिता कहते हैं।</text>
+<text x="165" y="751" font-size="22" fill="#a12b24" font-family="Kalam, 'Comic Sans MS', sans-serif">C = Q/V ; SI इकाई = फैरड (F)</text><text x="135" y="820" font-size="26" font-weight="bold" fill="#173e7a" font-family="Kalam, 'Comic Sans MS', sans-serif">प्र.5 ओम का नियम लिखिए।</text>
+<text x="150" y="860" font-size="23" fill="#202b45" font-family="Kalam, 'Comic Sans MS', sans-serif">उत्तर: ताप एवं अन्य भौतिक अवस्थाएँ स्थिर रहने पर चालक में धारा, विभवांतर के समानुपाती होती है।</text>
+<text x="165" y="896" font-size="22" fill="#a12b24" font-family="Kalam, 'Comic Sans MS', sans-serif">V = IR</text><text x="135" y="965" font-size="26" font-weight="bold" fill="#173e7a" font-family="Kalam, 'Comic Sans MS', sans-serif">प्र.6 विद्युत शक्ति का सूत्र और SI इकाई लिखें।</text>
+<text x="150" y="1005" font-size="23" fill="#202b45" font-family="Kalam, 'Comic Sans MS', sans-serif">उत्तर: विद्युत ऊर्जा के उपभोग की दर विद्युत शक्ति है।</text>
+<text x="165" y="1041" font-size="22" fill="#a12b24" font-family="Kalam, 'Comic Sans MS', sans-serif">P = VI = I²R = V²/R ; इकाई = वाट (W)</text>
+<text x="450" y="1135" text-anchor="middle" font-size="22" fill="#a12b24" font-family="Kalam, 'Comic Sans MS', sans-serif">अभ्यास सामग्री • आधिकारिक BSEB प्रश्नपत्र नहीं</text>
+</svg>
