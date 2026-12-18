@@ -1,0 +1,7 @@
+name = "ns-study-academy-ai"
+main = "worker/ai-help.js"
+compatibility_date = "2026-12-18"
+
+[vars]
+OPENAI_MODEL = "gpt-6-luna"
+ALLOWED_ORIGIN = "https://chauhanniraj3995-stack.github.io"
