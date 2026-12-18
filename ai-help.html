@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><meta name="description" content="NS Study Academy AI हेल्पलाइन - कक्षा 12 के सवालों के आसान हिंदी में जवाब।">
+<title>AI हेल्पलाइन | NS Study Academy</title>
+<style>
+:root{--bg:#0b1220;--panel:#17243a;--line:#34445e;--gold:#facc15;--muted:#b7c3d4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f8fafc;font-family:system-ui,'Noto Sans Devanagari',sans-serif}
+header{padding:15px;background:#121e31;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+header a{color:var(--gold);text-decoration:none;font-weight:700}header h1{font-size:19px;margin:0}header p{margin:3px 0 0;color:var(--muted);font-size:12px}
+main{max-width:760px;margin:auto;padding:14px 12px 24px}.intro,.chat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px}
+.intro h2{margin:0 0 6px;font-size:19px}.muted{color:var(--muted);font-size:13px;line-height:1.55}
+#messages{height:min(56vh,560px);min-height:280px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 12px}
+.msg{max-width:90%;padding:11px 13px;border-radius:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{align-self:flex-end;background:#29446a}.bot{align-self:flex-start;background:#101827;border:1px solid var(--line)}
+form{display:flex;gap:8px;align-items:flex-end}textarea{flex:1;min-width:0;resize:vertical;min-height:48px;max-height:130px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0b1220;color:white;font:inherit}
+button{border:0;border-radius:12px;padding:13px 17px;background:var(--gold);color:#171717;font-weight:800;font:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:wait}
+.quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.quick button{background:#22334d;color:#fff;border:1px solid var(--line);font-size:12px;padding:8px 10px}
+.status{font-size:12px;color:var(--muted);margin-top:8px}.warn{color:#fde68a}.foot{font-size:11px;color:#8998ad;line-height:1.5;margin:12px 2px}
+@media(max-width:430px){form{gap:6px}button#send{padding:12px}.msg{max-width:96%}}
+</style>
+</head>
+<body>
+<header><a href="./index.html">← वापस</a><div><h1>🤖 NS Study Academy AI हेल्पलाइन</h1><p>कक्षा 12 • छह विषय • आसान हिंदी में मदद</p></div></header>
+<main>
+<section class="intro"><h2>नमस्ते विद्यार्थी! 👋</h2><div class="muted">Physics, Chemistry, Biology, Mathematics, Hindi और English के सवाल पूछें। AI सरल भाषा में समझाने, उदाहरण देने और अभ्यास कराने की कोशिश करेगा।</div>
+<div class="quick">
+<button type="button" data-q="विद्युत विभव को आसान भाषा में उदाहरण सहित समझाइए।">Physics सवाल</button>
+<button type="button" data-q="मोलरता क्या है? सूत्र और उदाहरण बताइए।">Chemistry सवाल</button>
+<button type="button" data-q="DNA की संरचना आसान हिंदी में समझाइए।">Biology सवाल</button>
+<button type="button" data-q="अवकलज क्या होता है? एक आसान उदाहरण दीजिए।">Maths सवाल</button>
+</div></section>
+<section class="chat"><div id="messages" aria-live="polite"><div class="msg bot">नमस्ते! मैं NS Study Academy AI हेल्पलाइन हूँ। अपना सवाल लिखिए। मैं आसान हिंदी में उत्तर देने की कोशिश करूँगा।</div></div>
+<form id="chatForm"><textarea id="question" maxlength="2000" placeholder="अपना सवाल यहाँ लिखें..." required></textarea><button id="send" type="submit">भेजें</button></form>
+<div id="status" class="status">AI सर्वर की स्थिति जाँची जा रही है…</div>
+</section>
+<p class="foot">ध्यान दें: AI के उत्तरों में गलती हो सकती है। परीक्षा की तैयारी में अपनी निर्धारित पाठ्यपुस्तक और शिक्षक से भी मिलान करें। इस चैट में निजी जानकारी, पासवर्ड या OTP न लिखें।</p>
+</main>
+<script>
+/* Worker deploy होने के बाद नीचे अपना सार्वजनिक Worker URL डालें। API key यहाँ कभी न डालें। */
+const AI_API_URL = "https://YOUR-WORKER-NAME.YOUR-ACCOUNT.workers.dev";
+const messagesEl=document.getElementById("messages"),form=document.getElementById("chatForm"),input=document.getElementById("question"),send=document.getElementById("send"),statusEl=document.getElementById("status");
+const history=[];
+function addMessage(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;messagesEl.appendChild(d);messagesEl.scrollTop=messagesEl.scrollHeight;return d}
+function addStatus(t,cls){statusEl.textContent=t;statusEl.className="status "+(cls||"")}
+function configured(){return AI_API_URL.startsWith("https://")&&!AI_API_URL.includes("YOUR-WORKER-NAME")}
+if(configured()){addStatus("AI हेल्पलाइन तैयार है। सवाल पूछ सकते हैं।");}else{addStatus("AI सर्वर का सुरक्षित URL अभी जोड़ा जाना बाकी है। सर्वर सेटअप पूरा होने पर चैट चालू होगी।","warn");}
+document.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.q;input.focus()}));
+form.addEventListener("submit",async e=>{
+ e.preventDefault();const q=input.value.trim();if(!q)return;if(!configured()){addStatus("AI सर्वर अभी deploy/configure नहीं हुआ है। Worker URL सेट होने के बाद जवाब मिलेंगे।","warn");return;}
+ if(send.disabled)return;
+ addMessage(q,"user");input.value="";send.disabled=true;send.textContent="…";addStatus("AI जवाब तैयार कर रहा है…");
+ const pending=addMessage("सोच रहा हूँ…","bot");
+ try{
+  const payload=[...history,{role:"user",content:q}].slice(-10);
+  const res=await fetch(AI_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:payload})});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(data.error||"सर्वर से जवाब नहीं मिला।");
+  const answer=String(data.answer||"माफ़ कीजिए, अभी जवाब नहीं मिला।");
+  pending.textContent=answer;history.push({role:"user",content:q},{role:"assistant",content:answer});
+  while(history.length>10)history.shift();addStatus("जवाब मिल गया। अगला सवाल पूछ सकते हैं।");
+ }catch(err){pending.textContent="अभी जवाब नहीं मिल सका। थोड़ी देर बाद फिर कोशिश करें।";addStatus(err.message||"कनेक्शन में समस्या है।","warn");}
+ finally{send.disabled=false;send.textContent="भेजें";input.focus();}
+});
+</script>
+</body></html>
