@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+<defs><pattern id="lines" width="900" height="42" patternUnits="userSpaceOnUse"><path d="M0 41.5H900" stroke="#b9d8ef" stroke-width="1.5"/></pattern></defs>
+<rect width="900" height="1200" fill="#fffdf4"/><rect x="0" y="0" width="900" height="1200" fill="url(#lines)"/>
+<path d="M105 0V1200" stroke="#e99a9a" stroke-width="2"/>
+<rect x="28" y="24" width="844" height="1150" rx="12" fill="none" stroke="#d8c9a7" stroke-width="3"/>
+<text x="450" y="78" text-anchor="middle" font-size="39" font-weight="bold" fill="#183b72" font-family="Kalam, 'Comic Sans MS', sans-serif">NS STUDY ACADEMY</text>
+<text x="450" y="125" text-anchor="middle" font-size="29" fill="#a12b24" font-family="Kalam, 'Comic Sans MS', sans-serif">कक्षा 12 • भौतिक विज्ञान • मॉडल पेपर 2027</text>
+<text x="135" y="180" font-size="31" font-weight="bold" fill="#173e7a" font-family="Kalam, 'Comic Sans MS', sans-serif">महत्वपूर्ण प्रश्न–उत्तर — पेज 2</text>
+<text x="135" y="240" font-size="26" font-weight="bold" fill="#173e7a" font-family="Kalam, 'Comic Sans MS', sans-serif">प्र.7 गतिमान आवेश पर चुंबकीय बल का सूत्र लिखें।</text>
+<text x="150" y="280" font-size="23" fill="#202b45" font-family="Kalam, 'Comic Sans MS', sans-serif">उत्तर: चुंबकीय क्षेत्र में वेग v से चल रहे आवेश q पर बल लगता है।</text>
+<text x="165" y="316" font-size="22" fill="#a12b24" font-family="Kalam, 'Comic Sans MS', sans-serif">F = qvB sinθ</text><text x="135" y="385" font-size="26" font-weight="bold" fill="#173e7a" font-family="Kalam, 'Comic Sans MS', sans-serif">प्र.8 फैराडे का विद्युतचुंबकीय प्रेरण नियम लिखें।</text>
+<text x="150" y="425" font-size="23" fill="#202b45" font-family="Kalam, 'Comic Sans MS', sans-serif">उत्तर: परिपथ से संबद्ध चुंबकीय फ्लक्स में परिवर्तन होने पर प्रेरित विद्युत वाहक बल उत्पन्न होता है।</text>
+<text x="165" y="461" font-size="22" fill="#a12b24" font-family="Kalam, 'Comic Sans MS', sans-serif">ε = − dΦB/dt</text><text x="135" y="530" font-size="26" font-weight="bold" fill="#173e7a" font-family="Kalam, 'Comic Sans MS', sans-serif">प्र.9 ट्रांसफॉर्मर किस सिद्धांत पर कार्य करता है?</text>
+<text x="150" y="570" font-size="23" fill="#202b45" font-family="Kalam, 'Comic Sans MS', sans-serif">उत्तर: पारस्परिक प्रेरण के सिद्धांत पर। यह प्रत्यावर्ती वोल्टेज को बढ़ाता या घटाता है।</text>
+<text x="135" y="675" font-size="26" font-weight="bold" fill="#173e7a" font-family="Kalam, 'Comic Sans MS', sans-serif">प्र.10 पूर्ण आंतरिक परावर्तन की दो शर्तें लिखें।</text>
+<text x="150" y="715" font-size="23" fill="#202b45" font-family="Kalam, 'Comic Sans MS', sans-serif">उत्तर: (1) प्रकाश सघन माध्यम से विरल माध्यम में जाए। (2) आपतन कोण क्रांतिक कोण से बड़ा हो।</text>
+<text x="135" y="820" font-size="26" font-weight="bold" fill="#173e7a" font-family="Kalam, 'Comic Sans MS', sans-serif">प्र.11 प्रकाश-विद्युत प्रभाव क्या है?</text>
+<text x="150" y="860" font-size="23" fill="#202b45" font-family="Kalam, 'Comic Sans MS', sans-serif">उत्तर: उपयुक्त आवृत्ति का प्रकाश धातु पर पड़ने से इलेक्ट्रॉनों का उत्सर्जन प्रकाश-विद्युत प्रभाव कहलाता है।</text>
+<text x="165" y="896" font-size="22" fill="#a12b24" font-family="Kalam, 'Comic Sans MS', sans-serif">अधिकतम गतिज ऊर्जा: Kmax = hν − φ</text><text x="135" y="965" font-size="26" font-weight="bold" fill="#173e7a" font-family="Kalam, 'Comic Sans MS', sans-serif">प्र.12 डी-ब्रॉग्ली तरंगदैर्ध्य का सूत्र लिखें।</text>
+<text x="150" y="1005" font-size="23" fill="#202b45" font-family="Kalam, 'Comic Sans MS', sans-serif">उत्तर: गतिमान कण से संबद्ध तरंगदैर्ध्य को डी-ब्रॉग्ली तरंगदैर्ध्य कहते हैं।</text>
+<text x="165" y="1041" font-size="22" fill="#a12b24" font-family="Kalam, 'Comic Sans MS', sans-serif">λ = h/p = h/mv</text>
+<text x="450" y="1135" text-anchor="middle" font-size="22" fill="#a12b24" font-family="Kalam, 'Comic Sans MS', sans-serif">अभ्यास सामग्री • आधिकारिक BSEB प्रश्नपत्र नहीं</text>
+</svg>
