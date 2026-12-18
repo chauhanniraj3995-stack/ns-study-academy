@@ -38,30 +38,37 @@ button{border:0;border-radius:12px;padding:13px 17px;background:var(--gold);colo
 <p class="foot">ध्यान दें: AI के उत्तरों में गलती हो सकती है। परीक्षा की तैयारी में अपनी निर्धारित पाठ्यपुस्तक और शिक्षक से भी मिलान करें। इस चैट में निजी जानकारी, पासवर्ड या OTP न लिखें।</p>
 </main>
 <script>
-/* Worker deploy होने के बाद नीचे अपना सार्वजनिक Worker URL डालें। API key यहाँ कभी न डालें। */
-const AI_API_URL = "https://YOUR-WORKER-NAME.YOUR-ACCOUNT.workers.dev";
+const AI_API_URL="https://YOUR-WORKER-NAME.YOUR-ACCOUNT.workers.dev";
 const messagesEl=document.getElementById("messages"),form=document.getElementById("chatForm"),input=document.getElementById("question"),send=document.getElementById("send"),statusEl=document.getElementById("status");
-const history=[];
 function addMessage(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;messagesEl.appendChild(d);messagesEl.scrollTop=messagesEl.scrollHeight;return d}
-function addStatus(t,cls){statusEl.textContent=t;statusEl.className="status "+(cls||"")}
-function configured(){return AI_API_URL.startsWith("https://")&&!AI_API_URL.includes("YOUR-WORKER-NAME")}
-if(configured()){addStatus("AI हेल्पलाइन तैयार है। सवाल पूछ सकते हैं।");}else{addStatus("AI सर्वर का सुरक्षित URL अभी जोड़ा जाना बाकी है। सर्वर सेटअप पूरा होने पर चैट चालू होगी।","warn");}
+function status(t){statusEl.textContent=t;statusEl.className="status warn"}
+function online(){return AI_API_URL.startsWith("https://")&&!AI_API_URL.includes("YOUR-WORKER-NAME")}
+function offlineAnswer(raw){
+ const q=raw.toLowerCase(),has=(...w)=>w.some(x=>q.includes(x));
+ if(has("नमस्ते","hello","hi","हेलो"))return "नमस्ते! NS Study Academy ऑफलाइन हेल्पलाइन में आपका स्वागत है। छहों विषयों के सवाल पूछें।";
+ if(has("विद्युत विभव","potential"))return "विद्युत विभव: इकाई धन आवेश को अनंत से किसी बिंदु तक लाने में किया गया कार्य। सूत्र V = W/q, SI मात्रक वोल्ट (V)।";
+ if(has("ओम का नियम","ohm","ओम"))return "ओम का नियम: स्थिर ताप पर V ∝ I। सूत्र V = IR, जहाँ V विभवांतर, I धारा और R प्रतिरोध है।";
+ if(has("मोलरता","molarity"))return "मोलरता (M) = विलेय के मोल / विलयन का आयतन (लीटर में)। इकाई mol L⁻¹।";
+ if(has("अवोगाद्रो"))return "अवोगाद्रो संख्या 6.022 × 10²³ mol⁻¹ है। एक मोल में इतने मूल कण होते हैं।";
+ if(has("dna","डीएनए"))return "DNA का पूरा नाम डीऑक्सीराइबोन्यूक्लिक अम्ल है। यह आनुवंशिक सूचना का वाहक है और इसकी संरचना दोहरी कुंडली होती है।";
+ if(has("कोशिका"))return "कोशिका जीवों की संरचनात्मक और क्रियात्मक इकाई है। कोशिका झिल्ली पदार्थों के आवागमन को नियंत्रित करती है।";
+ if(has("प्रकाश संश्लेषण"))return "प्रकाश संश्लेषण में हरे पौधे प्रकाश की ऊर्जा से CO₂ और जल से भोजन बनाते हैं तथा ऑक्सीजन छोड़ते हैं।";
+ if(has("अवकलज","derivative"))return "अवकलज परिवर्तन की तात्कालिक दर बताता है। यदि y = x², तो dy/dx = 2x।";
+ if(has("समाकलन","integration"))return "समाकलन अवकलन की उलटी प्रक्रिया है। ∫xⁿ dx = xⁿ⁺¹/(n+1) + C (n ≠ −1)।";
+ if(has("english","अंग्रेजी","tense","grammar"))return "Simple Present: I study every day. Negative: I do not study every day. Question: Do I study every day?";
+ if(has("हिंदी","hindi","निबंध","पत्र"))return "हिंदी के उत्तर में भूमिका, मुख्य विषय और निष्कर्ष साफ-साफ लिखें। पाठ/लेखक का नाम बताकर सवाल पूछें।";
+ if(has("physics","भौतिक","chemistry","रसायन","biology","जीव","math","गणित"))return "आपका विषय समझ आया। यह ऑफलाइन संस्करण चुने हुए प्रश्नों के उत्तर देता है। अध्याय और टॉपिक का नाम लिखें; हर नए सवाल का AI जैसा उत्तर ऑफलाइन संभव नहीं है।";
+ return "ऑफलाइन हेल्पलाइन चालू है। इसमें चुने हुए सामान्य प्रश्नों के उत्तर उपलब्ध हैं। नए और कठिन सवालों के लिए इंटरनेट वाला AI सर्वर जरूरी होगा। विषय और अध्याय लिखें।";
+}
+status(online()?"ऑनलाइन AI और ऑफलाइन सहायता उपलब्ध।":"ऑफलाइन हेल्पलाइन चालू है • इंटरनेट के बिना सामान्य मदद मिलेगी।");
 document.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.q;input.focus()}));
 form.addEventListener("submit",async e=>{
- e.preventDefault();const q=input.value.trim();if(!q)return;if(!configured()){addStatus("AI सर्वर अभी deploy/configure नहीं हुआ है। Worker URL सेट होने के बाद जवाब मिलेंगे।","warn");return;}
- if(send.disabled)return;
- addMessage(q,"user");input.value="";send.disabled=true;send.textContent="…";addStatus("AI जवाब तैयार कर रहा है…");
- const pending=addMessage("सोच रहा हूँ…","bot");
- try{
-  const payload=[...history,{role:"user",content:q}].slice(-10);
-  const res=await fetch(AI_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:payload})});
-  const data=await res.json().catch(()=>({}));
-  if(!res.ok)throw new Error(data.error||"सर्वर से जवाब नहीं मिला।");
-  const answer=String(data.answer||"माफ़ कीजिए, अभी जवाब नहीं मिला।");
-  pending.textContent=answer;history.push({role:"user",content:q},{role:"assistant",content:answer});
-  while(history.length>10)history.shift();addStatus("जवाब मिल गया। अगला सवाल पूछ सकते हैं।");
- }catch(err){pending.textContent="अभी जवाब नहीं मिल सका। थोड़ी देर बाद फिर कोशिश करें।";addStatus(err.message||"कनेक्शन में समस्या है।","warn");}
- finally{send.disabled=false;send.textContent="भेजें";input.focus();}
+ e.preventDefault();const q=input.value.trim();if(!q||send.disabled)return;addMessage(q,"user");input.value="";send.disabled=true;send.textContent="…";
+ const pending=addMessage("जवाब तैयार हो रहा है…","bot");
+ if(!online()){pending.textContent=offlineAnswer(q);status("ऑफलाइन उत्तर • सीमित विषय-सहायता");send.disabled=false;send.textContent="भेजें";return}
+ try{const r=await fetch(AI_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:q}]})});const d=await r.json();if(!r.ok)throw Error();pending.textContent=d.answer||offlineAnswer(q)}
+ catch{pending.textContent=offlineAnswer(q);status("सर्वर उपलब्ध नहीं • ऑफलाइन उत्तर दिखाया गया।")}
+ finally{send.disabled=false;send.textContent="भेजें";input.focus()}
 });
 </script>
 </body></html>
