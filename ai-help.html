@@ -24,7 +24,7 @@ button{border:0;border-radius:12px;padding:13px 17px;background:var(--gold);colo
 <body>
 <header><a href="./index.html">← वापस</a><div><h1>🤖 NS Study Academy AI हेल्पलाइन</h1><p>कक्षा 12 • छह विषय • आसान हिंदी में मदद</p></div></header>
 <main>
-<section class="intro"><h2>नमस्ते विद्यार्थी! 👋</h2><div class="muted">Physics, Chemistry, Biology, Mathematics, Hindi और English के सवाल पूछें। AI सरल भाषा में समझाने, उदाहरण देने और अभ्यास कराने की कोशिश करेगा।</div>
+<section class="intro"><h2>नमस्ते विद्यार्थी! 👋</h2><div class="muted">किसी भी विषय का सवाल पूछें—पढ़ाई, सामान्य ज्ञान, विज्ञान, गणित, भाषा या रोजमर्रा की जानकारी। ऑनलाइन AI जुड़ने पर यह सरल भाषा में उत्तर देने की कोशिश करेगा।</div>
 <div class="quick">
 <button type="button" data-q="विद्युत विभव को आसान भाषा में उदाहरण सहित समझाइए।">Physics सवाल</button>
 <button type="button" data-q="मोलरता क्या है? सूत्र और उदाहरण बताइए।">Chemistry सवाल</button>
@@ -40,6 +40,7 @@ button{border:0;border-radius:12px;padding:13px 17px;background:var(--gold);colo
 <script>
 const AI_API_URL="https://YOUR-WORKER-NAME.YOUR-ACCOUNT.workers.dev";
 const messagesEl=document.getElementById("messages"),form=document.getElementById("chatForm"),input=document.getElementById("question"),send=document.getElementById("send"),statusEl=document.getElementById("status");
+const chatHistory=[];
 function addMessage(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;messagesEl.appendChild(d);messagesEl.scrollTop=messagesEl.scrollHeight;return d}
 function status(t){statusEl.textContent=t;statusEl.className="status warn"}
 function online(){return AI_API_URL.startsWith("https://")&&!AI_API_URL.includes("YOUR-WORKER-NAME")}
@@ -63,10 +64,10 @@ function offlineAnswer(raw){
 status(online()?"ऑनलाइन AI और ऑफलाइन सहायता उपलब्ध।":"ऑफलाइन हेल्पलाइन चालू है • इंटरनेट के बिना सामान्य मदद मिलेगी।");
 document.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.q;input.focus()}));
 form.addEventListener("submit",async e=>{
- e.preventDefault();const q=input.value.trim();if(!q||send.disabled)return;addMessage(q,"user");input.value="";send.disabled=true;send.textContent="…";
+ e.preventDefault();const q=input.value.trim();if(!q||send.disabled)return;addMessage(q,"user");chatHistory.push({role:"user",content:q});input.value="";send.disabled=true;send.textContent="…";
  const pending=addMessage("जवाब तैयार हो रहा है…","bot");
  if(!online()){pending.textContent=offlineAnswer(q);status("ऑफलाइन उत्तर • सीमित विषय-सहायता");send.disabled=false;send.textContent="भेजें";return}
- try{const r=await fetch(AI_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:q}]})});const d=await r.json();if(!r.ok)throw Error();pending.textContent=d.answer||offlineAnswer(q)}
+ try{const r=await fetch(AI_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:chatHistory.slice(-10)})});const d=await r.json();if(!r.ok)throw Error();pending.textContent=d.answer||offlineAnswer(q);if(d.answer)chatHistory.push({role:"assistant",content:d.answer})}
  catch{pending.textContent=offlineAnswer(q);status("सर्वर उपलब्ध नहीं • ऑफलाइन उत्तर दिखाया गया।")}
  finally{send.disabled=false;send.textContent="भेजें";input.focus()}
 });
