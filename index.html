@@ -140,7 +140,8 @@ const bank=[
 ];
 let current=[],pos=0,score=0,done=Number(localStorage.getItem('ns_done')||0),allCorrect=Number(localStorage.getItem('ns_correct')||0);
 const $=id=>document.getElementById(id);
-function home(){$('home').hidden=false;$('studyPanel').hidden=true;$('detail').hidden=true;$('quiz').hidden=true}\nfunction openStudy(file,title){$('home').hidden=true;$('detail').hidden=true;$('quiz').hidden=true;$('studyPanel').hidden=false;$('studyTitle').textContent=title;$('studyFrame').src='./'+file;window.scrollTo(0,0)}
+function home(){$('home').hidden=false;$('studyPanel').hidden=true;$('detail').hidden=true;$('quiz').hidden=true}
+function openStudy(file,title){$('home').hidden=true;$('detail').hidden=true;$('quiz').hidden=true;$('studyPanel').hidden=false;$('studyTitle').textContent=title;$('studyFrame').src='./'+file;window.scrollTo(0,0)}
 function chapterDuration(subject,j){
 const hours={
 Physics:['2–3','2–3','2–3','2–3','1.5–2','2–3','2–3','1.5–2','3–4','2–3','2–3','1.5–2','1.5–2','2–3'],
