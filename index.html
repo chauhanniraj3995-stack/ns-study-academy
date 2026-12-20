@@ -163,6 +163,7 @@ function answer(i){let q=current[pos];let opts=document.querySelectorAll('.optio
 function nextQ(){pos++;if(pos<current.length)renderQuiz();else{$('quizBody').innerHTML='<div class="card"><h2>अभ्यास पूरा!</h2><h1>'+score+' / '+current.length+'</h1><p class="muted">यह शुरुआती अभ्यास सेट है; प्रश्न बैंक आगे बढ़ाया जाएगा।</p><button class="primary" onclick="startQuiz()">फिर से अभ्यास करें</button></div>'}}
 subjects.forEach((s,i)=>{let b=document.createElement('button');b.className='subject';b.innerHTML='<span style="font-size:25px">'+s.icon+'</span><b>'+s.name+'</b><small class="muted">'+s.hi+' • '+s.chapters.length+' अध्याय सूचीबद्ध</small>';b.onclick=()=>openSubject(i);$('subjects').appendChild(b)});
 window.addEventListener('ns-auth-ready',function(){var btn=$('nsLogout');if(btn)btn.hidden=false;});
+if(window.NS_CURRENT_USER){$('nsLogout').hidden=false;}
 $('nsLogout').addEventListener('click',async function(){var btn=$('nsLogout');btn.disabled=true;btn.textContent='लॉगआउट हो रहा है…';try{await firebase.auth().signOut();location.replace('./login.html');}catch(e){btn.disabled=false;btn.textContent='लॉगआउट';alert('लॉगआउट नहीं हो सका। इंटरनेट कनेक्शन जाँचें और दोबारा प्रयास करें।');}});
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
