@@ -11,14 +11,20 @@
 <div class="warn"><b>डेटा की ईमानदार स्थिति:</b> यह विश्लेषण डैशबोर्ड है। पाँचों वर्षों के सभी मूल प्रश्नपत्रों के हर सेट का प्रश्न-दर-प्रश्न सत्यापन अभी पूरा नहीं हुआ है। इसलिए नीचे दिए गए विषय <b>अभ्यास के लिए संभावित टॉपिक</b> हैं, Verified PYQ या अध्यायवार आवृत्ति नहीं। किसी प्रश्न को Verified तभी चिह्नित करें जब उसका वर्ष, सेट और मूल पेपर में प्रश्न संख्या मिल जाए।</div>
 <section class="card"><span class="tag">विश्लेषण फिल्टर</span><div class="row"><div><p class="muted">विषय</p><select id="subject"></select></div><div><p class="muted">वर्ष</p><select id="year"><option value="all">सभी वर्ष (2022–2026)</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option></select></div><div><p class="muted">प्रश्न प्रकार</p><select id="kind"><option value="all">सभी प्रकार</option><option>Objective</option><option>लघु उत्तरीय</option><option>दीर्घ उत्तरीय</option><option>Numerical</option></select></div></div><div class="muted" id="filterNote">विषय चुनकर अभ्यास टॉपिक देखें।</div></section>
 <section class="card"><h2 id="heading">विषयवार टॉपिक</h2><div id="topics"></div></section>
-<section class="card"><h2>प्रश्नपत्र सत्यापन रिकॉर्ड</h2><p class="muted">किसी प्रश्न को वास्तविक PYQ रिकॉर्ड में जोड़ते समय ये विवरण सुरक्षित रखें:</p>
+
+<section class="card" id="practice-pdfs">
+<h2>📚 NS Study Academy — 2027 अभ्यास PDF</h2>
+<p class="muted">सभी छह विषयों के लिए मौलिक अभ्यास प्रश्न। यह पुराने वर्षों का असली प्रश्नपत्र नहीं है। विषय चुनें और PDF बनाने के लिए प्रिंट विकल्प खोलें।</p>
+<div class="row"><div><p class="muted">विषय चुनें</p><select id="pdfSubject"><option value="Physics">Physics — भौतिक विज्ञान</option><option value="Chemistry">Chemistry — रसायन विज्ञान</option><option value="Biology">Biology — जीव विज्ञान</option><option value="Mathematics">Mathematics — गणित</option><option value="Hindi">Hindi — हिंदी</option><option value="English">English — अंग्रेज़ी</option></select></div><div style="align-self:end"><button id="makePdf" style="width:100%;background:#facc15;color:#171717;border:0;border-radius:9px;padding:12px;font-weight:800">इस विषय की PDF तैयार करें</button></div></div>
+<p class="muted">मोबाइल में प्रिंट स्क्रीन खुले तो “Save as PDF” चुनें।</p>
+<div id="pdfInfo" class="muted">प्रत्येक विषय में वस्तुनिष्ठ, लघु और दीर्घ उत्तरीय अभ्यास प्रश्न तथा उत्तर-संकेत शामिल हैं।</div>
+</section>\n<section class="card"><h2>प्रश्नपत्र सत्यापन रिकॉर्ड</h2><p class="muted">किसी प्रश्न को वास्तविक PYQ रिकॉर्ड में जोड़ते समय ये विवरण सुरक्षित रखें:</p>
 <div class="row"><div><p class="muted">वर्ष</p><select id="recordYear"><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option></select></div><div><p class="muted">सेट / कोड</p><input id="setCode" placeholder="जैसे Set A / Code 117" style="width:100%;padding:10px;border-radius:9px;border:1px solid #475569;background:#1d2b43;color:white"></div></div>
 <div class="row"><div><p class="muted">अध्याय / टॉपिक</p><input id="chapter" placeholder="अध्याय का नाम" style="width:100%;padding:10px;border-radius:9px;border:1px solid #475569;background:#1d2b43;color:white"></div><div><p class="muted">प्रश्न संख्या</p><input id="qno" placeholder="जैसे Q. 12" style="width:100%;padding:10px;border-radius:9px;border:1px solid #475569;background:#1d2b43;color:white"></div></div>
 <p class="muted">प्रश्न का प्रकार</p><select id="recordKind"><option>Objective</option><option>लघु उत्तरीय</option><option>दीर्घ उत्तरीय</option><option>Numerical</option></select>
 <button id="save" style="margin-top:12px;background:#facc15;color:#171717;border:0;border-radius:9px;padding:11px 15px;font-weight:800">रिकॉर्ड सेव करें</button>
 <div id="records" class="muted" style="margin-top:12px"></div>
 <p class="muted">रिकॉर्ड इसी डिवाइस के ब्राउज़र में सेव होगा। इसे आधिकारिक सत्यापन तभी मानें जब मूल प्रश्नपत्र से मिलान किया गया हो।</p></section>
-<section class="card"><h2>मूल प्रश्नपत्र से मिलान</h2><p><a href="https://biharboardbook.com/papers/12th" target="_blank" rel="noopener">वर्षवार कक्षा 12 प्रश्नपत्र संग्रह</a></p><p><a href="https://schools.aglasem.com/bihar-board-class-12-previous-year-question-papers/" target="_blank" rel="noopener">AglaSem पुराने प्रश्नपत्र</a></p><p class="muted">हर वर्ष के सभी उपलब्ध सेट जाँचें। अलग-अलग सेटों में प्रश्नों का क्रम या भाषा बदल सकती है।</p></section>
 
 <section class="card" id="physics-evidence">
 <h2>⚛️ Physics PYQ: पाँच वर्षों के स्रोत-आधारित निष्कर्ष</h2>
@@ -31,15 +37,7 @@
 <div class="item"><b>आधुनिक भौतिकी और इलेक्ट्रॉनिक्स</b><br>2022 में कार्यफलन, नाभिक, द्रव्यमान-ऊर्जा और अर्धायु; 2024 में लॉजिक गेट, अर्धचालक ऊर्जा-अंतराल और संचार; 2026 में नाभिकीय घनत्व, द्रव्य तरंग/रेक्टिफायर के प्रश्न। <span class="status">कई वर्षों में विषय-उदाहरण</span></div>
 <h3>अभी क्या निष्कर्ष निकालें?</h3>
 <p>उपलब्ध पेपर-अंशों से विद्युतस्थैतिकी, चुंबकत्व/प्रेरण, प्रकाशिकी और आधुनिक भौतिकी के प्रश्न-प्रकार अलग-अलग वर्षों में दिखाई देते हैं। इन्हें मजबूत अभ्यास क्षेत्र मानें, लेकिन यह अध्यायवार अंक-भार या भविष्य के पेपर की गारंटी नहीं है।</p>
-<h3>वर्षवार मूल पेपर / प्रश्न स्रोत</h3>
-<ul>
-<li><b>2022:</b> <a href="https://biharboardquestionpaper.com/wp-content/uploads/2025/09/bihar-board-class-12-physics-2022-question-paper.pdf" target="_blank" rel="noopener">Physics प्रश्नपत्र PDF</a> — पाठ-आधारित प्रश्न उपलब्ध।</li>
-<li><b>2023:</b> <a href="https://docs.aglasem.com/view/e60777c0-c31d-11ed-b228-0a5e36bc6706" target="_blank" rel="noopener">AglaSem प्रश्नपत्र (33 पृष्ठ)</a> — पूर्ण प्रश्न-वर्गीकरण बाकी।</li>
-<li><b>2024:</b> <a href="https://www.adda247.com/school/bihar-board-class-12-physics-question-paper-2024/" target="_blank" rel="noopener">Adda247 प्रश्नपत्र और उत्तर-कुंजी</a> तथा <a href="https://docs.aglasem.com/view/cdb60caa-a2c7-11ef-bccf-0a5e36bc6706" target="_blank" rel="noopener">AglaSem PDF</a>।</li>
-<li><b>2025:</b> <a href="https://collegedunia.com/articles/e-738-bihar-board-class-12-physics-2025-question-paper-with-solutions" target="_blank" rel="noopener">Set D प्रश्नपत्र और समाधान</a>।</li>
-<li><b>2026:</b> <a href="https://collegedunia.com/articles/e-738-bihar-board-class-12-physics-question-paper-2026" target="_blank" rel="noopener">2026 प्रश्नपत्र और प्रश्न</a> तथा <a href="https://image-static.collegedunia.com/public/image/1795431854_Bihar-Board-Class-12-Physics-Set-I-2026-Question-Paper.pdf" target="_blank" rel="noopener">Set I PDF</a>।</li>
-</ul>
-<p class="muted">नोट: अलग-अलग सेटों में प्रश्नों का क्रम और चयन बदल सकता है। सटीक “कितनी बार पूछा गया” रिपोर्ट बनाने के लिए हर वर्ष के पूरे प्रश्नपत्र/सेट को एक ही पाठ्यक्रम सूची से टैग करना आवश्यक है।</p>
+<h3>विश्लेषण की स्थिति</h3><p class="muted">यहाँ दिए गए विषय अभ्यास के लिए हैं। सभी वर्षों के मूल प्रश्नपत्रों का पूरा सत्यापन होने तक इन्हें Verified PYQ नहीं कहा जाएगा।</p>
 </section>
 </main><footer>NS Study Academy • अभ्यास विश्लेषण, आधिकारिक BSEB सेवा नहीं।</footer>
 <script>
@@ -59,4 +57,67 @@ function render(){let s=subject.value,d=data[s],k=kind.value;document.getElement
 const key='ns_pyq_analysis_records_v1';
 function showRecords(){let a=JSON.parse(localStorage.getItem(key)||'[]');document.getElementById('records').innerHTML=a.length?a.map((r,i)=>'<div class="item">'+(i+1)+'. '+r.year+' • '+r.set+' • '+r.chapter+' • '+r.qno+' • '+r.kind+' <span class="status">• आपके द्वारा दर्ज; जाँच बाकी</span></div>').join(''):'अभी कोई रिकॉर्ड सेव नहीं है।'}
 document.getElementById('save').addEventListener('click',()=>{let r={year:recordYear.value,set:setCode.value.trim(),chapter:chapter.value.trim(),qno:qno.value.trim(),kind:recordKind.value};if(!r.set||!r.chapter||!r.qno){alert('सेट/कोड, अध्याय और प्रश्न संख्या भरें।');return}let a=JSON.parse(localStorage.getItem(key)||'[]');a.push(r);localStorage.setItem(key,JSON.stringify(a));setCode.value='';chapter.value='';qno.value='';showRecords()});showRecords();
-</script></body></html>
+
+const practicePapers = {
+Physics:{title:'भौतिक विज्ञान',mcq:[
+['विद्युत आवेश का SI मात्रक क्या है?','कूलॉम','वोल्ट','ओम','एम्पियर','A'],
+['ओम का नियम किस संबंध को व्यक्त करता है?','V=IR','P=VI²','Q=It²','R=VI','A'],
+['प्रकाश की चाल निर्वात में लगभग कितनी होती है?','3×10⁸ m/s','3×10⁶ m/s','3×10⁵ m/s','3×10⁴ m/s','A'],
+['ट्रांसफॉर्मर किस सिद्धांत पर कार्य करता है?','विद्युत चुंबकीय प्रेरण','ऊष्मीय प्रभाव','प्रकाश विद्युत प्रभाव','जूल प्रभाव','A']],
+short:['गाउस का नियम लिखिए तथा उसका एक उपयोग बताइए।','प्रत्यावर्ती धारा के RMS मान का अर्थ समझाइए।'],
+long:['लेंस सूत्र लिखकर संकेत परिपाटी सहित समझाइए।','फैराडे के विद्युत चुंबकीय प्रेरण के नियम लिखिए।'],
+answers:'1-A, 2-A, 3-A, 4-A'},
+Chemistry:{title:'रसायन विज्ञान',mcq:[
+['FCC इकाई सेल में कुल परमाणुओं की संख्या कितनी होती है?','4','2','1','6','A'],
+['मोलरता का मात्रक क्या है?','mol L⁻¹','mol kg⁻¹','kg mol⁻¹','g L⁻¹','A'],
+['ऑक्सीकरण में क्या होता है?','इलेक्ट्रॉन का त्याग','इलेक्ट्रॉन ग्रहण','प्रोटॉन ग्रहण','न्यूट्रॉन त्याग','A'],
+['प्रथम कोटि अभिक्रिया के वेग स्थिरांक का मात्रक क्या है?','समय⁻¹','mol L⁻¹ s⁻¹','L mol⁻¹','mol² L⁻²','A']],
+short:['मोलरता और मोललता में अंतर लिखिए।','कोलॉइड के दो गुण लिखिए।'],
+long:['विद्युत रासायनिक सेल का नामांकित चित्र बनाकर कार्यविधि समझाइए।','समन्वय यौगिक क्या हैं? लिगैंड और समन्वय संख्या समझाइए।'],
+answers:'1-A, 2-A, 3-A, 4-A'},
+Biology:{title:'जीव विज्ञान',mcq:[
+['DNA की द्विकुंडली संरचना का मॉडल किसने दिया?','वॉटसन और क्रिक','मेंडल','डार्विन','लैमार्क','A'],
+['परागकण कहाँ बनते हैं?','परागकोश में','वर्तिकाग्र में','अंडाशय में','बीजांड में','A'],
+['मानव में गुणसूत्रों की सामान्य संख्या कितनी है?','46','44','23','48','A'],
+['प्रकाश संश्लेषण में मुक्त होने वाली ऑक्सीजन का स्रोत क्या है?','जल','कार्बन डाइऑक्साइड','ग्लूकोज','क्लोरोफिल','A']],
+short:['मेंडल के पृथक्करण नियम को समझाइए।','टीकाकरण का महत्व लिखिए।'],
+long:['मानव मादा जनन तंत्र का नामांकित चित्र बनाकर वर्णन कीजिए।','DNA प्रतिकृति की प्रक्रिया का संक्षिप्त वर्णन कीजिए।'],
+answers:'1-A, 2-A, 3-A, 4-A'},
+Mathematics:{title:'गणित',mcq:[
+['यदि A एक इकाई आव्यूह है, तो A⁻¹ क्या होगा?','A','शून्य आव्यूह','−A','A²','A'],
+['sin²x + cos²x का मान है?','1','0','2','−1','A'],
+['d(x²)/dx का मान क्या है?','2x','x','x²','2','A'],
+['दो सदिशों का अदिश गुणनफल क्या देता है?','अदिश राशि','सदिश राशि','मैट्रिक्स','टेंसर','A']],
+short:['सारणिक के दो गुण लिखिए।','अवकलज की ज्यामितीय व्याख्या लिखिए।'],
+long:['आव्यूह विधि से दो रैखिक समीकरण हल करने की विधि समझाइए।','निश्चित समाकलन के गुण लिखकर उदाहरण सहित समझाइए।'],
+answers:'1-A, 2-A, 3-A, 4-A'},
+Hindi:{title:'हिंदी',mcq:[
+['“उसने कहा था” कहानी के लेखक कौन हैं?','चंद्रधर शर्मा गुलेरी','प्रेमचंद','जयशंकर प्रसाद','रामधारी सिंह दिनकर','A'],
+['“कामायनी” के रचयिता कौन हैं?','जयशंकर प्रसाद','सुमित्रानंदन पंत','निराला','महादेवी वर्मा','A'],
+['भाषा की सबसे छोटी ध्वन्यात्मक इकाई क्या है?','वर्ण','शब्द','वाक्य','पद','A'],
+['“नीलकमल” में कौन-सा समास है?','कर्मधारय','द्वंद्व','बहुव्रीहि','अव्ययीभाव','A']],
+short:['किसी एक गद्य पाठ का केंद्रीय भाव अपने शब्दों में लिखिए।','उपमा अलंकार की परिभाषा उदाहरण सहित दीजिए।'],
+long:['अपने विद्यालय के प्रधानाचार्य को अवकाश हेतु आवेदन-पत्र लिखिए।','किसी निर्धारित कविता का केंद्रीय भाव और काव्य-सौंदर्य लिखिए।'],
+answers:'1-A, 2-A, 3-A, 4-A'},
+English:{title:'English',mcq:[
+['Choose the correct article: “___ honest man”.','An','A','The','No article','A'],
+['The plural of “child” is:','Children','Childs','Childes','Childrens','A'],
+['Choose the correct passive: “He writes a letter.”','A letter is written by him.','A letter was written by him.','A letter has wrote by him.','A letter wrote him.','A'],
+['A synonym of “brave” is:','Courageous','Weak',' timid','Lazy','A']],
+short:['Write a short note on the central idea of a poem from your textbook.','Change into indirect speech: He said, “I am ready.”'],
+long:['Write an application to the Principal requesting leave for two days.','Write a paragraph on the importance of education.'],
+answers:'1-A, 2-A, 3-A, 4-A'}
+};
+document.getElementById('makePdf').addEventListener('click',()=>{
+ const p=practicePapers[document.getElementById('pdfSubject').value];
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let body='<h1>NS STUDY ACADEMY</h1><h2>बिहार बोर्ड कक्षा 12 — 2027 अभ्यास प्रश्नपत्र</h2><h2>'+esc(p.title)+'</h2><p><b>प्रकार:</b> मौलिक अभ्यास सेट | <b>नोट:</b> यह आधिकारिक BSEB पेपर या पुराने वर्षों का मूल प्रश्नपत्र नहीं है।</p><hr><h3>खंड A — वस्तुनिष्ठ प्रश्न</h3>';
+ p.mcq.forEach((q,i)=>{body+='<p><b>'+(i+1)+'. '+esc(q[0])+'</b><br>A. '+esc(q[1])+' &nbsp; B. '+esc(q[2])+'<br>C. '+esc(q[3])+' &nbsp; D. '+esc(q[4])+'</p>'});
+ body+='<h3>खंड B — लघु उत्तरीय प्रश्न</h3>';p.short.forEach((q,i)=>body+='<p><b>'+(i+1)+'.</b> '+esc(q)+'</p>');
+ body+='<h3>खंड C — दीर्घ उत्तरीय प्रश्न</h3>';p.long.forEach((q,i)=>body+='<p><b>'+(i+1)+'.</b> '+esc(q)+'</p>');
+ body+='<h3>उत्तर-संकेत — खंड A</h3><p>'+esc(p.answers)+'</p><p><b>NS Study Academy</b> • अभ्यास करें, समझें और दोहराएँ।</p>';
+ const w=window.open('','_blank');if(!w){alert('पॉप-अप अनुमति दें, फिर दोबारा PDF बनाएं।');return}
+ w.document.write('<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>'+esc(p.title)+' Practice Paper</title><style>body{font-family:Arial,"Noto Sans Devanagari",sans-serif;color:#111;padding:26px;line-height:1.7}h1,h2{text-align:center}h1{font-size:22px}h2{font-size:18px}h3{border-bottom:1px solid #777;padding-bottom:5px;margin-top:24px}p{margin:12px 0}@page{size:A4;margin:16mm}@media print{button{display:none}}</style></head><body>'+body+'<button onclick="window.print()">PDF सेव करें / Print</button></body></html>');
+ w.document.close();document.getElementById('pdfInfo').textContent=p.title+' का अभ्यास प्रश्नपत्र खुल गया है। प्रिंट विकल्प में Save as PDF चुनें।';
+});
+\n</script></body></html>
