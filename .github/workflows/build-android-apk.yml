@@ -23,8 +23,11 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Prepare preinstalled Android SDK
+        run: |
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -34,7 +37,7 @@ jobs:
       - name: Create Capacitor Android wrapper
         run: |
           mkdir -p www
-          printf '%s\n' '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>Opening NS Study Academy…</body></html>' > www/index.html
+          printf '%s\\n' '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>Opening NS Study Academy…</body></html>' > www/index.html
           npm init -y
           npm install @capacitor/core@6.2.0 @capacitor/android@6.2.0
           npm install --save-dev @capacitor/cli@6.2.0
