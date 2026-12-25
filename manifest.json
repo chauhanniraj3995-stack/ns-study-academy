@@ -1,22 +1,34 @@
 {
+  "id": "./",
   "name": "NS Study Academy",
   "short_name": "NS Academy",
+  "description": "बिहार बोर्ड कक्षा 12 के लिए नोट्स, MCQ अभ्यास, मॉडल पेपर और अध्ययन सामग्री।",
+  "lang": "hi-IN",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
   "background_color": "#0b1220",
   "theme_color": "#101827",
-  "description": "Bihar Board Class 12 study and practice app",
+  "categories": ["education"],
   "icons": [
     {
-      "src": "logo.jpg?v=7",
-      "sizes": "96x96",
-      "type": "image/jpeg",
-      "purpose": "any maskable"
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
     },
     {
-      "src": "icon.svg",
-      "sizes": "any",
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512",
       "type": "image/svg+xml",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./logo.jpg",
+      "sizes": "96x96",
+      "type": "image/jpeg",
       "purpose": "any"
     }
   ]
