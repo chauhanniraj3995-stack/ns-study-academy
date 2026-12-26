@@ -2,6 +2,9 @@ name: Build NS Study Academy AAB and APK
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/android-release-aab.yml"
 
 permissions:
   contents: read
@@ -78,9 +81,9 @@ jobs:
                       keyPassword RELEASE_KEY_PASSWORD
                   }
               }
-          
+
               buildTypes {""")
-          s = s.replace("            release {", "            release {\n                signingConfig signingConfigs.release")
+          s = s.replace("            release {", "            release {\\n                signingConfig signingConfigs.release")
           p.write_text(s)
           PY
             echo "SIGNED_BUILD=true" >> "$GITHUB_ENV"
