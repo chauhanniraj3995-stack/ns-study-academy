@@ -135,3 +135,5 @@ jobs:
           retention-days: 14
 
 # Rebuild after signing secret setup.
+
+# Trigger Android release build after confirming signing secret.
