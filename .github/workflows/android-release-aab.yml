@@ -1,0 +1,106 @@
+name: Build NS Study Academy AAB and APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Prepare Android SDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Create Capacitor Android wrapper
+        run: |
+          mkdir -p www
+          printf '%s\\n' '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>Opening NS Study Academy…</body></html>' > www/index.html
+          npm init -y
+          npm install @capacitor/core@6.2.0 @capacitor/android@6.2.0
+          npm install --save-dev @capacitor/cli@6.2.0
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "in.nsacademy.study",
+            "appName": "NS Study Academy",
+            "webDir": "www",
+            "server": {
+              "url": "https://chauhanniraj3995-stack.github.io/ns-study-academy/",
+              "cleartext": false,
+              "androidScheme": "https"
+            }
+          }
+          EOF
+          npx cap add android
+          npx cap sync android
+
+      - name: Configure release signing when keystore secrets exist
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/release-key.jks
+            cat >> android/gradle.properties <<'EOF'
+          RELEASE_STORE_FILE=release-key.jks
+          RELEASE_STORE_PASSWORD=${ANDROID_KEYSTORE_PASSWORD}
+          RELEASE_KEY_ALIAS=${ANDROID_KEY_ALIAS}
+          RELEASE_KEY_PASSWORD=${ANDROID_KEY_PASSWORD}
+          EOF
+            python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/build.gradle")
+          s = p.read_text()
+          s = s.replace("    buildTypes {", """    signingConfigs {
+                  release {
+                      storeFile file(RELEASE_STORE_FILE)
+                      storePassword RELEASE_STORE_PASSWORD
+                      keyAlias RELEASE_KEY_ALIAS
+                      keyPassword RELEASE_KEY_PASSWORD
+                  }
+              }
+          
+              buildTypes {""")
+          s = s.replace("            release {", "            release {\n                signingConfig signingConfigs.release")
+          p.write_text(s)
+          PY
+            echo "SIGNED_BUILD=true" >> "$GITHUB_ENV"
+          else
+            echo "SIGNED_BUILD=false" >> "$GITHUB_ENV"
+            echo "Signing secrets are not configured; outputs will be unsigned and cannot be uploaded to Play Console."
+          fi
+
+      - name: Build release AAB and APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew bundleRelease assembleRelease
+
+      - name: Upload AAB and APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.SIGNED_BUILD == 'true' && 'NS-Study-Academy-signed-release' || 'NS-Study-Academy-unsigned-release' }}
+          path: |
+            android/app/build/outputs/bundle/release/*.aab
+            android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 14
