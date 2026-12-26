@@ -54,7 +54,7 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Configure release signing when keystore secrets exist
+      - name: Configure release signing (reuse existing key or create first key)
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -63,13 +63,34 @@ jobs:
         run: |
           if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
             echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/release-key.jks
-            cat >> android/gradle.properties <<'EOF'
+            echo "KEY_CREATED=false" >> "$GITHUB_ENV"
+          elif [ -n "$ANDROID_KEYSTORE_PASSWORD" ]; then
+            keytool -genkeypair -v \
+              -keystore android/app/release-key.jks \
+              -storepass "$ANDROID_KEYSTORE_PASSWORD" \
+              -keypass "$ANDROID_KEYSTORE_PASSWORD" \
+              -alias nsacademy \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=NS Study Academy, O=NS Study Academy, C=IN"
+            echo "ANDROID_KEY_ALIAS=nsacademy" >> "$GITHUB_ENV"
+            echo "ANDROID_KEY_PASSWORD=$ANDROID_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "KEY_CREATED=true" >> "$GITHUB_ENV"
+          else
+            echo "KEY_CREATED=false" >> "$GITHUB_ENV"
+            echo "SIGNED_BUILD=false" >> "$GITHUB_ENV"
+            echo "ANDROID_KEYSTORE_PASSWORD is not configured; outputs will be unsigned."
+            exit 0
+          fi
+          STORE_PASS="$ANDROID_KEYSTORE_PASSWORD"
+          KEY_ALIAS="${ANDROID_KEY_ALIAS:-nsacademy}"
+          KEY_PASS="${ANDROID_KEY_PASSWORD:-$ANDROID_KEYSTORE_PASSWORD}"
+          cat >> android/gradle.properties <<EOF
           RELEASE_STORE_FILE=release-key.jks
-          RELEASE_STORE_PASSWORD=${ANDROID_KEYSTORE_PASSWORD}
-          RELEASE_KEY_ALIAS=${ANDROID_KEY_ALIAS}
-          RELEASE_KEY_PASSWORD=${ANDROID_KEY_PASSWORD}
+          RELEASE_STORE_PASSWORD=$STORE_PASS
+          RELEASE_KEY_ALIAS=$KEY_ALIAS
+          RELEASE_KEY_PASSWORD=$KEY_PASS
           EOF
-            python3 - <<'PY'
+          python3 - <<'PY'
           from pathlib import Path
           p = Path("android/app/build.gradle")
           s = p.read_text()
@@ -86,11 +107,16 @@ jobs:
           s = s.replace("            release {", "            release {\\n                signingConfig signingConfigs.release")
           p.write_text(s)
           PY
-            echo "SIGNED_BUILD=true" >> "$GITHUB_ENV"
-          else
-            echo "SIGNED_BUILD=false" >> "$GITHUB_ENV"
-            echo "Signing secrets are not configured; outputs will be unsigned and cannot be uploaded to Play Console."
-          fi
+          echo "SIGNED_BUILD=true" >> "$GITHUB_ENV"
+
+      - name: Upload newly generated signing key (keep this file safe)
+        if: env.KEY_CREATED == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: NS-Study-Academy-signing-key-BACKUP
+          path: android/app/release-key.jks
+          if-no-files-found: error
+          retention-days: 90
 
       - name: Build release AAB and APK
         run: |
