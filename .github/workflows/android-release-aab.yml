@@ -63,6 +63,8 @@ jobs:
         run: |
           if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
             echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/release-key.jks
+            echo "ANDROID_KEY_ALIAS=$ANDROID_KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "ANDROID_KEY_PASSWORD=$ANDROID_KEY_PASSWORD" >> "$GITHUB_ENV"
             echo "KEY_CREATED=false" >> "$GITHUB_ENV"
           elif [ -n "$ANDROID_KEYSTORE_PASSWORD" ]; then
             keytool -genkeypair -v \
@@ -126,13 +128,37 @@ jobs:
           chmod +x gradlew
           ./gradlew bundleRelease assembleRelease
 
+      - name: Sign AAB and APK explicitly
+        if: env.SIGNED_BUILD == 'true'
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD_SECRET: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KEY_ALIAS="${ANDROID_KEY_ALIAS:-nsacademy}"
+          KEY_PASS="${ANDROID_KEY_PASSWORD_SECRET:-$ANDROID_KEYSTORE_PASSWORD}"
+          AAB_IN="android/app/build/outputs/bundle/release/app-release.aab"
+          APK_IN="android/app/build/outputs/apk/release/app-release-unsigned.apk"
+          AAB_OUT="android/app/build/outputs/bundle/release/app-release-signed.aab"
+          APK_OUT="android/app/build/outputs/apk/release/app-release.apk"
+          jarsigner -keystore android/app/release-key.jks \
+            -storepass "$ANDROID_KEYSTORE_PASSWORD" -keypass "$KEY_PASS" \
+            -signedjar "$AAB_OUT" "$AAB_IN" "$KEY_ALIAS"
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -f 4 "$APK_IN" /tmp/app-aligned.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign \
+            --ks android/app/release-key.jks --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass "pass:$ANDROID_KEYSTORE_PASSWORD" --key-pass "pass:$KEY_PASS" \
+            --out "$APK_OUT" /tmp/app-aligned.apk
+          jarsigner -verify "$AAB_OUT"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK_OUT"
+
       - name: Upload AAB and APK
         uses: actions/upload-artifact@v4
         with:
           name: ${{ env.SIGNED_BUILD == 'true' && 'NS-Study-Academy-signed-release' || 'NS-Study-Academy-unsigned-release' }}
           path: |
-            android/app/build/outputs/bundle/release/*.aab
-            android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/bundle/release/app-release-signed.aab
+            android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
 
