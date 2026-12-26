@@ -94,7 +94,8 @@ jobs:
           from pathlib import Path
           p = Path("android/app/build.gradle")
           s = p.read_text()
-          s = s.replace("    buildTypes {", """    signingConfigs {
+          if "signingConfigs {" not in s:
+              s = s.replace("    buildTypes {", """    signingConfigs {
                   release {
                       storeFile file(RELEASE_STORE_FILE)
                       storePassword RELEASE_STORE_PASSWORD
@@ -103,8 +104,9 @@ jobs:
                   }
               }
 
-              buildTypes {""")
-          s = s.replace("            release {", "            release {\\n                signingConfig signingConfigs.release")
+              buildTypes {""", 1)
+          if "signingConfig signingConfigs.release" not in s:
+              s = s.replace("            release {", "            release {\n                signingConfig signingConfigs.release", 1)
           p.write_text(s)
           PY
           echo "SIGNED_BUILD=true" >> "$GITHUB_ENV"
