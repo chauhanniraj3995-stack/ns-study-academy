@@ -8,15 +8,17 @@ service cloud.firestore {
     match /students/{uid} {
       allow read: if signedIn();
       allow create: if isSelf(uid)
-        && request.resource.data.keys().hasOnly(['uid','displayName','className','updatedAt'])
+        && request.resource.data.keys().hasOnly(['uid','displayName','className','photoDataUrl','updatedAt'])
         && request.resource.data.uid == uid
         && request.resource.data.displayName is string
-        && request.resource.data.displayName.size() <= 40;
+        && request.resource.data.displayName.size() <= 40
+        && (!('photoDataUrl' in request.resource.data) || (request.resource.data.photoDataUrl is string && request.resource.data.photoDataUrl.size() <= 180000));
       allow update: if isSelf(uid)
         && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['displayName','className','updatedAt'])
+          .hasOnly(['displayName','className','photoDataUrl','updatedAt'])
         && request.resource.data.displayName is string
         && request.resource.data.displayName.size() <= 40;
+        && (!('photoDataUrl' in request.resource.data) || (request.resource.data.photoDataUrl is string && request.resource.data.photoDataUrl.size() <= 180000));
       allow delete: if false;
     }
 
