@@ -100,6 +100,25 @@ nav button{font-size:11px;font-weight:700;min-width:50px;color:#d4dcff}
 .reward-toast{padding:13px;border-radius:14px;background:#123c35;border:1px solid #4ade80;color:#dcfce7;margin:12px 0;font-weight:800}
 .medal-line{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.medal-chip{background:#18285f;border:1px solid #6678d9;border-radius:20px;padding:7px 10px;font-size:12px}
 .quiz-progress{height:8px;background:#26346f;border-radius:20px;overflow:hidden;margin:10px 0}.quiz-progress>span{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#facc15);width:0}
+</style><style id="ns-profile-settings-ui">
+.profile-tools{display:flex;align-items:center;gap:8px;position:relative}
+.profile-tool-btn{border:1px solid #7185ff;background:linear-gradient(130deg,#1e3a8a,#312e81);color:#fff;border-radius:12px;padding:9px 11px;font:inherit;font-size:12px;font-weight:850;cursor:pointer}
+.dots-btn{font-size:23px;line-height:1;padding:5px 12px}
+.profile-more-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:100;background:#101943;border:1px solid #7185ff;border-radius:14px;padding:7px;min-width:190px;box-shadow:0 14px 30px #0009}
+.profile-more-menu button{display:block;width:100%;padding:11px 10px;text-align:left;border:0;border-radius:9px;background:transparent;color:#fff;font:inherit;font-size:13px;cursor:pointer}
+.profile-more-menu button:active{background:#263b86}
+.profile-settings{margin-top:12px}
+.settings-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.settings-title h3{margin:0}
+.settings-close{border:0;border-radius:9px;background:#293b7a;color:#fff;padding:7px 10px;font:inherit}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px;border-bottom:1px solid #5365c566;color:#fff}
+.setting-row span{display:flex;flex-direction:column;gap:3px}
+.setting-row small{font-size:11px;color:#c5c9e8}
+.setting-row input[type=checkbox]{width:22px;height:22px;accent-color:#facc15;flex:0 0 auto}
+.setting-row select{max-width:130px;padding:8px;border-radius:9px;background:#172554;color:#fff;border:1px solid #7185ff}
+body.ns-large-text main{font-size:1.12rem}
+body.ns-large-text .muted,body.ns-large-text .setting-row small{font-size:1rem}
+body.ns-reduce-motion *,body.ns-reduce-motion *:before,body.ns-reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 </style></head><body><header><div class="brand"><img class="logo" src="./logo.jpg?v=8" onerror="this.onerror=null;this.src='./icon.svg'" alt="Niraj Chauhan Study Academy logo"><div><h1>NS Study Academy</h1><div class="sub">Bihar Board • Class 12 • Exam 2027</div><div class="owner">निर्माता: Niraj Chauhan</div></div></div><button id="nsLogout" type="button" hidden style="margin-left:auto;background:#7f1d1d;color:#fff;border:1px solid #ef4444;border-radius:10px;padding:9px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">लॉगआउट</button></header><main>
 <section id="home"><div class="hero"><span class="pill">मुफ्त पढ़ाई • अभ्यास • रिवीजन</span><h2>नमस्ते विद्यार्थी! 👋</h2><p class="muted">एक ही जगह से अपनी पूरी पढ़ाई करें।</p><div class="owner-note">NS Study Academy • पढ़ो • समझो • आगे बढ़ो</div></div>
 <div class="section">🎓 अपनी कक्षा चुनें (Class 6–12)</div>
@@ -151,9 +170,10 @@ nav button{font-size:11px;font-weight:700;min-width:50px;color:#d4dcff}
 </section>
 <section id="appProfile" class="app-screen" hidden>
  <button class="back" onclick="appTab('home')">← Home</button>
- <div class="screen-head"><h2>👤 My Profile</h2><span>⚙️</span></div>
+ <div class="screen-head"><h2>👤 My Profile</h2><div class="profile-tools"><button type="button" class="profile-tool-btn" onclick="toggleProfileSettings()" aria-label="Settings">⚙️ Settings</button><button type="button" class="profile-tool-btn dots-btn" onclick="toggleProfileMenu()" aria-label="More options">⋮</button><div id="profileMoreMenu" class="profile-more-menu" hidden><button type="button" onclick="toggleProfileSettings();toggleProfileMenu(false)">⚙️ Settings</button><button type="button" onclick="editStudentProfile()">✏️ Edit Profile</button><button type="button" onclick="show('progress');toggleProfileMenu(false)">📊 My Progress</button><button type="button" onclick="openProfileHelp()">❓ Help & Support</button><button type="button" onclick="document.getElementById('nsLogout').click()">🚪 Logout</button></div></div></div>
  <div class="profile-top"><img class="profile-avatar" src="./logo.jpg" alt="Student profile"><h2 style="margin:8px 0 3px">विद्यार्थी प्रोफाइल</h2><span class="pill">NS Study Academy Student</span></div>
  <div class="profile-stats"><div class="profile-stat"><b id="profileTests">0</b><small>Tests</small></div><div class="profile-stat"><b id="profilePoints">0</b><small>🪙 Coins</small></div><div class="profile-stat"><b id="profileMedals">0</b><small>🏅 Medals</small></div></div><div class="card"><b>🏅 मेरी मेडल कलेक्शन</b><div id="profileMedalList" class="medal-line"><span class="muted">क्विज जीतकर मेडल पाएँ।</span></div></div>
+ <section id="profileSettingsPanel" class="card profile-settings" hidden><div class="settings-title"><h3>⚙️ विद्यार्थी सेटिंग</h3><button type="button" class="settings-close" onclick="toggleProfileSettings(false)">✕</button></div><p class="muted">ऐप को अपनी सुविधा के अनुसार सेट करें। बदलाव इसी डिवाइस के ब्राउज़र में सेव होंगे।</p><label class="setting-row"><span><b>क्विज की आवाज़</b><small>सही/गलत उत्तर पर ध्वनि</small></span><input id="prefSound" type="checkbox" onchange="saveProfilePrefs()"></label><label class="setting-row"><span><b>क्विज नोटिफिकेशन</b><small>ऐप के अंदर सूचना दिखाएँ</small></span><input id="prefNotify" type="checkbox" onchange="saveProfilePrefs()"></label><label class="setting-row"><span><b>बड़ा टेक्स्ट</b><small>पढ़ने में आसानी के लिए</small></span><input id="prefLargeText" type="checkbox" onchange="saveProfilePrefs()"></label><label class="setting-row"><span><b>कम एनिमेशन</b><small>कम मूवमेंट वाला अनुभव</small></span><input id="prefReduceMotion" type="checkbox" onchange="saveProfilePrefs()"></label><div class="setting-row"><span><b>भाषा</b><small>मेन्यू की पसंदीदा भाषा</small></span><select id="prefLanguage" onchange="saveProfilePrefs()"><option value="hi">हिंदी</option><option value="en">English (आंशिक)</option></select></div><div id="profileSettingsSaved" class="muted" aria-live="polite">सेटिंग बदलने पर अपने आप सेव होगी।</div></section>
  <button class="screen-tile" onclick="show('progress')">📊 <b>My Progress</b></button>
  <button class="screen-tile" onclick="openStudy('objective-test.html','MCQ टेस्ट')">🕘 <b>My Quiz Practice</b></button>
  <button class="screen-tile" onclick="openStudy('ai-help.html','AI Study Help')">🤖 <b>AI Study Help</b></button>
@@ -217,6 +237,13 @@ async function respondStudentInvite(id,accepted){
 window.addEventListener('ns-auth-ready',nsInitStudentServices);
 if(window.NS_CURRENT_USER)setTimeout(nsInitStudentServices,0);
 
+function toggleProfileMenu(force){const m=$('profileMoreMenu');if(!m)return;m.hidden=typeof force==='boolean'?!force:!m.hidden;}
+function toggleProfileSettings(force){const p=$('profileSettingsPanel');if(!p)return;p.hidden=typeof force==='boolean'?!force:!p.hidden;if(!p.hidden)loadProfilePrefs();}
+function loadProfilePrefs(){const p=rewardRead('ns_profile_prefs',{sound:true,notify:true,largeText:false,reduceMotion:false,language:'hi'});['Sound','Notify','LargeText','ReduceMotion'].forEach(k=>{const el=$('pref'+k);if(el)el.checked=!!p[k.charAt(0).toLowerCase()+k.slice(1)]});if($('prefLanguage'))$('prefLanguage').value=p.language||'hi';document.body.classList.toggle('ns-large-text',!!p.largeText);document.body.classList.toggle('ns-reduce-motion',!!p.reduceMotion);}
+function saveProfilePrefs(){const p={sound:$('prefSound').checked,notify:$('prefNotify').checked,largeText:$('prefLargeText').checked,reduceMotion:$('prefReduceMotion').checked,language:$('prefLanguage').value};rewardWrite('ns_profile_prefs',p);loadProfilePrefs();if($('profileSettingsSaved'))$('profileSettingsSaved').textContent='✓ आपकी सेटिंग सेव हो गई।';}
+function editStudentProfile(){toggleProfileMenu(false);const current=(window.NS_CURRENT_USER&&window.NS_CURRENT_USER.displayName)||'विद्यार्थी';const name=prompt('अपना प्रोफाइल नाम लिखें (अधिकतम 40 अक्षर):',current);if(name===null)return;const clean=name.trim().slice(0,40);if(!clean){alert('नाम खाली नहीं हो सकता।');return;}rewardWrite('ns_profile_display_name',clean);const h=document.querySelector('.profile-top h2');if(h)h.textContent=clean;alert('प्रोफाइल नाम इस डिवाइस पर सेव हो गया।');}
+function openProfileHelp(){toggleProfileMenu(false);alert('मदद के लिए NS Study Academy के संपर्क / सुझाव पेज पर जाएँ।');}
+document.addEventListener('click',function(e){const m=$('profileMoreMenu');if(m&&!m.hidden&&!e.target.closest('.profile-tools'))m.hidden=true;});
 function appTab(which){
  if(which==='profile'||which==='battle')refreshRewards();
  const ids={home:'home',battle:'appBattle',leaderboard:'appLeaderboard',profile:'appProfile'};
