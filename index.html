@@ -222,7 +222,7 @@ async function sendStudentInvite(toUid,toName){
 function listenStudentInvites(){
  if(!nsDb||!window.NS_CURRENT_USER)return;
  if(nsInviteUnsub)nsInviteUnsub();
- nsInviteUnsub=nsDb.collection('quizInvites').where('toUid','==',window.NS_CURRENT_USER.uid).where('status','==','pending').onSnapshot(snap=>{
+ nsInviteUnsub=nsDb.collection('quizInvites').where('toUid','==',window.NS_CURRENT_USER.uid).where('status','==','pending').onSnapshot(async snap=>{
   const box=$('inviteInbox');if(!box)return;
   if(snap.empty){box.innerHTML='<p class="muted">अभी कोई नया Invite नहीं है।</p>';return}
   const cards=await Promise.all(snap.docs.map(async d=>{const v=d.data();let photo='./logo.jpg';try{const sender=await nsDb.collection('students').doc(v.fromUid).get();if(sender.exists&&sender.data().photoDataUrl)photo=sender.data().photoDataUrl;}catch(e){}return '<div class="rank-row" style="display:flex;align-items:center;gap:10px"><img src="'+photo+'" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #6475e8"><div style="flex:1;min-width:0"><b>'+nsEsc(v.fromName||'एक विद्यार्थी')+'</b><small style="display:block">आपको Quiz Battle की फ्रेंड रिक्वेस्ट भेजी है</small><div style="display:flex;gap:6px;margin-top:8px"><button type="button" onclick="respondStudentInvite(\''+d.id+'\',true)">Accept</button><button type="button" onclick="respondStudentInvite(\''+d.id+'\',false)">Decline</button></div></div></div>';}));box.innerHTML='<h4>🔔 मिले हुए Invites / Friend Requests</h4>'+cards.join('');
