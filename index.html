@@ -341,7 +341,7 @@ function handleStudentProfilePhoto(input){
 }
 async function loadStudentProfilePhoto(){
  const img=$('studentProfileAvatar');if(!img)return;let photo=localStorage.getItem('ns_profile_photo')||'';
- if(nsDb&&window.NS_CURRENT_USER){try{const doc=await nsDb.collection('students').doc(window.NS_CURRENT_USER.uid).get();if(doc.exists){photo=doc.data().photoDataUrl||'';if(photo)localStorage.setItem('ns_profile_photo',photo);else localStorage.removeItem('ns_profile_photo');}}catch(e){console.warn('Profile photo load:',e);}}
+ if(nsDb&&window.NS_CURRENT_USER){try{const ref=nsDb.collection('students').doc(window.NS_CURRENT_USER.uid),doc=await ref.get();if(doc.exists&&doc.data().photoDataUrl){photo=doc.data().photoDataUrl;localStorage.setItem('ns_profile_photo',photo);}else if(photo){await ref.set({photoDataUrl:photo,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}}catch(e){console.warn('Profile photo load:',e);}}
  img.src=photo||'./logo.jpg';const remove=$('removeProfilePhotoBtn');if(remove)remove.hidden=!photo;
 }
 async function removeStudentProfilePhoto(){
