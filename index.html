@@ -42,7 +42,36 @@ nav button{font-size:11px;font-weight:700;min-width:50px;color:#d4dcff}
   };document.head.appendChild(s);
 })();
 </script>
-</head><body><header><div class="brand"><img class="logo" src="./logo.jpg?v=8" onerror="this.onerror=null;this.src='./icon.svg'" alt="Niraj Chauhan Study Academy logo"><div><h1>NS Study Academy</h1><div class="sub">Bihar Board • Class 12 • Exam 2027</div><div class="owner">निर्माता: Niraj Chauhan</div></div></div><button id="nsLogout" type="button" hidden style="margin-left:auto;background:#7f1d1d;color:#fff;border:1px solid #ef4444;border-radius:10px;padding:9px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">लॉगआउट</button></header><main>
+<style id="ns-mobile-app">
+.app-nav{display:grid!important;grid-template-columns:repeat(4,1fr);padding:8px 4px max(8px,env(safe-area-inset-bottom))!important}
+.app-nav button{border-radius:14px;padding:7px 2px;line-height:1.55;font-size:11px}
+.app-nav button.active{background:linear-gradient(135deg,#1d4ed8,#4338ca);color:#fff;box-shadow:0 4px 14px #2563eb66}
+#home .hero{min-height:168px;background:linear-gradient(115deg,#172f9b,#1738a8 52%,#7c1db3);border:1px solid #8294ff;box-shadow:0 10px 30px #080c3e}
+#home .hero:after{content:'🎓';position:absolute;right:18px;top:22px;font-size:55px;opacity:.85}
+#home .class-picker{grid-template-columns:repeat(3,minmax(0,1fr))}
+#home .class-chip:last-child{grid-column:span 3}
+#home .actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+#home .action{min-height:88px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+#home .action span{margin:0}
+#home .battle-card{background:linear-gradient(135deg,#132a93,#51138d 60%,#101d61);box-shadow:0 10px 26px #02061777}
+.app-screen{min-height:65vh;padding:4px 0 22px}
+.app-screen .screen-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 2px 16px}
+.app-screen .screen-head h2{margin:0;font-size:22px}
+.battle-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:9px;align-items:center;text-align:center;margin:18px 0}
+.battle-player{background:#f8faff;color:#172554;border-radius:16px;padding:16px 7px;font-weight:850}
+.battle-player small{display:block;color:#15803d;margin-top:5px}
+.battle-vs .versus{font-size:25px;font-weight:1000;color:#ffe05a}
+.screen-tile{display:flex;align-items:center;gap:12px;width:100%;padding:14px;margin:8px 0;border-radius:15px;background:linear-gradient(120deg,#182d79,#111b4b);border:1px solid #5365c5;color:#fff;text-align:left;font:inherit}
+.screen-tile b{display:block}.screen-tile small{color:#c5c9e8}
+.rank-row{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:10px;padding:12px;background:#f8faff;color:#172554;border-radius:13px;margin:8px 0}
+.rank-no{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e0e7ff;font-weight:900}
+.profile-top{text-align:center;padding:22px 12px;background:linear-gradient(145deg,#193bb2,#111a50);border-radius:20px;border:1px solid #6678e8}
+.profile-avatar{width:82px;height:82px;border-radius:50%;object-fit:cover;border:3px solid white;background:#dbeafe}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+.profile-stat{background:#f8faff;color:#172554;border-radius:13px;padding:12px 4px;text-align:center}
+.profile-stat b{display:block;font-size:19px;color:#1d4ed8}
+@media(min-width:650px){#home .class-picker{grid-template-columns:repeat(7,minmax(0,1fr))}#home .class-chip:last-child{grid-column:auto}#home .actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head><body><header><div class="brand"><img class="logo" src="./logo.jpg?v=8" onerror="this.onerror=null;this.src='./icon.svg'" alt="Niraj Chauhan Study Academy logo"><div><h1>NS Study Academy</h1><div class="sub">Bihar Board • Class 12 • Exam 2027</div><div class="owner">निर्माता: Niraj Chauhan</div></div></div><button id="nsLogout" type="button" hidden style="margin-left:auto;background:#7f1d1d;color:#fff;border:1px solid #ef4444;border-radius:10px;padding:9px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">लॉगआउट</button></header><main>
 <section id="home"><div class="hero"><span class="pill">मुफ्त पढ़ाई • अभ्यास • रिवीजन</span><h2>नमस्ते विद्यार्थी! 👋</h2><p class="muted">एक ही जगह से अपनी पूरी पढ़ाई करें।</p><div class="owner-note">NS Study Academy • पढ़ो • समझो • आगे बढ़ो</div></div>
 <div class="section">🎓 अपनी कक्षा चुनें (Class 6–12)</div>
 <div class="class-picker" id="classPicker">
@@ -50,22 +79,55 @@ nav button{font-size:11px;font-weight:700;min-width:50px;color:#d4dcff}
 </div>
 <div class="class-status" id="classStatus">कक्षा 12 चुनी गई है। उपलब्ध विषय और बिहार बोर्ड परीक्षा 2027 की सामग्री नीचे देखें। कक्षा 6–11 की सामग्री चरणबद्ध तरीके से जोड़ी जाएगी।</div>
 <div class="battle-card">
- <span class="pill">🏆 नया फीचर • तैयारी जारी</span>
+ <span class="pill">🏆 CHALLENGE YOUR FRIEND</span>
  <h2 style="margin:10px 0 5px;font-size:22px">⚔️ Quiz Battle</h2>
- <p style="margin:0;color:#e0e7ff">दो विद्यार्थी आमने-सामने क्विज खेलेंगे, सही जवाब देंगे और अपना स्कोर मिलाएँगे।</p>
- <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:15px 0;font-size:25px;font-weight:900">
-  <span style="background:#fff;color:#172554;border-radius:12px;padding:10px 14px;font-size:14px">विद्यार्थी 1</span>
-  <span style="color:#ffe05a">VS</span>
-  <span style="background:#fff;color:#172554;border-radius:12px;padding:10px 14px;font-size:14px">विद्यार्थी 2</span>
- </div>
- <div class="class-status">रियल-टाइम दो-खिलाड़ी मुकाबले के लिए अलग मल्टीप्लेयर सिस्टम जोड़ना बाकी है। अभी यह फीचर लाइव नहीं है।</div>
+ <p style="margin:0;color:#e0e7ff">अपने दोस्त को चुनौती दें और देखें कौन सबसे तेज सही जवाब देता है!</p>
+ <div class="battle-vs"><div class="battle-player">आप<small>Ready ✓</small></div><div class="versus">VS</div><div class="battle-player">दोस्त<small>Invite करें</small></div></div>
+ <button class="primary" onclick="appTab('battle')">▶ Quiz Battle खोलें</button>
+ <div class="class-status" style="margin-top:10px">नोट: दो मोबाइल पर असली रियल-टाइम मुकाबले के लिए सर्वर/मल्टीप्लेयर कनेक्शन अगला तकनीकी चरण है।</div>
 </div>
 <div class="section">विषय चुनें</div><div class="grid" id="subjects"></div><div class="card" style="margin:16px 0;padding:16px;border:2px solid #facc15;border-radius:16px;background:#17243a"><div style="font-size:20px;font-weight:900;color:#facc15">📚 विषयवार MCQ बैंक और टेस्ट</div><p class="muted">यहाँ से सीधे अपने विषय का टेस्ट खोलें। हर टेस्ट में 20 प्रश्न आएँगे।</p><div class="actions"><a class="action" href="./daily-mcq.html?subject=Physics" style="text-decoration:none">⚡ Physics MCQ</a><a class="action" href="./daily-mcq.html?subject=Chemistry" style="text-decoration:none">🧪 Chemistry MCQ</a><a class="action" href="./daily-mcq.html?subject=Biology" style="text-decoration:none">🌿 Biology MCQ</a><a class="action" href="./daily-mcq.html?subject=Hindi" style="text-decoration:none">📖 Hindi MCQ</a><a class="action" href="./daily-mcq.html?subject=English" style="text-decoration:none">🔤 English MCQ</a><a class="action" href="./daily-mcq.html?subject=Mathematics" style="text-decoration:none">➗ Mathematics MCQ</a></div><a href="./daily-mcq.html" style="display:block;text-align:center;margin-top:12px;background:#facc15;color:#111;padding:12px;border-radius:10px;font-weight:900;text-decoration:none">सभी विषयों का MCQ टेस्ट खोलें →</a></div><a class="action" href="./blog.html" style="text-decoration:none;display:block"><span>📰</span>Study Blog • 20 लेख • 6 विषय</a><div class="section">पढ़ाई की सारी सामग्री</div><div class="actions"><button class="action" onclick="openStudy('objective-test.html','MCQ टेस्ट')"><span>☑️</span>MCQ टेस्ट</button><button class="action" onclick="openStudy('subjective.html','Subjective प्रश्न-उत्तर')"><span>📝</span>Subjective प्रश्न-उत्तर</button><button class="action" onclick="openStudy('model-papers.html','मॉडल पेपर')"><span>📄</span>मॉडल पेपर</button><button class="action" onclick="location.href='./pyq-analysis.html'"><span>📊</span>PYQ Analysis 2022–2026</button><button class="action" onclick="openStudy('notes.html','नोट्स')"><span>✍️</span>नोट्स</button><button class="action" onclick="openStudy('ai-help.html','AI हेल्पलाइन')"><span>🤖</span>AI हेल्पलाइन</button><button class="action" onclick="show('progress')"><span>🏆</span>मेरी प्रगति</button><a class="action" href="./study-roadmap.html" style="text-decoration:none;display:block"><span>🎯</span>पूरा 95+ अध्ययन रोडमैप</a></div></section>
 <section id="studyPanel" hidden><button class="back" onclick="home()">← होम पर वापस</button><div class="section" id="studyTitle">पढ़ाई</div><div class="actions" style="margin-bottom:12px"><button class="action" onclick="openStudy('objective-test.html','MCQ टेस्ट')">MCQ</button><button class="action" onclick="openStudy('subjective.html','Subjective')">Subjective</button><button class="action" onclick="openStudy('model-papers.html','मॉडल पेपर')">मॉडल पेपर</button><button class="action" onclick="openStudy('notes.html','नोट्स')">नोट्स</button><button class="action" onclick="openStudy('ai-help.html','AI हेल्पलाइन')">AI मदद</button></div><iframe id="studyFrame" title="NS Study Academy अध्ययन सामग्री" style="width:100%;height:78vh;min-height:650px;border:1px solid var(--line);border-radius:14px;background:#fff" loading="lazy"></iframe></section>
 <section id="detail" hidden><button class="back" onclick="home()">← वापस</button><div id="detailBody"></div></section>
 <section id="quiz" hidden><button class="back" onclick="home()">← वापस</button><div id="quizBody"></div></section>
-</main><footer>NS Study Academy • बिहार बोर्ड कक्षा 12 परीक्षा 2027 की तैयारी के लिए विद्यार्थी-निर्मित शैक्षणिक वेबसाइट। यह आधिकारिक BSEB वेबसाइट या ऐप नहीं है।<div style="margin-top:10px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap"><a href="./about.html" style="color:#facc15">हमारे बारे में</a><a href="./contact.html" style="color:#facc15">संपर्क / सुझाव</a></div></footer><nav><button onclick="home()">⌂<br>होम</button><button onclick="openStudy('objective-test.html','MCQ टेस्ट')">☑<br>MCQ</button><button onclick="openStudy('subjective.html','Subjective प्रश्न-उत्तर')">📝<br>Subjective</button><button onclick="openStudy('model-papers.html','मॉडल पेपर')">▤<br>पेपर</button><button onclick="openStudy('ai-help.html','AI हेल्पलाइन')">🤖<br>AI मदद</button></nav>
+<section id="appBattle" class="app-screen" hidden>
+ <button class="back" onclick="appTab('home')">← Home</button>
+ <div class="screen-head"><h2>⚔️ Quiz Battle</h2><span class="pill">FRIEND CHALLENGE</span></div>
+ <div class="card" style="background:linear-gradient(135deg,#182e91,#55178e);text-align:center">
+  <h2 style="color:#ffe05a;margin:5px 0">Challenge Your Friend</h2><p style="color:#e0e7ff">Play Quiz & Check Who is Best!</p>
+  <div class="battle-vs"><div class="battle-player">You<small>Ready ✓</small></div><div class="versus">VS</div><div class="battle-player">Friend<small>Invite pending</small></div></div>
+  <div class="class-status">कक्षा और विषय चुनकर दोस्त को आमंत्रित करने की सुविधा यहाँ दिखाई जाएगी। लाइव दो-खिलाड़ी मैच अभी सर्वर से जुड़ा नहीं है।</div>
+  <button class="primary" onclick="openStudy('objective-test.html','MCQ अभ्यास')">▶ अभी MCQ अभ्यास करें</button>
+ </div>
+ <div class="section">Quiz Features</div>
+ <div class="grid"><div class="screen-tile">✅ Real-time Quiz (आगामी)</div><div class="screen-tile">⚡ Instant Result</div><div class="screen-tile">🏆 Compare Score</div></div>
+</section>
+<section id="appLeaderboard" class="app-screen" hidden>
+ <button class="back" onclick="appTab('home')">← Home</button>
+ <div class="screen-head"><h2>🏆 Leaderboard</h2><span class="pill">DEMO VIEW</span></div>
+ <div class="card"><div class="grid" style="grid-template-columns:repeat(3,1fr)"><div class="class-status">All Time</div><div class="class-status">This Month</div><div class="class-status">This Week</div></div>
+ <div class="rank-row"><span class="rank-no">1</span><div><b>अभी रैंकिंग उपलब्ध नहीं</b><small style="display:block">क्विज स्कोर जुड़ने के बाद</small></div><b>🏆</b></div>
+ <p class="muted">यह स्क्रीन तैयार है। वास्तविक रैंकिंग के लिए विद्यार्थियों के स्कोर को सुरक्षित रूप से डेटाबेस में जोड़ना होगा।</p></div>
+</section>
+<section id="appProfile" class="app-screen" hidden>
+ <button class="back" onclick="appTab('home')">← Home</button>
+ <div class="screen-head"><h2>👤 My Profile</h2><span>⚙️</span></div>
+ <div class="profile-top"><img class="profile-avatar" src="./logo.jpg" alt="Student profile"><h2 style="margin:8px 0 3px">विद्यार्थी प्रोफाइल</h2><span class="pill">NS Study Academy Student</span></div>
+ <div class="profile-stats"><div class="profile-stat"><b id="profileTests">0</b><small>Tests</small></div><div class="profile-stat"><b id="profilePoints">0</b><small>Points</small></div><div class="profile-stat"><b>—</b><small>Rank</small></div></div>
+ <button class="screen-tile" onclick="show('progress')">📊 <b>My Progress</b></button>
+ <button class="screen-tile" onclick="openStudy('objective-test.html','MCQ टेस्ट')">🕘 <b>My Quiz Practice</b></button>
+ <button class="screen-tile" onclick="openStudy('ai-help.html','AI Study Help')">🤖 <b>AI Study Help</b></button>
+ <button class="screen-tile" onclick="document.getElementById('nsLogout').click()">🚪 <b>Logout</b></button>
+</section></main><footer>NS Study Academy • बिहार बोर्ड कक्षा 12 परीक्षा 2027 की तैयारी के लिए विद्यार्थी-निर्मित शैक्षणिक वेबसाइट। यह आधिकारिक BSEB वेबसाइट या ऐप नहीं है।<div style="margin-top:10px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap"><a href="./about.html" style="color:#facc15">हमारे बारे में</a><a href="./contact.html" style="color:#facc15">संपर्क / सुझाव</a></div></footer><nav class="app-nav"><button class="active" onclick="appTab('home')">⌂<br>Home</button><button onclick="appTab('battle')">⚔️<br>Quiz</button><button onclick="appTab('leaderboard')">🏆<br>Leaderboard</button><button onclick="appTab('profile')">👤<br>Profile</button></nav>
 <script>
+function appTab(which){
+ const ids={home:'home',battle:'appBattle',leaderboard:'appLeaderboard',profile:'appProfile'};
+ ['home','appBattle','appLeaderboard','appProfile','studyPanel','detail','quiz'].forEach(id=>{const el=$(id);if(el)el.hidden=true;});
+ const target=$(ids[which]||'home');if(target)target.hidden=false;
+ document.querySelectorAll('.app-nav button').forEach((b,i)=>b.classList.toggle('active',['home','battle','leaderboard','profile'][i]===which));
+ if(which==='profile'){ $('profileTests').textContent=done; $('profilePoints').textContent=allCorrect*10; }
+ window.scrollTo({top:0,behavior:'smooth'});
+}
 const subjects=[
 {name:'Physics',hi:'भौतिक विज्ञान',icon:'⚡',chapters:['वैद्युत आवेश तथा क्षेत्र','स्थिरवैद्युत विभव तथा धारिता','विद्युत धारा','गतिमान आवेश और चुंबकत्व','चुंबकत्व एवं द्रव्य','वैद्युतचुंबकीय प्रेरण','प्रत्यावर्ती धारा','वैद्युतचुंबकीय तरंगें','किरण प्रकाशिकी एवं प्रकाशिक यंत्र','तरंग प्रकाशिकी','विकिरण तथा द्रव्य की द्वैत प्रकृति','परमाणु','नाभिक','अर्धचालक इलेक्ट्रॉनिकी']},
 {name:'Chemistry',hi:'रसायन विज्ञान',icon:'🧪',chapters:['ठोस अवस्था','विलयन','वैद्युत रसायन','रासायनिक बलगतिकी','पृष्ठ रसायन','तत्वों के निष्कर्षण के सिद्धांत एवं प्रक्रम','p-ब्लॉक तत्व','d एवं f-ब्लॉक तत्व','उपसहसंयोजन यौगिक','हैलोऐल्केन तथा हैलोऐरीन','ऐल्कोहॉल, फिनॉल एवं ईथर','ऐल्डिहाइड, कीटोन एवं कार्बोक्सिलिक अम्ल','ऐमीन','जैव-अणु']},
