@@ -251,8 +251,8 @@ function selectClass(n){
  const status=$('classStatus');
  status.textContent=n===12?'कक्षा 12 चुनी गई है। उपलब्ध विषय और बिहार बोर्ड परीक्षा 2027 की सामग्री नीचे देखें।': 'कक्षा '+n+' चुनी गई है। इस कक्षा के विषयवार पाठ और अभ्यास सामग्री अभी तैयार की जा रही है; फिलहाल कक्षा 12 की उपलब्ध सामग्री ही प्रकाशित है।';
 }
-function home(){$('home').hidden=false;$('studyPanel').hidden=true;$('detail').hidden=true;$('quiz').hidden=true}
-function openStudy(file,title){$('home').hidden=true;$('detail').hidden=true;$('quiz').hidden=true;$('studyPanel').hidden=false;$('studyTitle').textContent=title;$('studyFrame').src='./'+file;window.scrollTo(0,0)}
+function home(){$('home').hidden=false;$('studyPanel').hidden=true;$('detail').hidden=true;$('quiz').hidden=true;$('appBattle').hidden=true;$('appLeaderboard').hidden=true;$('appProfile').hidden=true}
+function openStudy(file,title){$('home').hidden=true;$('detail').hidden=true;$('quiz').hidden=true;$('appBattle').hidden=true;$('appLeaderboard').hidden=true;$('appProfile').hidden=true;$('studyPanel').hidden=false;$('studyTitle').textContent=title;$('studyFrame').src='./'+file;window.scrollTo(0,0)}
 function chapterDuration(subject,j){
 const hours={
 Physics:['2–3','2–3','2–3','2–3','1.5–2','2–3','2–3','1.5–2','3–4','2–3','2–3','1.5–2','1.5–2','2–3'],
@@ -265,7 +265,7 @@ English:['1–1.5','1–1.5','1–1.5','1–1.5','1–1.5','1–1.5','1–1.5','
 return (hours[subject]&&hours[subject][j])||'1–2';
 }
 function openSubject(i){const s=subjects[i];location.href='./subject-'+s.name.toLowerCase()+'.html'}
-function show(which){$('home').hidden=true;$('quiz').hidden=true;$('detail').hidden=false;let t=which==='papers'?'मॉडल पेपर':which==='pyq'?'पिछले वर्षों के प्रश्न':'मेरी प्रगति';let body=which==='progress'?'अब तक हल किए गए प्रश्न: '+done+'<br>सही उत्तर: '+allCorrect+'<br>अभ्यास जारी रखें और अपना स्कोर बढ़ाएँ।':which==='papers'?'यहाँ केवल उपलब्ध और जाँचे गए मॉडल पेपर ही प्रकाशित किए जाएँगे। आधिकारिक PDF की पुष्टि के बिना किसी पेपर को आधिकारिक नहीं कहा जाएगा।':'PYQ तभी सत्यापित कहे जाएँगे जब मूल बिहार बोर्ड प्रश्नपत्र से मिलान किया जाएगा।';$('detailBody').innerHTML='<div class="card"><h2>'+t+'</h2><p class="muted">'+body+'</p></div>'}
+function show(which){$('home').hidden=true;$('quiz').hidden=true;$('appBattle').hidden=true;$('appLeaderboard').hidden=true;$('appProfile').hidden=true;$('detail').hidden=false;let t=which==='papers'?'मॉडल पेपर':which==='pyq'?'पिछले वर्षों के प्रश्न':'मेरी प्रगति';let body=which==='progress'?'अब तक हल किए गए प्रश्न: '+done+'<br>सही उत्तर: '+allCorrect+'<br>अभ्यास जारी रखें और अपना स्कोर बढ़ाएँ।':which==='papers'?'यहाँ केवल उपलब्ध और जाँचे गए मॉडल पेपर ही प्रकाशित किए जाएँगे। आधिकारिक PDF की पुष्टि के बिना किसी पेपर को आधिकारिक नहीं कहा जाएगा।':'PYQ तभी सत्यापित कहे जाएँगे जब मूल बिहार बोर्ड प्रश्नपत्र से मिलान किया जाएगा।';$('detailBody').innerHTML='<div class="card"><h2>'+t+'</h2><p class="muted">'+body+'</p></div>'}
 function startQuiz(){current=[...bank];pos=0;score=0;renderQuiz();$('home').hidden=true;$('detail').hidden=true;$('quiz').hidden=false}
 function chapterQuiz(subject,chapter){let exact=chapter===-1?bank.filter(q=>q.subject===subject):bank.filter(q=>q.subject===subject&&q.chapter===chapter);current=exact.length?exact:bank.filter(q=>q.subject===subject);pos=0;score=0;renderQuiz();if(chapter!==-1&&!exact.length){$('quizBody').insertAdjacentHTML('afterbegin','<div class="note">इस अध्याय के अलग प्रश्न अभी सीमित हैं। नीचे इस विषय के मिश्रित अभ्यास प्रश्न दिए गए हैं।</div>')}$('detail').hidden=true;$('quiz').hidden=false}
 function renderQuiz(){let q=current[pos];$('quizBody').innerHTML='<span class="pill">अभ्यास प्रश्न</span><h2>प्रश्न '+(pos+1)+' / '+current.length+'</h2><div class="card"><h3>'+q.q+'</h3>'+q.o.map((v,i)=>'<button class="option" onclick="answer('+i+')">'+('ABCD'[i])+'. '+v+'</button>').join('')+'<div id="feedback"></div><button class="primary" id="next" hidden onclick="nextQ()">अगला प्रश्न</button></div>'}
