@@ -184,12 +184,12 @@ async function loadStudentDirectory(){
  if(!nsDb||!window.NS_CURRENT_USER){nsSetInviteStatus('पहले वेबसाइट पर लॉगिन करें और Firestore चालू करें।');return}
  nsSetInviteStatus('विद्यार्थियों की सूची लोड हो रही है…');
  try{
-  const snap=await nsDb.collection('students').orderBy('displayName').limit(100).get();
-  const others=snap.docs.filter(d=>d.id!==window.NS_CURRENT_USER.uid);
+  const snap=await nsDb.collection('students').limit(100).get();
+  const others=snap.docs.filter(d=>d.id!==window.NS_CURRENT_USER.uid).sort((a,b)=>String(a.data().displayName||'').localeCompare(String(b.data().displayName||'')));
   const el=$('studentDirectory');
   if(!others.length){el.textContent='अभी कोई दूसरा विद्यार्थी सूची में नहीं है। दूसरे विद्यार्थी लॉगिन करेंगे तो यहाँ दिखेंगे।';return}
   el.innerHTML=others.map(d=>{const p=d.data();return '<div class="rank-row" style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div><b>🎓 '+nsEsc(p.displayName||'विद्यार्थी')+'</b><small style="display:block">NS Academy Student</small></div><button type="button" onclick="sendStudentInvite(\''+nsEsc(d.id)+'\',\''+nsEsc(p.displayName||'विद्यार्थी').replace(/'/g,'&#39;')+'\')">Invite</button></div>'}).join('');
- }catch(e){nsSetInviteStatus('विद्यार्थियों की सूची नहीं खुली। Firestore Rules जाँचें।')}
+ }catch(e){console.error('NS student directory error:',e);nsSetInviteStatus('सूची लोड नहीं हुई: '+(e&&e.code?e.code+' — ':'')+(e&&e.message?e.message:'कृपया इंटरनेट और Firestore Rules जाँचें।'))}
 }
 async function sendStudentInvite(toUid,toName){
  if(!nsDb||!window.NS_CURRENT_USER)return;
