@@ -13,7 +13,7 @@
         return;
       }
       document.documentElement.classList.remove('ns-auth-pending');
-      window.NS_CURRENT_USER={uid:user.uid,email:user.email||null,phoneNumber:user.phoneNumber||null};
+      window.NS_CURRENT_USER={uid:user.uid,displayName:user.displayName||null};
       window.dispatchEvent(new CustomEvent('ns-auth-ready',{detail:window.NS_CURRENT_USER}));
     },function(){
       document.documentElement.classList.remove('ns-auth-pending');
