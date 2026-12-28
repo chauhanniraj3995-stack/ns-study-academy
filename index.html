@@ -71,7 +71,25 @@ nav button{font-size:11px;font-weight:700;min-width:50px;color:#d4dcff}
 .profile-stat{background:#f8faff;color:#172554;border-radius:13px;padding:12px 4px;text-align:center}
 .profile-stat b{display:block;font-size:19px;color:#1d4ed8}
 @media(min-width:650px){#home .class-picker{grid-template-columns:repeat(7,minmax(0,1fr))}#home .class-chip:last-child{grid-column:auto}#home .actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style><style id="ns-bottom-tabs-fix">body{padding-bottom:78px!important}.app-nav{position:fixed!important;z-index:9999!important;left:0!important;right:0!important;bottom:0!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;background:linear-gradient(180deg,#10164a,#070b2a)!important;border-top:1px solid #6474e8!important;box-shadow:0 -8px 25px #02061788!important;padding:7px 5px max(7px,env(safe-area-inset-bottom))!important}.app-nav button{display:block!important;min-width:0!important;color:#fff!important;font-weight:750!important;font-size:11px!important;line-height:1.55!important;border:0!important;border-radius:13px!important;padding:7px 2px!important;background:transparent!important}.app-nav button.active{background:linear-gradient(135deg,#1d4ed8,#6d28d9)!important;color:#fff!important}.app-screen[hidden]{display:none!important}#home[hidden],#studyPanel[hidden],#detail[hidden],#quiz[hidden]{display:none!important}</style></head><body><header><div class="brand"><img class="logo" src="./logo.jpg?v=8" onerror="this.onerror=null;this.src='./icon.svg'" alt="Niraj Chauhan Study Academy logo"><div><h1>NS Study Academy</h1><div class="sub">Bihar Board • Class 12 • Exam 2027</div><div class="owner">निर्माता: Niraj Chauhan</div></div></div><button id="nsLogout" type="button" hidden style="margin-left:auto;background:#7f1d1d;color:#fff;border:1px solid #ef4444;border-radius:10px;padding:9px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">लॉगआउट</button></header><main>
+</style><style id="ns-bottom-tabs-fix">body{padding-bottom:78px!important}.app-nav{position:fixed!important;z-index:9999!important;left:0!important;right:0!important;bottom:0!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;background:linear-gradient(180deg,#10164a,#070b2a)!important;border-top:1px solid #6474e8!important;box-shadow:0 -8px 25px #02061788!important;padding:7px 5px max(7px,env(safe-area-inset-bottom))!important}.app-nav button{display:block!important;min-width:0!important;color:#fff!important;font-weight:750!important;font-size:11px!important;line-height:1.55!important;border:0!important;border-radius:13px!important;padding:7px 2px!important;background:transparent!important}.app-nav button.active{background:linear-gradient(135deg,#1d4ed8,#6d28d9)!important;color:#fff!important}.app-screen[hidden]{display:none!important}#home[hidden],#studyPanel[hidden],#detail[hidden],#quiz[hidden]{display:none!important}</style><style id="ns-fiery-quiz-battle">
+.battle-arena{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:5px;margin:22px 0 18px;padding:14px 7px;border-radius:22px;background:radial-gradient(ellipse at center,#263b9b 0,#101747 68%,#080d32 100%);border:1px solid #6577ff;box-shadow:inset 0 0 24px #455cff55,0 8px 22px #03051c88}
+.fighter-card{min-width:0;text-align:center;border-radius:17px;padding:12px 4px 11px;color:#fff;box-shadow:0 0 16px #0007;position:relative;overflow:hidden}
+.fighter-card.green{background:linear-gradient(160deg,#16a34a,#064e3b);border:2px solid #86efac;box-shadow:0 0 18px #22c55e77}
+.fighter-card.red{background:linear-gradient(160deg,#ef4444,#7f1d1d);border:2px solid #fca5a5;box-shadow:0 0 18px #ef444477}
+.fighter-avatar{height:88px;position:relative;display:flex;align-items:center;justify-content:center;margin:0 auto 5px}
+.fighter-head{font-size:58px;line-height:1;filter:drop-shadow(0 4px 3px #0008);position:relative;z-index:2}
+.fighter-shirt{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:49px;height:27px;border-radius:16px 16px 7px 7px;background:#22c55e;color:transparent;box-shadow:0 0 0 2px #ffffff66}
+.fighter-card.red .fighter-shirt{background:#ef4444}
+.fighter-card b{display:block;font-size:16px}
+.fighter-card small{display:block;font-size:9px;letter-spacing:.7px;font-weight:900;margin:3px 0 7px;color:#fff}
+.fighter-card em{display:inline-block;font-size:9px;font-style:normal;font-weight:900;background:#fff;color:#14532d;border-radius:30px;padding:5px 7px}
+.fighter-card.red em{color:#991b1b}
+.fire-versus{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:49px;filter:drop-shadow(0 0 8px #ff6b00)}
+.fire-versus span{font-size:25px;line-height:1}
+.fire-versus strong{font-size:25px;font-weight:1000;font-style:italic;letter-spacing:-2px;color:#fff7b0;-webkit-text-stroke:1px #ff7b00;text-shadow:0 0 5px #fff,0 0 12px #ff6a00,0 0 22px #ff2400;animation:vsFlare 1.1s ease-in-out infinite alternate}
+@keyframes vsFlare{from{transform:scale(.94);filter:brightness(.95)}to{transform:scale(1.12);filter:brightness(1.35)}}
+@media(max-width:360px){.battle-arena{gap:2px;padding:10px 3px}.fighter-avatar{height:72px}.fighter-head{font-size:48px}.fire-versus{min-width:40px}.fire-versus strong{font-size:21px}}
+</style></head><body><header><div class="brand"><img class="logo" src="./logo.jpg?v=8" onerror="this.onerror=null;this.src='./icon.svg'" alt="Niraj Chauhan Study Academy logo"><div><h1>NS Study Academy</h1><div class="sub">Bihar Board • Class 12 • Exam 2027</div><div class="owner">निर्माता: Niraj Chauhan</div></div></div><button id="nsLogout" type="button" hidden style="margin-left:auto;background:#7f1d1d;color:#fff;border:1px solid #ef4444;border-radius:10px;padding:9px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">लॉगआउट</button></header><main>
 <section id="home"><div class="hero"><span class="pill">मुफ्त पढ़ाई • अभ्यास • रिवीजन</span><h2>नमस्ते विद्यार्थी! 👋</h2><p class="muted">एक ही जगह से अपनी पूरी पढ़ाई करें।</p><div class="owner-note">NS Study Academy • पढ़ो • समझो • आगे बढ़ो</div></div>
 <div class="section">🎓 अपनी कक्षा चुनें (Class 6–12)</div>
 <div class="class-picker" id="classPicker">
@@ -82,7 +100,7 @@ nav button{font-size:11px;font-weight:700;min-width:50px;color:#d4dcff}
  <span class="pill">🏆 CHALLENGE YOUR FRIEND</span>
  <h2 style="margin:10px 0 5px;font-size:22px">⚔️ Quiz Battle</h2>
  <p style="margin:0;color:#e0e7ff">अपने दोस्त को चुनौती दें और देखें कौन सबसे तेज सही जवाब देता है!</p>
- <div class="battle-vs"><div class="battle-player">आप<small>Ready ✓</small></div><div class="versus">VS</div><div class="battle-player">दोस्त<small>Invite करें</small></div></div>
+ <div class="battle-arena"><div class="fighter-card green"><div class="fighter-avatar"><span class="fighter-head">👦🏻</span><span class="fighter-shirt">●</span></div><b>आप</b><small>GREEN TEAM</small><em>READY ✓</em></div><div class="fire-versus"><span>🔥</span><strong>VS</strong><span>🔥</span></div><div class="fighter-card red"><div class="fighter-avatar"><span class="fighter-head">👦🏻</span><span class="fighter-shirt">●</span></div><b>दोस्त</b><small>RED TEAM</small><em>INVITE FRIEND</em></div></div>
  <button class="primary" onclick="appTab('battle')">▶ Quiz Battle खोलें</button>
  <div class="class-status" style="margin-top:10px">नोट: दो मोबाइल पर असली रियल-टाइम मुकाबले के लिए सर्वर/मल्टीप्लेयर कनेक्शन अगला तकनीकी चरण है।</div>
 </div>
@@ -95,7 +113,7 @@ nav button{font-size:11px;font-weight:700;min-width:50px;color:#d4dcff}
  <div class="screen-head"><h2>⚔️ Quiz Battle</h2><span class="pill">FRIEND CHALLENGE</span></div>
  <div class="card" style="background:linear-gradient(135deg,#182e91,#55178e);text-align:center">
   <h2 style="color:#ffe05a;margin:5px 0">Challenge Your Friend</h2><p style="color:#e0e7ff">Play Quiz & Check Who is Best!</p>
-  <div class="battle-vs"><div class="battle-player">You<small>Ready ✓</small></div><div class="versus">VS</div><div class="battle-player">Friend<small>Invite pending</small></div></div>
+  <div class="battle-arena"><div class="fighter-card green"><div class="fighter-avatar"><span class="fighter-head">👦🏻</span><span class="fighter-shirt">●</span></div><b>You</b><small>GREEN TEAM</small><em>READY ✓</em></div><div class="fire-versus"><span>🔥</span><strong>VS</strong><span>🔥</span></div><div class="fighter-card red"><div class="fighter-avatar"><span class="fighter-head">👦🏻</span><span class="fighter-shirt">●</span></div><b>Friend</b><small>RED TEAM</small><em>INVITE FRIEND</em></div></div>
   <div class="class-status">कक्षा और विषय चुनकर दोस्त को आमंत्रित करने की सुविधा यहाँ दिखाई जाएगी। लाइव दो-खिलाड़ी मैच अभी सर्वर से जुड़ा नहीं है।</div>
   <button class="primary" onclick="openStudy('objective-test.html','MCQ अभ्यास')">▶ अभी MCQ अभ्यास करें</button>
  </div>
