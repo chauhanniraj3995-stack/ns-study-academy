@@ -107,7 +107,7 @@ nav button{font-size:11px;font-weight:700;min-width:50px;color:#d4dcff}
 .profile-more-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:100;background:#101943;border:1px solid #7185ff;border-radius:14px;padding:7px;min-width:190px;box-shadow:0 14px 30px #0009}
 .profile-more-menu button{display:block;width:100%;padding:11px 10px;text-align:left;border:0;border-radius:9px;background:transparent;color:#fff;font:inherit;font-size:13px;cursor:pointer}
 .profile-more-menu button:active{background:#263b86}
-.profile-settings{margin-top:12px}
+.profile-settings{margin-top:12px}#profileSettingsPanel[hidden],#profileMoreMenu[hidden]{display:none!important}#profileSettingsPanel:not([hidden]){display:block!important}
 .settings-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .settings-title h3{margin:0}
 .settings-close{border:0;border-radius:9px;background:#293b7a;color:#fff;padding:7px 10px;font:inherit}
@@ -238,7 +238,7 @@ window.addEventListener('ns-auth-ready',nsInitStudentServices);
 if(window.NS_CURRENT_USER)setTimeout(nsInitStudentServices,0);
 
 function toggleProfileMenu(force){const m=$('profileMoreMenu');if(!m)return;m.hidden=typeof force==='boolean'?!force:!m.hidden;}
-function toggleProfileSettings(force){const p=$('profileSettingsPanel');if(!p)return;p.hidden=typeof force==='boolean'?!force:!p.hidden;if(!p.hidden)loadProfilePrefs();}
+function toggleProfileSettings(force){const p=$('profileSettingsPanel');if(!p){alert('सेटिंग पैनल नहीं मिला। पेज को रीफ्रेश करें।');return;}const open=typeof force==='boolean'?force:p.hidden;p.hidden=!open;p.style.display=open?'block':'none';if(open){loadProfilePrefs();setTimeout(()=>p.scrollIntoView({behavior:'smooth',block:'nearest'}),50);}}
 function loadProfilePrefs(){const p=rewardRead('ns_profile_prefs',{sound:true,notify:true,largeText:false,reduceMotion:false,language:'hi'});['Sound','Notify','LargeText','ReduceMotion'].forEach(k=>{const el=$('pref'+k);if(el)el.checked=!!p[k.charAt(0).toLowerCase()+k.slice(1)]});if($('prefLanguage'))$('prefLanguage').value=p.language||'hi';document.body.classList.toggle('ns-large-text',!!p.largeText);document.body.classList.toggle('ns-reduce-motion',!!p.reduceMotion);}
 function saveProfilePrefs(){const p={sound:$('prefSound').checked,notify:$('prefNotify').checked,largeText:$('prefLargeText').checked,reduceMotion:$('prefReduceMotion').checked,language:$('prefLanguage').value};rewardWrite('ns_profile_prefs',p);loadProfilePrefs();if($('profileSettingsSaved'))$('profileSettingsSaved').textContent='✓ आपकी सेटिंग सेव हो गई।';}
 function editStudentProfile(){toggleProfileMenu(false);const current=(window.NS_CURRENT_USER&&window.NS_CURRENT_USER.displayName)||'विद्यार्थी';const name=prompt('अपना प्रोफाइल नाम लिखें (अधिकतम 40 अक्षर):',current);if(name===null)return;const clean=name.trim().slice(0,40);if(!clean){alert('नाम खाली नहीं हो सकता।');return;}rewardWrite('ns_profile_display_name',clean);const h=document.querySelector('.profile-top h2');if(h)h.textContent=clean;alert('प्रोफाइल नाम इस डिवाइस पर सेव हो गया।');}
