@@ -107,7 +107,7 @@ nav button{font-size:11px;font-weight:700;min-width:50px;color:#d4dcff}
 .profile-more-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:100;background:#101943;border:1px solid #7185ff;border-radius:14px;padding:7px;min-width:190px;box-shadow:0 14px 30px #0009}
 .profile-more-menu button{display:block;width:100%;padding:11px 10px;text-align:left;border:0;border-radius:9px;background:transparent;color:#fff;font:inherit;font-size:13px;cursor:pointer}
 .profile-more-menu button:active{background:#263b86}
-.profile-settings{margin-top:12px}#profileSettingsPanel[hidden],#profileMoreMenu[hidden]{display:none!important}#profileSettingsPanel:not([hidden]){display:block!important}
+.profile-settings{margin-top:12px}#profileSettingsPanel[hidden],#profileMoreMenu[hidden]{display:none!important}#profileSettingsPanel:not([hidden]){display:block!important}.ns-setting-toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:10050;max-width:calc(100vw - 28px);padding:12px 16px;border:1px solid #86efac;border-radius:13px;background:#123c35;color:#ecfdf5;font-weight:800;box-shadow:0 8px 24px #0009;text-align:center}.ns-setting-toast[hidden]{display:none!important}
 .settings-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .settings-title h3{margin:0}
 .settings-close{border:0;border-radius:9px;background:#293b7a;color:#fff;padding:7px 10px;font:inherit}
@@ -173,7 +173,7 @@ body.ns-reduce-motion *,body.ns-reduce-motion *:before,body.ns-reduce-motion *:a
  <div class="screen-head"><h2>👤 My Profile</h2><div class="profile-tools"><button type="button" class="profile-tool-btn" onclick="toggleProfileSettings()" aria-label="Settings">⚙️ Settings</button><button type="button" class="profile-tool-btn dots-btn" onclick="toggleProfileMenu()" aria-label="More options">⋮</button><div id="profileMoreMenu" class="profile-more-menu" hidden><button type="button" onclick="toggleProfileSettings();toggleProfileMenu(false)">⚙️ Settings</button><button type="button" onclick="editStudentProfile()">✏️ Edit Profile</button><button type="button" onclick="show('progress');toggleProfileMenu(false)">📊 My Progress</button><button type="button" onclick="openProfileHelp()">❓ Help & Support</button><button type="button" onclick="document.getElementById('nsLogout').click()">🚪 Logout</button></div></div></div>
  <div class="profile-top"><img class="profile-avatar" src="./logo.jpg" alt="Student profile"><h2 style="margin:8px 0 3px">विद्यार्थी प्रोफाइल</h2><span class="pill">NS Study Academy Student</span></div>
  <div class="profile-stats"><div class="profile-stat"><b id="profileTests">0</b><small>Tests</small></div><div class="profile-stat"><b id="profilePoints">0</b><small>🪙 Coins</small></div><div class="profile-stat"><b id="profileMedals">0</b><small>🏅 Medals</small></div></div><div class="card"><b>🏅 मेरी मेडल कलेक्शन</b><div id="profileMedalList" class="medal-line"><span class="muted">क्विज जीतकर मेडल पाएँ।</span></div></div>
- <section id="profileSettingsPanel" class="card profile-settings" hidden><div class="settings-title"><h3>⚙️ विद्यार्थी सेटिंग</h3><button type="button" class="settings-close" onclick="toggleProfileSettings(false)">✕</button></div><p class="muted">ऐप को अपनी सुविधा के अनुसार सेट करें। बदलाव इसी डिवाइस के ब्राउज़र में सेव होंगे।</p><label class="setting-row"><span><b>क्विज की आवाज़</b><small>सही/गलत उत्तर पर ध्वनि</small></span><input id="prefSound" type="checkbox" onchange="saveProfilePrefs()"></label><label class="setting-row"><span><b>क्विज नोटिफिकेशन</b><small>ऐप के अंदर सूचना दिखाएँ</small></span><input id="prefNotify" type="checkbox" onchange="saveProfilePrefs()"></label><label class="setting-row"><span><b>बड़ा टेक्स्ट</b><small>पढ़ने में आसानी के लिए</small></span><input id="prefLargeText" type="checkbox" onchange="saveProfilePrefs()"></label><label class="setting-row"><span><b>कम एनिमेशन</b><small>कम मूवमेंट वाला अनुभव</small></span><input id="prefReduceMotion" type="checkbox" onchange="saveProfilePrefs()"></label><div class="setting-row"><span><b>भाषा</b><small>मेन्यू की पसंदीदा भाषा</small></span><select id="prefLanguage" onchange="saveProfilePrefs()"><option value="hi">हिंदी</option><option value="en">English (आंशिक)</option></select></div><div id="profileSettingsSaved" class="muted" aria-live="polite">सेटिंग बदलने पर अपने आप सेव होगी।</div></section>
+ <section id="profileSettingsPanel" class="card profile-settings" hidden><div class="settings-title"><h3 id="settingsTitleText">⚙️ विद्यार्थी सेटिंग</h3><button type="button" class="settings-close" onclick="toggleProfileSettings(false)">✕</button></div><p class="muted" id="settingsIntro">ऐप को अपनी सुविधा के अनुसार सेट करें। बदलाव इसी डिवाइस के ब्राउज़र में सेव होंगे।</p><label class="setting-row"><span><b id="soundLabel">क्विज की आवाज़</b><small id="soundHelp">सही/गलत उत्तर पर ध्वनि</small></span><input id="prefSound" type="checkbox" onchange="saveProfilePrefs()"></label><label class="setting-row"><span><b id="notifyLabel">क्विज नोटिफिकेशन</b><small id="notifyHelp">जवाब देने पर स्क्रीन पर सूचना</small></span><input id="prefNotify" type="checkbox" onchange="saveProfilePrefs()"></label><label class="setting-row"><span><b id="largeLabel">बड़ा टेक्स्ट</b><small id="largeHelp">पढ़ने में आसानी के लिए</small></span><input id="prefLargeText" type="checkbox" onchange="saveProfilePrefs()"></label><label class="setting-row"><span><b id="motionLabel">कम एनिमेशन</b><small id="motionHelp">कम मूवमेंट वाला अनुभव</small></span><input id="prefReduceMotion" type="checkbox" onchange="saveProfilePrefs()"></label><div class="setting-row"><span><b id="languageLabel">भाषा</b><small id="languageHelp">मेन्यू की पसंदीदा भाषा</small></span><select id="prefLanguage" onchange="saveProfilePrefs()"><option value="hi">हिंदी</option><option value="en">English (basic interface)</option></select></div><div id="profileSettingsSaved" class="muted" aria-live="polite">सेटिंग बदलने पर अपने आप सेव होगी।</div></section>
  <button class="screen-tile" onclick="show('progress')">📊 <b>My Progress</b></button>
  <button class="screen-tile" onclick="openStudy('objective-test.html','MCQ टेस्ट')">🕘 <b>My Quiz Practice</b></button>
  <button class="screen-tile" onclick="openStudy('ai-help.html','AI Study Help')">🤖 <b>AI Study Help</b></button>
@@ -239,8 +239,60 @@ if(window.NS_CURRENT_USER)setTimeout(nsInitStudentServices,0);
 
 function toggleProfileMenu(force){const m=$('profileMoreMenu');if(!m)return;m.hidden=typeof force==='boolean'?!force:!m.hidden;}
 function toggleProfileSettings(force){const p=$('profileSettingsPanel');if(!p){alert('सेटिंग पैनल नहीं मिला। पेज को रीफ्रेश करें।');return;}const open=typeof force==='boolean'?force:p.hidden;p.hidden=!open;p.style.display=open?'block':'none';if(open){loadProfilePrefs();setTimeout(()=>p.scrollIntoView({behavior:'smooth',block:'nearest'}),50);}}
-function loadProfilePrefs(){const p=rewardRead('ns_profile_prefs',{sound:true,notify:true,largeText:false,reduceMotion:false,language:'hi'});['Sound','Notify','LargeText','ReduceMotion'].forEach(k=>{const el=$('pref'+k);if(el)el.checked=!!p[k.charAt(0).toLowerCase()+k.slice(1)]});if($('prefLanguage'))$('prefLanguage').value=p.language||'hi';document.body.classList.toggle('ns-large-text',!!p.largeText);document.body.classList.toggle('ns-reduce-motion',!!p.reduceMotion);}
-function saveProfilePrefs(){const p={sound:$('prefSound').checked,notify:$('prefNotify').checked,largeText:$('prefLargeText').checked,reduceMotion:$('prefReduceMotion').checked,language:$('prefLanguage').value};rewardWrite('ns_profile_prefs',p);loadProfilePrefs();if($('profileSettingsSaved'))$('profileSettingsSaved').textContent='✓ आपकी सेटिंग सेव हो गई।';}
+function getProfilePrefs(){return rewardRead('ns_profile_prefs',{sound:true,notify:true,largeText:false,reduceMotion:false,language:'hi'});}
+function applyProfileLanguage(language){
+ const en=language==='en';
+ const words={
+ settingsTitle:en?'Student Settings':'विद्यार्थी सेटिंग',
+ intro:en?'Customize the app. Your choices are saved on this device.':'ऐप को अपनी सुविधा के अनुसार सेट करें। बदलाव इसी डिवाइस के ब्राउज़र में सेव होंगे।',
+ sound:en?'Quiz sound':'क्विज की आवाज़',soundHelp:en?'Play a tone for correct or incorrect answers':'सही/गलत उत्तर पर ध्वनि',
+ notify:en?'Quiz notifications':'क्विज नोटिफिकेशन',notifyHelp:en?'Show a message after each answer':'जवाब देने पर स्क्रीन पर सूचना',
+ large:en?'Larger text':'बड़ा टेक्स्ट',largeHelp:en?'Make text easier to read':'पढ़ने में आसानी के लिए',
+ motion:en?'Reduce animations':'कम एनिमेशन',motionHelp:en?'Reduce movement and transitions':'कम मूवमेंट वाला अनुभव',
+ language:en?'Language':'भाषा',languageHelp:en?'Choose the available interface language':'मेन्यू की पसंदीदा भाषा',
+ saved:en?'✓ Settings saved on this device.':'✓ आपकी सेटिंग इस डिवाइस पर सेव हो गई।'
+ };
+ const set=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
+ set('settingsTitleText',words.settingsTitle);set('settingsIntro',words.intro);
+ set('soundLabel',words.sound);set('soundHelp',words.soundHelp);set('notifyLabel',words.notify);set('notifyHelp',words.notifyHelp);
+ set('largeLabel',words.large);set('largeHelp',words.largeHelp);set('motionLabel',words.motion);set('motionHelp',words.motionHelp);
+ set('languageLabel',words.language);set('languageHelp',words.languageHelp);
+ const saved=$('profileSettingsSaved');if(saved)saved.textContent=words.saved;
+ document.documentElement.lang=en?'en':'hi';
+}
+function loadProfilePrefs(){
+ const p=getProfilePrefs();
+ ['Sound','Notify','LargeText','ReduceMotion'].forEach(k=>{const el=$('pref'+k);if(el)el.checked=!!p[k.charAt(0).toLowerCase()+k.slice(1)]});
+ if($('prefLanguage'))$('prefLanguage').value=p.language||'hi';
+ document.body.classList.toggle('ns-large-text',!!p.largeText);
+ document.body.classList.toggle('ns-reduce-motion',!!p.reduceMotion);
+ applyProfileLanguage(p.language||'hi');
+}
+function saveProfilePrefs(){
+ const p={sound:$('prefSound').checked,notify:$('prefNotify').checked,largeText:$('prefLargeText').checked,reduceMotion:$('prefReduceMotion').checked,language:$('prefLanguage').value};
+ rewardWrite('ns_profile_prefs',p);loadProfilePrefs();showProfileToast(p.language==='en'?'Settings saved':'सेटिंग सेव हो गई');
+}
+function showProfileToast(message){
+ let toast=$('nsSettingToast');
+ if(!toast){toast=document.createElement('div');toast.id='nsSettingToast';toast.className='ns-setting-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);}
+ toast.textContent=message;toast.hidden=false;
+ clearTimeout(window.nsToastTimer);window.nsToastTimer=setTimeout(()=>{toast.hidden=true;},2600);
+}
+function playQuizFeedbackSound(correct){
+ const p=getProfilePrefs();if(!p.sound)return;
+ try{
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  const ctx=new C();const osc=ctx.createOscillator();const gain=ctx.createGain();
+  osc.type='sine';osc.frequency.value=correct?880:260;
+  gain.gain.setValueAtTime(0.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(0.12,ctx.currentTime+0.02);gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.22);
+  osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+0.24);osc.onended=()=>ctx.close();
+ }catch(e){}
+}
+function notifyQuizAnswer(correct){
+ const p=getProfilePrefs();if(!p.notify)return;
+ const en=p.language==='en';
+ showProfileToast(correct?(en?'Correct answer! Great work.':'सही जवाब! बहुत अच्छा।'):(en?'Not quite. Check the correct answer below.':'जवाब गलत है। नीचे सही उत्तर देखें।'));
+}
 function editStudentProfile(){toggleProfileMenu(false);const current=(window.NS_CURRENT_USER&&window.NS_CURRENT_USER.displayName)||'विद्यार्थी';const name=prompt('अपना प्रोफाइल नाम लिखें (अधिकतम 40 अक्षर):',current);if(name===null)return;const clean=name.trim().slice(0,40);if(!clean){alert('नाम खाली नहीं हो सकता।');return;}rewardWrite('ns_profile_display_name',clean);const h=document.querySelector('.profile-top h2');if(h)h.textContent=clean;alert('प्रोफाइल नाम इस डिवाइस पर सेव हो गया।');}
 function openProfileHelp(){toggleProfileMenu(false);alert('मदद के लिए NS Study Academy के संपर्क / सुझाव पेज पर जाएँ।');}
 document.addEventListener('click',function(e){const m=$('profileMoreMenu');if(m&&!m.hidden&&!e.target.closest('.profile-tools'))m.hidden=true;});
@@ -423,7 +475,7 @@ function claimDailyGift(){
 function startQuiz(){current=[...bank];pos=0;score=0;renderQuiz();$('home').hidden=true;$('detail').hidden=true;$('quiz').hidden=false}
 function chapterQuiz(subject,chapter){let exact=chapter===-1?bank.filter(q=>q.subject===subject):bank.filter(q=>q.subject===subject&&q.chapter===chapter);current=exact.length?exact:bank.filter(q=>q.subject===subject);pos=0;score=0;renderQuiz();if(chapter!==-1&&!exact.length){$('quizBody').insertAdjacentHTML('afterbegin','<div class="note">इस अध्याय के अलग प्रश्न अभी सीमित हैं। नीचे इस विषय के मिश्रित अभ्यास प्रश्न दिए गए हैं।</div>')}$('detail').hidden=true;$('quiz').hidden=false}
 function renderQuiz(){let q=current[pos];$('quizBody').innerHTML='<span class="pill">अभ्यास प्रश्न</span><h2>प्रश्न '+(pos+1)+' / '+current.length+'</h2><div class="card"><h3>'+q.q+'</h3>'+q.o.map((v,i)=>'<button class="option" onclick="answer('+i+')">'+('ABCD'[i])+'. '+v+'</button>').join('')+'<div id="feedback"></div><button class="primary" id="next" hidden onclick="nextQ()">अगला प्रश्न</button></div>'}
-function answer(i){let q=current[pos];let opts=document.querySelectorAll('.option');opts.forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('correct');if(j===i&&i!==q.a)b.classList.add('wrong')});if(i===q.a){score++;allCorrect++}done++;localStorage.setItem('ns_done',done);localStorage.setItem('ns_correct',allCorrect);$('feedback').innerHTML='<div class="note">'+(i===q.a?'✅ सही उत्तर':'❌ सही उत्तर: '+q.o[q.a])+'<br>'+q.e+'</div>';$('next').hidden=false}
+function answer(i){let q=current[pos];let correct=i===q.a;let opts=document.querySelectorAll('.option');opts.forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('correct');if(j===i&&!correct)b.classList.add('wrong')});if(correct){score++;allCorrect++}playQuizFeedbackSound(correct);notifyQuizAnswer(correct);done++;localStorage.setItem('ns_done',done);localStorage.setItem('ns_correct',allCorrect);$('feedback').innerHTML='<div class="note">'+(correct?'✅ सही उत्तर':'❌ सही उत्तर: '+q.o[q.a])+'<br>'+q.e+'</div>';$('next').hidden=false}
 function nextQ(){pos++;if(pos<current.length)renderQuiz();else{const result=recordQuizReward(score,current.length);$('quizBody').innerHTML='<div class="card"><span class="pill">🏆 QUIZ COMPLETED</span><h2>अभ्यास पूरा!</h2><h1>'+score+' / '+current.length+'</h1><div class="reward-toast">🎉 '+result.message+'<br>🪙 +'+result.coins+' कॉइन्स'+(result.medal?' • '+result.medal:'')+'</div><p class="muted">आपके कॉइन्स और मेडल इसी डिवाइस के इस ब्राउज़र में सेव हैं।</p><button class="primary" onclick="startQuiz()">फिर से क्विज खेलें</button><button class="screen-tile" onclick="appTab(\'profile\')">👤 मेरी उपलब्धियाँ देखें</button></div>';refreshRewards()}}
 subjects.forEach((s,i)=>{let b=document.createElement('button');b.className='subject';b.innerHTML='<span style="font-size:25px">'+s.icon+'</span><b>'+s.name+'</b><small class="muted">'+s.hi+' • '+s.chapters.length+' अध्याय सूचीबद्ध</small>';b.onclick=()=>openSubject(i);$('subjects').appendChild(b)});
 window.addEventListener('ns-auth-ready',function(){var btn=$('nsLogout');if(btn)btn.hidden=false;});
