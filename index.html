@@ -171,7 +171,7 @@ body.ns-reduce-motion *,body.ns-reduce-motion *:before,body.ns-reduce-motion *:a
 <section id="appProfile" class="app-screen" hidden>
  <button class="back" onclick="appTab('home')">← Home</button>
  <div class="screen-head"><h2>👤 My Profile</h2><div class="profile-tools"><button type="button" class="profile-tool-btn" onclick="toggleProfileSettings()" aria-label="Settings">⚙️ Settings</button><button type="button" class="profile-tool-btn dots-btn" onclick="toggleProfileMenu()" aria-label="More options">⋮</button><div id="profileMoreMenu" class="profile-more-menu" hidden><button type="button" onclick="toggleProfileSettings();toggleProfileMenu(false)">⚙️ Settings</button><button type="button" onclick="editStudentProfile()">✏️ Edit Profile</button><button type="button" onclick="show('progress');toggleProfileMenu(false)">📊 My Progress</button><button type="button" onclick="openProfileHelp()">❓ Help & Support</button><button type="button" onclick="document.getElementById('nsLogout').click()">🚪 Logout</button></div></div></div>
- <div class="profile-top"><img id="studentProfileAvatar" class="profile-avatar" src="./logo.jpg" alt="विद्यार्थी की प्रोफाइल फोटो"><h2 id="studentProfileName" style="margin:8px 0 3px">विद्यार्थी प्रोफाइल</h2><span class="pill">NS Study Academy Student</span><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:13px"><button type="button" class="profile-tool-btn" onclick="document.getElementById('profilePhotoInput').click()">📷 अपनी फोटो लगाएँ</button><button type="button" class="profile-tool-btn" id="removeProfilePhotoBtn" onclick="removeStudentProfilePhoto()" hidden>फोटो हटाएँ</button></div><input id="profilePhotoInput" type="file" accept="image/*" hidden onchange="handleStudentProfilePhoto(this)"><p class="muted" style="font-size:11px;margin:9px 0 0">फोटो इसी मोबाइल/ब्राउज़र में सेव होगी।</p></div>
+ <div class="profile-top"><img id="studentProfileAvatar" class="profile-avatar" src="./logo.jpg" alt="विद्यार्थी की प्रोफाइल फोटो"><h2 id="studentProfileName" style="margin:8px 0 3px">विद्यार्थी प्रोफाइल</h2><span class="pill">NS Study Academy Student</span><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:13px"><button type="button" class="profile-tool-btn" onclick="document.getElementById('profilePhotoInput').click()">📷 अपनी फोटो लगाएँ</button><button type="button" class="profile-tool-btn" id="removeProfilePhotoBtn" onclick="removeStudentProfilePhoto()" hidden>फोटो हटाएँ</button></div><input id="profilePhotoInput" type="file" accept="image/*" hidden onchange="handleStudentProfilePhoto(this)"><p class="muted" style="font-size:11px;margin:9px 0 0">आपकी फोटो दूसरे विद्यार्थियों को भी प्रोफाइल और रिक्वेस्ट में दिखेगी।</p></div>
  <div class="profile-stats"><div class="profile-stat"><b id="profileTests">0</b><small>Tests</small></div><div class="profile-stat"><b id="profilePoints">0</b><small>🪙 Coins</small></div><div class="profile-stat"><b id="profileMedals">0</b><small>🏅 Medals</small></div></div><div class="card"><b>🏅 मेरी मेडल कलेक्शन</b><div id="profileMedalList" class="medal-line"><span class="muted">क्विज जीतकर मेडल पाएँ।</span></div></div>
  <section id="profileSettingsPanel" class="card profile-settings" hidden><div class="settings-title"><h3 id="settingsTitleText">⚙️ विद्यार्थी सेटिंग</h3><button type="button" class="settings-close" onclick="toggleProfileSettings(false)">✕</button></div><p class="muted" id="settingsIntro">ऐप को अपनी सुविधा के अनुसार सेट करें। बदलाव इसी डिवाइस के ब्राउज़र में सेव होंगे।</p><label class="setting-row"><span><b id="soundLabel">क्विज की आवाज़</b><small id="soundHelp">सही/गलत उत्तर पर ध्वनि</small></span><input id="prefSound" type="checkbox" onchange="saveProfilePrefs()"></label><button type="button" class="screen-tile" style="margin:8px 0" onclick="testQuizSound()">🔊 ध्वनि जाँचें</button><label class="setting-row"><span><b id="notifyLabel">क्विज नोटिफिकेशन</b><small id="notifyHelp">जवाब देने पर स्क्रीन पर सूचना</small></span><input id="prefNotify" type="checkbox" onchange="saveProfilePrefs()"></label><label class="setting-row"><span><b id="largeLabel">बड़ा टेक्स्ट</b><small id="largeHelp">पढ़ने में आसानी के लिए</small></span><input id="prefLargeText" type="checkbox" onchange="saveProfilePrefs()"></label><label class="setting-row"><span><b id="motionLabel">कम एनिमेशन</b><small id="motionHelp">कम मूवमेंट वाला अनुभव</small></span><input id="prefReduceMotion" type="checkbox" onchange="saveProfilePrefs()"></label><div class="setting-row"><span><b id="languageLabel">भाषा</b><small id="languageHelp">मेन्यू की पसंदीदा भाषा</small></span><select id="prefLanguage" onchange="saveProfilePrefs()"><option value="hi">हिंदी</option><option value="en">English (basic interface)</option></select></div><div id="profileSettingsSaved" class="muted" aria-live="polite">सेटिंग बदलने पर अपने आप सेव होगी।</div></section>
  <button class="screen-tile" onclick="show('progress')">📊 <b>My Progress</b></button>
@@ -208,7 +208,7 @@ async function loadStudentDirectory(){
   const others=snap.docs.filter(d=>d.id!==window.NS_CURRENT_USER.uid).sort((a,b)=>String(a.data().displayName||'').localeCompare(String(b.data().displayName||'')));
   const el=$('studentDirectory');
   if(!others.length){el.textContent='अभी कोई दूसरा विद्यार्थी सूची में नहीं है। दूसरे विद्यार्थी लॉगिन करेंगे तो यहाँ दिखेंगे।';return}
-  el.innerHTML=others.map(d=>{const p=d.data();return '<div class="rank-row" style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div><b>🎓 '+nsEsc(p.displayName||'विद्यार्थी')+'</b><small style="display:block">NS Academy Student</small></div><button type="button" onclick="sendStudentInvite(\''+nsEsc(d.id)+'\',\''+nsEsc(p.displayName||'विद्यार्थी').replace(/'/g,'&#39;')+'\')">Invite</button></div>'}).join('');
+  el.innerHTML=others.map(d=>{const p=d.data(),photo=p.photoDataUrl||'./logo.jpg';return '<div class="rank-row" style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div style="display:flex;align-items:center;gap:10px;min-width:0"><img src="'+photo+'" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #6475e8"><div><b>'+nsEsc(p.displayName||'विद्यार्थी')+'</b><small style="display:block">NS Academy Student</small></div></div><button type="button" onclick="sendStudentInvite(\''+nsEsc(d.id)+'\',\''+nsEsc(p.displayName||'विद्यार्थी').replace(/'/g,'&#39;')+'\')">Invite</button></div>'}).join('');
  }catch(e){console.error('NS student directory error:',e);nsSetInviteStatus('सूची लोड नहीं हुई: '+(e&&e.code?e.code+' — ':'')+(e&&e.message?e.message:'कृपया इंटरनेट और Firestore Rules जाँचें।'))}
 }
 async function sendStudentInvite(toUid,toName){
@@ -225,7 +225,7 @@ function listenStudentInvites(){
  nsInviteUnsub=nsDb.collection('quizInvites').where('toUid','==',window.NS_CURRENT_USER.uid).where('status','==','pending').onSnapshot(snap=>{
   const box=$('inviteInbox');if(!box)return;
   if(snap.empty){box.innerHTML='<p class="muted">अभी कोई नया Invite नहीं है।</p>';return}
-  box.innerHTML='<h4>🔔 मिले हुए Invites</h4>'+snap.docs.map(d=>{const v=d.data();return '<div class="rank-row"><b>'+nsEsc(v.fromName||'एक विद्यार्थी')+' ने आपको चुनौती दी है</b><div style="display:flex;gap:6px;margin-top:8px"><button type="button" onclick="respondStudentInvite(\''+d.id+'\',true)">Accept</button><button type="button" onclick="respondStudentInvite(\''+d.id+'\',false)">Decline</button></div></div>'}).join('');
+  const cards=await Promise.all(snap.docs.map(async d=>{const v=d.data();let photo='./logo.jpg';try{const sender=await nsDb.collection('students').doc(v.fromUid).get();if(sender.exists&&sender.data().photoDataUrl)photo=sender.data().photoDataUrl;}catch(e){}return '<div class="rank-row" style="display:flex;align-items:center;gap:10px"><img src="'+photo+'" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #6475e8"><div style="flex:1;min-width:0"><b>'+nsEsc(v.fromName||'एक विद्यार्थी')+'</b><small style="display:block">आपको Quiz Battle की फ्रेंड रिक्वेस्ट भेजी है</small><div style="display:flex;gap:6px;margin-top:8px"><button type="button" onclick="respondStudentInvite(\''+d.id+'\',true)">Accept</button><button type="button" onclick="respondStudentInvite(\''+d.id+'\',false)">Decline</button></div></div></div>';}));box.innerHTML='<h4>🔔 मिले हुए Invites / Friend Requests</h4>'+cards.join('');
  },()=>{const box=$('inviteInbox');if(box)box.textContent='Invite inbox लोड नहीं हुआ। Firestore Rules जाँचें।'});
 }
 async function respondStudentInvite(id,accepted){
@@ -319,34 +319,36 @@ function loadStudentProfilePhoto(){
  img.src=photo||'./logo.jpg';
  const remove=$('removeProfilePhotoBtn');if(remove)remove.hidden=!photo;
 }
+async function nsPersistProfilePhoto(data){
+ localStorage.setItem('ns_profile_photo',data);
+ if(nsDb&&window.NS_CURRENT_USER)await nsDb.collection('students').doc(window.NS_CURRENT_USER.uid).set({photoDataUrl:data,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+}
 function handleStudentProfilePhoto(input){
  const file=input&&input.files&&input.files[0];if(!file)return;
  if(!file.type||!file.type.startsWith('image/')){showProfileToast('कृपया फोटो वाली इमेज चुनें।');input.value='';return;}
  if(file.size>5*1024*1024){showProfileToast('फोटो 5 MB से छोटी चुनें।');input.value='';return;}
  const reader=new FileReader();
- reader.onload=function(){
-  const image=new Image();
-  image.onload=function(){
-   try{
-    const canvas=document.createElement('canvas'),size=320,ctx=canvas.getContext('2d');
-    canvas.width=size;canvas.height=size;
-    const side=Math.min(image.width,image.height),sx=(image.width-side)/2,sy=(image.height-side)/2;
-    ctx.drawImage(image,sx,sy,side,side,0,0,size,size);
-    const data=canvas.toDataURL('image/jpeg',0.78);
-    localStorage.setItem('ns_profile_photo',data);
-    loadStudentProfilePhoto();
-    showProfileToast('✓ आपकी प्रोफाइल फोटो सेव हो गई।');
-   }catch(e){showProfileToast('फोटो सेव नहीं हुई। दूसरी फोटो चुनें।');}
-   input.value='';
-  };
-  image.onerror=function(){showProfileToast('यह फोटो खुल नहीं सकी। दूसरी फोटो चुनें।');input.value='';};
-  image.src=reader.result;
- };
- reader.onerror=function(){showProfileToast('फोटो पढ़ी नहीं जा सकी।');input.value='';};
- reader.readAsDataURL(file);
+ reader.onload=function(){const image=new Image();image.onload=async function(){try{
+  const canvas=document.createElement('canvas'),size=320,ctx=canvas.getContext('2d');canvas.width=size;canvas.height=size;
+  const side=Math.min(image.width,image.height),sx=(image.width-side)/2,sy=(image.height-side)/2;ctx.drawImage(image,sx,sy,side,side,0,0,size,size);
+  const data=canvas.toDataURL('image/jpeg',0.68);
+  if(nsDb&&window.NS_CURRENT_USER){await nsPersistProfilePhoto(data);showProfileToast('✓ फोटो सेव हो गई। अब दूसरे विद्यार्थियों को भी दिखेगी।');}
+  else{localStorage.setItem('ns_profile_photo',data);showProfileToast('फोटो इस डिवाइस पर सेव हुई। सिंक के लिए लॉगिन और Firestore Rules जरूरी हैं।');}
+  loadStudentProfilePhoto();
+ }catch(e){console.error('Profile photo sync failed:',e);showProfileToast('फोटो ऑनलाइन सेव नहीं हुई। Firebase Firestore Rules प्रकाशित करें।');}input.value='';};
+ image.onerror=function(){showProfileToast('यह फोटो खुल नहीं सकी। दूसरी फोटो चुनें।');input.value='';};image.src=reader.result;};
+ reader.onerror=function(){showProfileToast('फोटो पढ़ी नहीं जा सकी।');input.value='';};reader.readAsDataURL(file);
 }
-function removeStudentProfilePhoto(){
- localStorage.removeItem('ns_profile_photo');loadStudentProfilePhoto();showProfileToast('प्रोफाइल फोटो हटा दी गई।');
+async function loadStudentProfilePhoto(){
+ const img=$('studentProfileAvatar');if(!img)return;let photo=localStorage.getItem('ns_profile_photo')||'';
+ if(nsDb&&window.NS_CURRENT_USER){try{const doc=await nsDb.collection('students').doc(window.NS_CURRENT_USER.uid).get();if(doc.exists&&doc.data().photoDataUrl){photo=doc.data().photoDataUrl;localStorage.setItem('ns_profile_photo',photo);}}catch(e){console.warn('Profile photo load:',e);}}
+ img.src=photo||'./logo.jpg';const remove=$('removeProfilePhotoBtn');if(remove)remove.hidden=!photo;
+}
+async function removeStudentProfilePhoto(){
+ localStorage.removeItem('ns_profile_photo');
+ try{if(nsDb&&window.NS_CURRENT_USER)await nsDb.collection('students').doc(window.NS_CURRENT_USER.uid).update({photoDataUrl:firebase.firestore.FieldValue.delete(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});}
+ catch(e){showProfileToast('ऑनलाइन फोटो नहीं हट सकी। Rules जाँचें।');return;}
+ loadStudentProfilePhoto();showProfileToast('प्रोफाइल फोटो हटा दी गई।');
 }
 function editStudentProfile(){toggleProfileMenu(false);const current=(window.NS_CURRENT_USER&&window.NS_CURRENT_USER.displayName)||'विद्यार्थी';const name=prompt('अपना प्रोफाइल नाम लिखें (अधिकतम 40 अक्षर):',current);if(name===null)return;const clean=name.trim().slice(0,40);if(!clean){alert('नाम खाली नहीं हो सकता।');return;}rewardWrite('ns_profile_display_name',clean);const h=document.querySelector('.profile-top h2');if(h)h.textContent=clean;alert('प्रोफाइल नाम इस डिवाइस पर सेव हो गया।');}
 function openProfileHelp(){toggleProfileMenu(false);alert('मदद के लिए NS Study Academy के संपर्क / सुझाव पेज पर जाएँ।');}
