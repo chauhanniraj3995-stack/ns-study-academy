@@ -152,7 +152,8 @@ nav button{font-size:11px;font-weight:700;min-width:50px;color:#d4dcff}
 </section></main><footer>NS Study Academy • बिहार बोर्ड कक्षा 12 परीक्षा 2027 की तैयारी के लिए विद्यार्थी-निर्मित शैक्षणिक वेबसाइट। यह आधिकारिक BSEB वेबसाइट या ऐप नहीं है।<div style="margin-top:10px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap"><a href="./about.html" style="color:#facc15">हमारे बारे में</a><a href="./contact.html" style="color:#facc15">संपर्क / सुझाव</a></div></footer><nav class="app-nav" aria-label="मुख्य मेन्यू"><button class="active" type="button" onclick="appTab('home')">⌂<br>होम</button><button type="button" onclick="appTab('battle')">⚔️<br>क्विज</button><button type="button" onclick="appTab('leaderboard')">🏆<br>लीडरबोर्ड</button><button type="button" onclick="appTab('profile')">👤<br>प्रोफाइल</button></nav>
 <script>
 
-// Student-to-student invitations will be enabled after secure Firestore setup.\nfunction appTab(which){
+// Student-to-student invitations will be enabled after secure Firestore setup.
+function appTab(which){
  if(which==='profile'||which==='battle')refreshRewards();
  const ids={home:'home',battle:'appBattle',leaderboard:'appLeaderboard',profile:'appProfile'};
  ['home','appBattle','appLeaderboard','appProfile','studyPanel','detail','quiz'].forEach(id=>{const el=$(id);if(el)el.hidden=true;});
