@@ -171,7 +171,7 @@ body.ns-reduce-motion *,body.ns-reduce-motion *:before,body.ns-reduce-motion *:a
 <section id="appProfile" class="app-screen" hidden>
  <button class="back" onclick="appTab('home')">← Home</button>
  <div class="screen-head"><h2>👤 My Profile</h2><div class="profile-tools"><button type="button" class="profile-tool-btn" onclick="toggleProfileSettings()" aria-label="Settings">⚙️ Settings</button><button type="button" class="profile-tool-btn dots-btn" onclick="toggleProfileMenu()" aria-label="More options">⋮</button><div id="profileMoreMenu" class="profile-more-menu" hidden><button type="button" onclick="toggleProfileSettings();toggleProfileMenu(false)">⚙️ Settings</button><button type="button" onclick="editStudentProfile()">✏️ Edit Profile</button><button type="button" onclick="show('progress');toggleProfileMenu(false)">📊 My Progress</button><button type="button" onclick="openProfileHelp()">❓ Help & Support</button><button type="button" onclick="document.getElementById('nsLogout').click()">🚪 Logout</button></div></div></div>
- <div class="profile-top"><img class="profile-avatar" src="./logo.jpg" alt="Student profile"><h2 style="margin:8px 0 3px">विद्यार्थी प्रोफाइल</h2><span class="pill">NS Study Academy Student</span></div>
+ <div class="profile-top"><img id="studentProfileAvatar" class="profile-avatar" src="./logo.jpg" alt="विद्यार्थी की प्रोफाइल फोटो"><h2 id="studentProfileName" style="margin:8px 0 3px">विद्यार्थी प्रोफाइल</h2><span class="pill">NS Study Academy Student</span><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:13px"><button type="button" class="profile-tool-btn" onclick="document.getElementById('profilePhotoInput').click()">📷 अपनी फोटो लगाएँ</button><button type="button" class="profile-tool-btn" id="removeProfilePhotoBtn" onclick="removeStudentProfilePhoto()" hidden>फोटो हटाएँ</button></div><input id="profilePhotoInput" type="file" accept="image/*" hidden onchange="handleStudentProfilePhoto(this)"><p class="muted" style="font-size:11px;margin:9px 0 0">फोटो इसी मोबाइल/ब्राउज़र में सेव होगी।</p></div>
  <div class="profile-stats"><div class="profile-stat"><b id="profileTests">0</b><small>Tests</small></div><div class="profile-stat"><b id="profilePoints">0</b><small>🪙 Coins</small></div><div class="profile-stat"><b id="profileMedals">0</b><small>🏅 Medals</small></div></div><div class="card"><b>🏅 मेरी मेडल कलेक्शन</b><div id="profileMedalList" class="medal-line"><span class="muted">क्विज जीतकर मेडल पाएँ।</span></div></div>
  <section id="profileSettingsPanel" class="card profile-settings" hidden><div class="settings-title"><h3 id="settingsTitleText">⚙️ विद्यार्थी सेटिंग</h3><button type="button" class="settings-close" onclick="toggleProfileSettings(false)">✕</button></div><p class="muted" id="settingsIntro">ऐप को अपनी सुविधा के अनुसार सेट करें। बदलाव इसी डिवाइस के ब्राउज़र में सेव होंगे।</p><label class="setting-row"><span><b id="soundLabel">क्विज की आवाज़</b><small id="soundHelp">सही/गलत उत्तर पर ध्वनि</small></span><input id="prefSound" type="checkbox" onchange="saveProfilePrefs()"></label><button type="button" class="screen-tile" style="margin:8px 0" onclick="testQuizSound()">🔊 ध्वनि जाँचें</button><label class="setting-row"><span><b id="notifyLabel">क्विज नोटिफिकेशन</b><small id="notifyHelp">जवाब देने पर स्क्रीन पर सूचना</small></span><input id="prefNotify" type="checkbox" onchange="saveProfilePrefs()"></label><label class="setting-row"><span><b id="largeLabel">बड़ा टेक्स्ट</b><small id="largeHelp">पढ़ने में आसानी के लिए</small></span><input id="prefLargeText" type="checkbox" onchange="saveProfilePrefs()"></label><label class="setting-row"><span><b id="motionLabel">कम एनिमेशन</b><small id="motionHelp">कम मूवमेंट वाला अनुभव</small></span><input id="prefReduceMotion" type="checkbox" onchange="saveProfilePrefs()"></label><div class="setting-row"><span><b id="languageLabel">भाषा</b><small id="languageHelp">मेन्यू की पसंदीदा भाषा</small></span><select id="prefLanguage" onchange="saveProfilePrefs()"><option value="hi">हिंदी</option><option value="en">English (basic interface)</option></select></div><div id="profileSettingsSaved" class="muted" aria-live="polite">सेटिंग बदलने पर अपने आप सेव होगी।</div></section>
  <button class="screen-tile" onclick="show('progress')">📊 <b>My Progress</b></button>
@@ -313,6 +313,41 @@ function testQuizSound(){
  const en=p.language==='en';
  showProfileToast(correct?(en?'Correct answer! Great work.':'सही जवाब! बहुत अच्छा।'):(en?'Not quite. Check the correct answer below.':'जवाब गलत है। नीचे सही उत्तर देखें।'));
 }
+function loadStudentProfilePhoto(){
+ const img=$('studentProfileAvatar');if(!img)return;
+ const photo=localStorage.getItem('ns_profile_photo')||'';
+ img.src=photo||'./logo.jpg';
+ const remove=$('removeProfilePhotoBtn');if(remove)remove.hidden=!photo;
+}
+function handleStudentProfilePhoto(input){
+ const file=input&&input.files&&input.files[0];if(!file)return;
+ if(!file.type||!file.type.startsWith('image/')){showProfileToast('कृपया फोटो वाली इमेज चुनें।');input.value='';return;}
+ if(file.size>5*1024*1024){showProfileToast('फोटो 5 MB से छोटी चुनें।');input.value='';return;}
+ const reader=new FileReader();
+ reader.onload=function(){
+  const image=new Image();
+  image.onload=function(){
+   try{
+    const canvas=document.createElement('canvas'),size=320,ctx=canvas.getContext('2d');
+    canvas.width=size;canvas.height=size;
+    const side=Math.min(image.width,image.height),sx=(image.width-side)/2,sy=(image.height-side)/2;
+    ctx.drawImage(image,sx,sy,side,side,0,0,size,size);
+    const data=canvas.toDataURL('image/jpeg',0.78);
+    localStorage.setItem('ns_profile_photo',data);
+    loadStudentProfilePhoto();
+    showProfileToast('✓ आपकी प्रोफाइल फोटो सेव हो गई।');
+   }catch(e){showProfileToast('फोटो सेव नहीं हुई। दूसरी फोटो चुनें।');}
+   input.value='';
+  };
+  image.onerror=function(){showProfileToast('यह फोटो खुल नहीं सकी। दूसरी फोटो चुनें।');input.value='';};
+  image.src=reader.result;
+ };
+ reader.onerror=function(){showProfileToast('फोटो पढ़ी नहीं जा सकी।');input.value='';};
+ reader.readAsDataURL(file);
+}
+function removeStudentProfilePhoto(){
+ localStorage.removeItem('ns_profile_photo');loadStudentProfilePhoto();showProfileToast('प्रोफाइल फोटो हटा दी गई।');
+}
 function editStudentProfile(){toggleProfileMenu(false);const current=(window.NS_CURRENT_USER&&window.NS_CURRENT_USER.displayName)||'विद्यार्थी';const name=prompt('अपना प्रोफाइल नाम लिखें (अधिकतम 40 अक्षर):',current);if(name===null)return;const clean=name.trim().slice(0,40);if(!clean){alert('नाम खाली नहीं हो सकता।');return;}rewardWrite('ns_profile_display_name',clean);const h=document.querySelector('.profile-top h2');if(h)h.textContent=clean;alert('प्रोफाइल नाम इस डिवाइस पर सेव हो गया।');}
 function openProfileHelp(){toggleProfileMenu(false);alert('मदद के लिए NS Study Academy के संपर्क / सुझाव पेज पर जाएँ।');}
 document.addEventListener('click',function(e){const m=$('profileMoreMenu');if(m&&!m.hidden&&!e.target.closest('.profile-tools'))m.hidden=true;});
@@ -322,7 +357,7 @@ function appTab(which){
  ['home','appBattle','appLeaderboard','appProfile','studyPanel','detail','quiz'].forEach(id=>{const el=$(id);if(el)el.hidden=true;});
  const target=$(ids[which]||'home');if(target)target.hidden=false;
  document.querySelectorAll('.app-nav button').forEach((b,i)=>b.classList.toggle('active',['home','battle','leaderboard','profile'][i]===which));
- if(which==='profile'){ $('profileTests').textContent=done; refreshRewards(); loadProfilePrefs(); const savedName=rewardRead('ns_profile_display_name',''); const nameEl=document.querySelector('.profile-top h2'); if(nameEl&&savedName)nameEl.textContent=savedName; }
+ if(which==='profile'){ $('profileTests').textContent=done; refreshRewards(); loadProfilePrefs(); loadStudentProfilePhoto(); const savedName=rewardRead('ns_profile_display_name',''); const nameEl=document.querySelector('.profile-top h2'); if(nameEl&&savedName)nameEl.textContent=savedName; }
  window.scrollTo({top:0,behavior:'smooth'});
 }
 const subjects=[
