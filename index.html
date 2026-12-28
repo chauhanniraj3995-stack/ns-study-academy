@@ -281,32 +281,34 @@ function showProfileToast(message){
 function playQuizFeedbackSound(correct){
  const p=getProfilePrefs();if(!p.sound)return;
  try{
-  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-  const ctx=window.nsQuizAudioContext||(window.nsQuizAudioContext=new C());
+  const AudioCtor=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtor){showProfileToast('इस ब्राउज़र में ध्वनि सुविधा उपलब्ध नहीं है');return;}
+  let ctx=window.nsQuizAudioContext;
+  if(!ctx||ctx.state==='closed'){ctx=new AudioCtor();window.nsQuizAudioContext=ctx;}
   const play=()=>{
-   const now=ctx.currentTime;
-   const notes=correct?[880,1175]:[330,220];
+   const notes=correct?[784,988,1175]:[392,294,220];
    notes.forEach((hz,index)=>{
     const osc=ctx.createOscillator(),gain=ctx.createGain();
-    const start=now+index*0.13;
-    osc.type='sine';osc.frequency.setValueAtTime(hz,start);
-    gain.gain.setValueAtTime(0.0001,start);
-    gain.gain.exponentialRampToValueAtTime(0.16,start+0.018);
-    gain.gain.exponentialRampToValueAtTime(0.0001,start+0.16);
+    const startAt=ctx.currentTime+index*0.19;
+    osc.type='triangle';osc.frequency.value=hz;
+    gain.gain.setValueAtTime(0.0001,startAt);
+    gain.gain.linearRampToValueAtTime(0.32,startAt+0.035);
+    gain.gain.setValueAtTime(0.32,startAt+0.20);
+    gain.gain.linearRampToValueAtTime(0.0001,startAt+0.34);
     osc.connect(gain);gain.connect(ctx.destination);
-    osc.start(start);osc.stop(start+0.18);
+    osc.start(startAt);osc.stop(startAt+0.36);
    });
   };
-  if(ctx.state==='suspended')ctx.resume().then(play).catch(()=>{});else play();
- }catch(e){console.warn('Quiz sound unavailable',e);}
+  const ready=ctx.state==='suspended'?ctx.resume():Promise.resolve();
+  ready.then(()=>{if(ctx.state==='running')play();else showProfileToast('मोबाइल ब्राउज़र ने आवाज़ रोक दी है');})
+       .catch(()=>showProfileToast('ब्राउज़र में आवाज़ चालू नहीं हो सकी'));
+ }catch(e){console.warn('Quiz sound unavailable',e);showProfileToast('ध्वनि चालू नहीं हो सकी');}
 }
 function testQuizSound(){
  const toggle=$('prefSound');
  if(toggle&&!toggle.checked){toggle.checked=true;saveProfilePrefs();}
  playQuizFeedbackSound(true);
- showProfileToast('🔊 ध्वनि जाँच');
-}
-function notifyQuizAnswer(correct){
+}function notifyQuizAnswer(correct){
  const p=getProfilePrefs();if(!p.notify)return;
  const en=p.language==='en';
  showProfileToast(correct?(en?'Correct answer! Great work.':'सही जवाब! बहुत अच्छा।'):(en?'Not quite. Check the correct answer below.':'जवाब गलत है। नीचे सही उत्तर देखें।'));
