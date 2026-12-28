@@ -1,5 +1,5 @@
 /* NS Study Academy PWA service worker */
-const CACHE_NAME = 'ns-study-academy-pwa-v20';
+const CACHE_NAME = 'ns-study-academy-pwa-v21';
 const CORE_FILES = [
   './',
   './index.html',
