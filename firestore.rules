@@ -17,7 +17,7 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys()
           .hasOnly(['displayName','className','photoDataUrl','updatedAt'])
         && request.resource.data.displayName is string
-        && request.resource.data.displayName.size() <= 40;
+        && request.resource.data.displayName.size() <= 40
         && (!('photoDataUrl' in request.resource.data) || (request.resource.data.photoDataUrl is string && request.resource.data.photoDataUrl.size() <= 180000));
       allow delete: if false;
     }
