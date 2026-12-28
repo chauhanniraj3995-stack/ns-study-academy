@@ -250,7 +250,7 @@ function appTab(which){
  ['home','appBattle','appLeaderboard','appProfile','studyPanel','detail','quiz'].forEach(id=>{const el=$(id);if(el)el.hidden=true;});
  const target=$(ids[which]||'home');if(target)target.hidden=false;
  document.querySelectorAll('.app-nav button').forEach((b,i)=>b.classList.toggle('active',['home','battle','leaderboard','profile'][i]===which));
- if(which==='profile'){ $('profileTests').textContent=done; refreshRewards(); }
+ if(which==='profile'){ $('profileTests').textContent=done; refreshRewards(); loadProfilePrefs(); const savedName=rewardRead('ns_profile_display_name',''); const nameEl=document.querySelector('.profile-top h2'); if(nameEl&&savedName)nameEl.textContent=savedName; }
  window.scrollTo({top:0,behavior:'smooth'});
 }
 const subjects=[
