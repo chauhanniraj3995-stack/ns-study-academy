@@ -173,7 +173,7 @@ body.ns-reduce-motion *,body.ns-reduce-motion *:before,body.ns-reduce-motion *:a
  <div class="screen-head"><h2>👤 My Profile</h2><div class="profile-tools"><button type="button" class="profile-tool-btn" onclick="toggleProfileSettings()" aria-label="Settings">⚙️ Settings</button><button type="button" class="profile-tool-btn dots-btn" onclick="toggleProfileMenu()" aria-label="More options">⋮</button><div id="profileMoreMenu" class="profile-more-menu" hidden><button type="button" onclick="toggleProfileSettings();toggleProfileMenu(false)">⚙️ Settings</button><button type="button" onclick="editStudentProfile()">✏️ Edit Profile</button><button type="button" onclick="show('progress');toggleProfileMenu(false)">📊 My Progress</button><button type="button" onclick="openProfileHelp()">❓ Help & Support</button><button type="button" onclick="document.getElementById('nsLogout').click()">🚪 Logout</button></div></div></div>
  <div class="profile-top"><img class="profile-avatar" src="./logo.jpg" alt="Student profile"><h2 style="margin:8px 0 3px">विद्यार्थी प्रोफाइल</h2><span class="pill">NS Study Academy Student</span></div>
  <div class="profile-stats"><div class="profile-stat"><b id="profileTests">0</b><small>Tests</small></div><div class="profile-stat"><b id="profilePoints">0</b><small>🪙 Coins</small></div><div class="profile-stat"><b id="profileMedals">0</b><small>🏅 Medals</small></div></div><div class="card"><b>🏅 मेरी मेडल कलेक्शन</b><div id="profileMedalList" class="medal-line"><span class="muted">क्विज जीतकर मेडल पाएँ।</span></div></div>
- <section id="profileSettingsPanel" class="card profile-settings" hidden><div class="settings-title"><h3 id="settingsTitleText">⚙️ विद्यार्थी सेटिंग</h3><button type="button" class="settings-close" onclick="toggleProfileSettings(false)">✕</button></div><p class="muted" id="settingsIntro">ऐप को अपनी सुविधा के अनुसार सेट करें। बदलाव इसी डिवाइस के ब्राउज़र में सेव होंगे।</p><label class="setting-row"><span><b id="soundLabel">क्विज की आवाज़</b><small id="soundHelp">सही/गलत उत्तर पर ध्वनि</small></span><input id="prefSound" type="checkbox" onchange="saveProfilePrefs()"></label><label class="setting-row"><span><b id="notifyLabel">क्विज नोटिफिकेशन</b><small id="notifyHelp">जवाब देने पर स्क्रीन पर सूचना</small></span><input id="prefNotify" type="checkbox" onchange="saveProfilePrefs()"></label><label class="setting-row"><span><b id="largeLabel">बड़ा टेक्स्ट</b><small id="largeHelp">पढ़ने में आसानी के लिए</small></span><input id="prefLargeText" type="checkbox" onchange="saveProfilePrefs()"></label><label class="setting-row"><span><b id="motionLabel">कम एनिमेशन</b><small id="motionHelp">कम मूवमेंट वाला अनुभव</small></span><input id="prefReduceMotion" type="checkbox" onchange="saveProfilePrefs()"></label><div class="setting-row"><span><b id="languageLabel">भाषा</b><small id="languageHelp">मेन्यू की पसंदीदा भाषा</small></span><select id="prefLanguage" onchange="saveProfilePrefs()"><option value="hi">हिंदी</option><option value="en">English (basic interface)</option></select></div><div id="profileSettingsSaved" class="muted" aria-live="polite">सेटिंग बदलने पर अपने आप सेव होगी।</div></section>
+ <section id="profileSettingsPanel" class="card profile-settings" hidden><div class="settings-title"><h3 id="settingsTitleText">⚙️ विद्यार्थी सेटिंग</h3><button type="button" class="settings-close" onclick="toggleProfileSettings(false)">✕</button></div><p class="muted" id="settingsIntro">ऐप को अपनी सुविधा के अनुसार सेट करें। बदलाव इसी डिवाइस के ब्राउज़र में सेव होंगे।</p><label class="setting-row"><span><b id="soundLabel">क्विज की आवाज़</b><small id="soundHelp">सही/गलत उत्तर पर ध्वनि</small></span><input id="prefSound" type="checkbox" onchange="saveProfilePrefs()"></label><button type="button" class="screen-tile" style="margin:8px 0" onclick="testQuizSound()">🔊 ध्वनि जाँचें</button><label class="setting-row"><span><b id="notifyLabel">क्विज नोटिफिकेशन</b><small id="notifyHelp">जवाब देने पर स्क्रीन पर सूचना</small></span><input id="prefNotify" type="checkbox" onchange="saveProfilePrefs()"></label><label class="setting-row"><span><b id="largeLabel">बड़ा टेक्स्ट</b><small id="largeHelp">पढ़ने में आसानी के लिए</small></span><input id="prefLargeText" type="checkbox" onchange="saveProfilePrefs()"></label><label class="setting-row"><span><b id="motionLabel">कम एनिमेशन</b><small id="motionHelp">कम मूवमेंट वाला अनुभव</small></span><input id="prefReduceMotion" type="checkbox" onchange="saveProfilePrefs()"></label><div class="setting-row"><span><b id="languageLabel">भाषा</b><small id="languageHelp">मेन्यू की पसंदीदा भाषा</small></span><select id="prefLanguage" onchange="saveProfilePrefs()"><option value="hi">हिंदी</option><option value="en">English (basic interface)</option></select></div><div id="profileSettingsSaved" class="muted" aria-live="polite">सेटिंग बदलने पर अपने आप सेव होगी।</div></section>
  <button class="screen-tile" onclick="show('progress')">📊 <b>My Progress</b></button>
  <button class="screen-tile" onclick="openStudy('objective-test.html','MCQ टेस्ट')">🕘 <b>My Quiz Practice</b></button>
  <button class="screen-tile" onclick="openStudy('ai-help.html','AI Study Help')">🤖 <b>AI Study Help</b></button>
@@ -282,11 +282,29 @@ function playQuizFeedbackSound(correct){
  const p=getProfilePrefs();if(!p.sound)return;
  try{
   const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-  const ctx=new C();const osc=ctx.createOscillator();const gain=ctx.createGain();
-  osc.type='sine';osc.frequency.value=correct?880:260;
-  gain.gain.setValueAtTime(0.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(0.12,ctx.currentTime+0.02);gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.22);
-  osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+0.24);osc.onended=()=>ctx.close();
- }catch(e){}
+  const ctx=window.nsQuizAudioContext||(window.nsQuizAudioContext=new C());
+  const play=()=>{
+   const now=ctx.currentTime;
+   const notes=correct?[880,1175]:[330,220];
+   notes.forEach((hz,index)=>{
+    const osc=ctx.createOscillator(),gain=ctx.createGain();
+    const start=now+index*0.13;
+    osc.type='sine';osc.frequency.setValueAtTime(hz,start);
+    gain.gain.setValueAtTime(0.0001,start);
+    gain.gain.exponentialRampToValueAtTime(0.16,start+0.018);
+    gain.gain.exponentialRampToValueAtTime(0.0001,start+0.16);
+    osc.connect(gain);gain.connect(ctx.destination);
+    osc.start(start);osc.stop(start+0.18);
+   });
+  };
+  if(ctx.state==='suspended')ctx.resume().then(play).catch(()=>{});else play();
+ }catch(e){console.warn('Quiz sound unavailable',e);}
+}
+function testQuizSound(){
+ const toggle=$('prefSound');
+ if(toggle&&!toggle.checked){toggle.checked=true;saveProfilePrefs();}
+ playQuizFeedbackSound(true);
+ showProfileToast('🔊 ध्वनि जाँच');
 }
 function notifyQuizAnswer(correct){
  const p=getProfilePrefs();if(!p.notify)return;
