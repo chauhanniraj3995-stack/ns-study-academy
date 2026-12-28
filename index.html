@@ -35,9 +35,11 @@ nav button{font-size:11px;font-weight:700;min-width:50px;color:#d4dcff}
 (function(){
   var s=document.createElement('script');s.src='https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js';s.onload=function(){
     var a=document.createElement('script');a.src='https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js';a.onload=function(){
-      var c=document.createElement('script');c.src='./firebase-config.js';c.onload=function(){
-        var g=document.createElement('script');g.src='./auth-guard.js';document.head.appendChild(g);
-      };document.head.appendChild(c);
+      var f=document.createElement('script');f.src='https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js';f.onload=function(){
+        var c=document.createElement('script');c.src='./firebase-config.js';c.onload=function(){
+          var g=document.createElement('script');g.src='./auth-guard.js';document.head.appendChild(g);
+        };document.head.appendChild(c);
+      };document.head.appendChild(f);
     };document.head.appendChild(a);
   };document.head.appendChild(s);
 })();
@@ -130,6 +132,13 @@ nav button{font-size:11px;font-weight:700;min-width:50px;color:#d4dcff}
  </div>
  <div class="reward-strip"><div class="reward-box"><strong id="battleCoins">0</strong><small>🪙 Coins</small></div><div class="reward-box"><strong id="battleMedals">0</strong><small>🏅 Medals</small></div><div class="reward-box"><strong id="battleTests">0</strong><small>📝 Tests</small></div></div>
  <div class="gift-card"><span class="gift-icon">🎁</span><h3>NS Academy का आज का Gift!</h3><p>रोज़ का छोटा सरप्राइज़ खोलें और बोनस कॉइन्स पाएँ।</p><button class="primary" id="dailyGiftBtn" onclick="claimDailyGift()">🎉 Gift खोलें</button><div id="giftStatus" class="muted" style="margin-top:8px"></div></div>
+ <div class="card" id="studentInvitePanel" style="margin:12px 0">
+  <h3>👥 NS Academy के विद्यार्थी</h3>
+  <p class="muted">यहाँ लॉगिन किए हुए विद्यार्थी दिखेंगे। किसी को Quiz Battle का निमंत्रण भेजें।</p>
+  <button class="primary" type="button" onclick="loadStudentDirectory()">विद्यार्थियों की सूची देखें</button>
+  <div id="studentDirectory" class="muted" style="margin-top:10px">सूची देखने के लिए बटन दबाएँ।</div>
+  <div id="inviteInbox" style="margin-top:12px"></div>
+ </div>
  <div class="section">Quiz Features</div>
  <div class="grid"><div class="screen-tile">✅ Real-time Quiz (आगामी)</div><div class="screen-tile">⚡ Instant Result</div><div class="screen-tile">🏆 Compare Score</div></div>
 </section>
@@ -152,14 +161,62 @@ nav button{font-size:11px;font-weight:700;min-width:50px;color:#d4dcff}
 </section></main><footer>NS Study Academy • बिहार बोर्ड कक्षा 12 परीक्षा 2027 की तैयारी के लिए विद्यार्थी-निर्मित शैक्षणिक वेबसाइट। यह आधिकारिक BSEB वेबसाइट या ऐप नहीं है।<div style="margin-top:10px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap"><a href="./about.html" style="color:#facc15">हमारे बारे में</a><a href="./contact.html" style="color:#facc15">संपर्क / सुझाव</a></div></footer><nav class="app-nav" aria-label="मुख्य मेन्यू"><button class="active" type="button" onclick="appTab('home')">⌂<br>होम</button><button type="button" onclick="appTab('battle')">⚔️<br>क्विज</button><button type="button" onclick="appTab('leaderboard')">🏆<br>लीडरबोर्ड</button><button type="button" onclick="appTab('profile')">👤<br>प्रोफाइल</button></nav>
 <script>
 
-// Student-to-student invitations will be enabled after secure Firestore setup.
+let nsDb=null,nsInviteUnsub=null,nsProfileReady=false;
+function nsEsc(v){return String(v||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function nsSetInviteStatus(msg){const el=$('studentDirectory');if(el)el.textContent=msg}
+function nsInitStudentServices(){
+ if(!window.firebase||!firebase.firestore||!window.NS_CURRENT_USER)return;
+ try{
+  nsDb=firebase.firestore();
+  const u=window.NS_CURRENT_USER;
+  const profileRef=nsDb.collection('students').doc(u.uid);
+  profileRef.set({uid:u.uid,displayName:(u.displayName||u.name||(u.email?u.email.split('@')[0]:'विद्यार्थी')),className:'',updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).then(()=>{nsProfileReady=true;loadStudentDirectory();listenStudentInvites();}).catch(e=>nsSetInviteStatus('Student Directory चालू नहीं हुआ। Firestore Rules प्रकाशित करें।'));
+ }catch(e){nsSetInviteStatus('Firestore उपलब्ध नहीं है। Firebase Console में Cloud Firestore चालू करें।')}
+}
+async function loadStudentDirectory(){
+ if(!nsDb||!window.NS_CURRENT_USER){nsSetInviteStatus('पहले वेबसाइट पर लॉगिन करें और Firestore चालू करें।');return}
+ nsSetInviteStatus('विद्यार्थियों की सूची लोड हो रही है…');
+ try{
+  const snap=await nsDb.collection('students').orderBy('displayName').limit(100).get();
+  const others=snap.docs.filter(d=>d.id!==window.NS_CURRENT_USER.uid);
+  const el=$('studentDirectory');
+  if(!others.length){el.textContent='अभी कोई दूसरा विद्यार्थी सूची में नहीं है। दूसरे विद्यार्थी लॉगिन करेंगे तो यहाँ दिखेंगे।';return}
+  el.innerHTML=others.map(d=>{const p=d.data();return '<div class="rank-row" style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div><b>🎓 '+nsEsc(p.displayName||'विद्यार्थी')+'</b><small style="display:block">NS Academy Student</small></div><button type="button" onclick="sendStudentInvite(\''+nsEsc(d.id)+'\',\''+nsEsc(p.displayName||'विद्यार्थी').replace(/'/g,'&#39;')+'\')">Invite</button></div>'}).join('');
+ }catch(e){nsSetInviteStatus('विद्यार्थियों की सूची नहीं खुली। Firestore Rules जाँचें।')}
+}
+async function sendStudentInvite(toUid,toName){
+ if(!nsDb||!window.NS_CURRENT_USER)return;
+ try{
+  const me=window.NS_CURRENT_USER,meDoc=await nsDb.collection('students').doc(me.uid).get();
+  await nsDb.collection('quizInvites').add({fromUid:me.uid,fromName:meDoc.exists?(meDoc.data().displayName||'विद्यार्थी'):'विद्यार्थी',toUid:toUid,status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  nsSetInviteStatus(toName+' को Quiz Battle का निमंत्रण भेज दिया गया है।');
+ }catch(e){nsSetInviteStatus('Invite नहीं भेजा जा सका। Firestore Rules प्रकाशित करें।')}
+}
+function listenStudentInvites(){
+ if(!nsDb||!window.NS_CURRENT_USER)return;
+ if(nsInviteUnsub)nsInviteUnsub();
+ nsInviteUnsub=nsDb.collection('quizInvites').where('toUid','==',window.NS_CURRENT_USER.uid).where('status','==','pending').onSnapshot(snap=>{
+  const box=$('inviteInbox');if(!box)return;
+  if(snap.empty){box.innerHTML='<p class="muted">अभी कोई नया Invite नहीं है।</p>';return}
+  box.innerHTML='<h4>🔔 मिले हुए Invites</h4>'+snap.docs.map(d=>{const v=d.data();return '<div class="rank-row"><b>'+nsEsc(v.fromName||'एक विद्यार्थी')+' ने आपको चुनौती दी है</b><div style="display:flex;gap:6px;margin-top:8px"><button type="button" onclick="respondStudentInvite(\''+d.id+'\',true)">Accept</button><button type="button" onclick="respondStudentInvite(\''+d.id+'\',false)">Decline</button></div></div>'}).join('');
+ },()=>{const box=$('inviteInbox');if(box)box.textContent='Invite inbox लोड नहीं हुआ। Firestore Rules जाँचें।'});
+}
+async function respondStudentInvite(id,accepted){
+ try{
+  await nsDb.collection('quizInvites').doc(id).update({status:accepted?'accepted':'declined',respondedAt:firebase.firestore.FieldValue.serverTimestamp()});
+  const box=$('inviteInbox');if(box)box.textContent=accepted?'Invite स्वीकार किया गया। Live Battle room अगला चरण है।':'Invite अस्वीकार कर दिया गया।';
+ }catch(e){const box=$('inviteInbox');if(box)box.textContent='जवाब सेव नहीं हुआ। Firestore Rules जाँचें।'}
+}
+window.addEventListener('ns-auth-ready',nsInitStudentServices);
+if(window.NS_CURRENT_USER)setTimeout(nsInitStudentServices,0);
+
 function appTab(which){
  if(which==='profile'||which==='battle')refreshRewards();
  const ids={home:'home',battle:'appBattle',leaderboard:'appLeaderboard',profile:'appProfile'};
  ['home','appBattle','appLeaderboard','appProfile','studyPanel','detail','quiz'].forEach(id=>{const el=$(id);if(el)el.hidden=true;});
  const target=$(ids[which]||'home');if(target)target.hidden=false;
  document.querySelectorAll('.app-nav button').forEach((b,i)=>b.classList.toggle('active',['home','battle','leaderboard','profile'][i]===which));
- if(which==='profile'){ $('profileTests').textContent=done; $('profilePoints').textContent=allCorrect*10; }
+ if(which==='profile'){ $('profileTests').textContent=done; refreshRewards(); }
  window.scrollTo({top:0,behavior:'smooth'});
 }
 const subjects=[
