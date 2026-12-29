@@ -180,7 +180,7 @@ main{max-width:520px!important;padding:8px 10px 96px!important}
 .app-nav button.active{background:linear-gradient(135deg,#135cff,#5630d7)!important}
 @media(min-width:650px){main{max-width:520px!important}#home .class-picker{grid-template-columns:repeat(3,minmax(0,1fr))!important}#home .class-chip:last-child{grid-column:span 3!important}#home .actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 </style>
-<style id="ns-six-tile-filter">#home .actions .action:nth-child(4),#home .actions .action:nth-child(8),#home .actions .action:nth-child(9){display:none!important}</style></head><body><header><div class="brand"><img class="logo" src="./logo.jpg?v=8" onerror="this.onerror=null;this.src='./icon.svg'" alt="Niraj Chauhan Study Academy logo"><div><h1>NS Study Academy</h1><div class="sub">Bihar Board • Class 12 • Exam 2027</div><div class="owner">निर्माता: Niraj Chauhan</div></div></div><button id="nsLogout" type="button" hidden style="margin-left:auto;background:#7f1d1d;color:#fff;border:1px solid #ef4444;border-radius:10px;padding:9px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">लॉगआउट</button></header><main>
+<style id="ns-six-tile-filter">#home .actions .action:nth-child(4),#home .actions .action:nth-child(8),#home .actions .action:nth-child(9){display:none!important}</style><style id="ns-live-leaderboard-style">.lb-filter{border:1px solid #d5dcff!important;background:#eef2ff!important;color:#26366f!important;padding:9px 4px!important;font-size:12px!important;font-weight:800!important}.lb-filter.active{background:#155eef!important;color:#fff!important;border-color:#155eef!important}#liveLeaderboardList .rank-row{display:flex;align-items:center;gap:10px;padding:9px 7px;border-bottom:1px solid #e5e7eb}#liveLeaderboardList .rank-row img{width:42px;height:42px;object-fit:cover;border-radius:50%;border:2px solid #dbeafe}#liveLeaderboardList .lb-user{flex:1;min-width:0}#liveLeaderboardList .lb-user b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#liveLeaderboardList .lb-user small{display:block;color:#64748b}#liveLeaderboardList .lb-points{font-weight:950;color:#162b73;white-space:nowrap}#liveLeaderboardList .lb-rank{width:28px;font-weight:950;text-align:center;color:#253b80}</style></head><body><header><div class="brand"><img class="logo" src="./logo.jpg?v=8" onerror="this.onerror=null;this.src='./icon.svg'" alt="Niraj Chauhan Study Academy logo"><div><h1>NS Study Academy</h1><div class="sub">Bihar Board • Class 12 • Exam 2027</div><div class="owner">निर्माता: Niraj Chauhan</div></div></div><button id="nsLogout" type="button" hidden style="margin-left:auto;background:#7f1d1d;color:#fff;border:1px solid #ef4444;border-radius:10px;padding:9px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer">लॉगआउट</button></header><main>
 <section id="home"><div class="hero"><span class="pill">मुफ्त पढ़ाई • अभ्यास • रिवीजन</span><h2>नमस्ते विद्यार्थी! 👋</h2><p class="muted">एक ही जगह से अपनी पूरी पढ़ाई करें।</p><div class="owner-note">NS Study Academy • पढ़ो • समझो • आगे बढ़ो</div></div>
 <div class="section">🎓 अपनी कक्षा चुनें (Class 6–12)</div>
 <div class="class-picker" id="classPicker">
@@ -224,10 +224,16 @@ main{max-width:520px!important;padding:8px 10px 96px!important}
 </section>
 <section id="appLeaderboard" class="app-screen" hidden>
  <button class="back" onclick="appTab('home')">← Home</button>
- <div class="screen-head"><h2>🏆 Leaderboard</h2><span class="pill">DEMO VIEW</span></div>
- <div class="card"><div class="grid" style="grid-template-columns:repeat(3,1fr)"><div class="class-status">All Time</div><div class="class-status">This Month</div><div class="class-status">This Week</div></div>
- <div class="rank-row"><span class="rank-no">1</span><div><b>अभी रैंकिंग उपलब्ध नहीं</b><small style="display:block">क्विज स्कोर जुड़ने के बाद</small></div><b>🏆</b></div>
- <p class="muted">यह स्क्रीन तैयार है। वास्तविक रैंकिंग के लिए विद्यार्थियों के स्कोर को सुरक्षित रूप से डेटाबेस में जोड़ना होगा।</p></div>
+ <div class="screen-head"><h2>🏆 Leaderboard</h2><span class="pill">🔴 LIVE</span></div>
+ <div class="card">
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:6px">
+   <button type="button" class="class-status lb-filter active" data-period="all" onclick="setLeaderboardPeriod('all')">All Time</button>
+   <button type="button" class="class-status lb-filter" data-period="month" onclick="setLeaderboardPeriod('month')">This Month</button>
+   <button type="button" class="class-status lb-filter" data-period="week" onclick="setLeaderboardPeriod('week')">This Week</button>
+  </div>
+  <div id="liveLeaderboardList" style="margin-top:12px"><p class="muted">लाइव रैंकिंग लोड हो रही है…</p></div>
+  <p id="liveLeaderboardStatus" class="muted" aria-live="polite">विद्यार्थियों के क्विज पॉइंट्स रियल-टाइम में दिखेंगे।</p>
+ </div>
 </section>
 <section id="appProfile" class="app-screen" hidden>
  <button class="back" onclick="appTab('home')">← Home</button>
@@ -243,6 +249,11 @@ main{max-width:520px!important;padding:8px 10px 96px!important}
 <script>
 
 let nsDb=null,nsInviteUnsub=null,nsProfileReady=false;
+let nsLeaderboardUnsub=null,nsLeaderboardPeriod='all',nsLeaderboardRows=[];
+function setLeaderboardPeriod(period){nsLeaderboardPeriod=period;document.querySelectorAll('.lb-filter').forEach(b=>b.classList.toggle('active',b.dataset.period===period));renderLiveLeaderboard()}
+function renderLiveLeaderboard(){const box=$('liveLeaderboardList');if(!box)return;const field=nsLeaderboardPeriod==='month'?'pointsMonth':nsLeaderboardPeriod==='week'?'pointsWeek':'pointsAllTime';const rows=[...nsLeaderboardRows].sort((a,b)=>(Number(b[field])||0)-(Number(a[field])||0));if(!rows.length){box.innerHTML='<p class="muted">अभी कोई क्विज स्कोर उपलब्ध नहीं है। क्विज पूरा करने के बाद विद्यार्थी यहाँ दिखेंगे।</p>';return}box.innerHTML=rows.slice(0,50).map((p,i)=>{const photo=p.photoDataUrl||'./logo.jpg',name=nsEsc(p.displayName||'विद्यार्थी'),points=Number(p[field])||0,medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':String(i+1);return '<div class="rank-row"><span class="lb-rank">'+medal+'</span><img src="'+photo+'" alt=""><div class="lb-user"><b>'+name+'</b><small>'+(p.className?nsEsc(p.className):'NS Academy Student')+'</small></div><span class="lb-points">⭐ '+points+'</span></div>'}).join('')}
+function listenLiveLeaderboard(){const box=$('liveLeaderboardList'),status=$('liveLeaderboardStatus');if(!nsDb){if(box)box.innerHTML='<p class="muted">लाइव रैंकिंग के लिए लॉगिन और Firebase Firestore कनेक्शन जरूरी है।</p>';return}if(nsLeaderboardUnsub)nsLeaderboardUnsub();if(status)status.textContent='🔴 लाइव अपडेट चालू करने की कोशिश…';nsLeaderboardUnsub=nsDb.collection('students').onSnapshot(snap=>{nsLeaderboardRows=snap.docs.map(d=>d.data());renderLiveLeaderboard();if(status)status.textContent='🔴 Live • '+nsLeaderboardRows.length+' विद्यार्थी • अपने आप अपडेट'},err=>{if(status)status.textContent='लाइव रैंकिंग लोड नहीं हुई। Firestore Rules जाँचें।';if(box)box.innerHTML='<p class="muted">डेटाबेस अनुमति नहीं मिली। Firebase Firestore Rules में students पढ़ने की अनुमति जाँचें।</p>'})}
+
 function nsEsc(v){return String(v||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function nsSetInviteStatus(msg){const el=$('studentDirectory');if(el)el.textContent=msg}
 function openStudentInvitePanel(){
@@ -256,6 +267,7 @@ function nsInitStudentServices(){
  if(!window.firebase||!firebase.firestore||!window.NS_CURRENT_USER)return;
  try{
   nsDb=firebase.firestore();
+  listenLiveLeaderboard();
   const u=window.NS_CURRENT_USER;
   const profileRef=nsDb.collection('students').doc(u.uid);
   profileRef.set({uid:u.uid,displayName:(u.displayName||u.name||(u.email?u.email.split('@')[0]:'विद्यार्थी')),className:'',updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).then(()=>{nsProfileReady=true;loadStudentDirectory();listenStudentInvites();}).catch(e=>nsSetInviteStatus('Student Directory चालू नहीं हुआ। Firestore Rules प्रकाशित करें।'));
@@ -570,6 +582,7 @@ function recordQuizReward(correct,total){
  const earned=Math.max(0,correct*2)+5;
  rewardWrite('ns_reward_coins',coins+earned);rewardWrite('ns_reward_tests',tests+1);
  if(medal){medals.push({name:medal,date:new Date().toLocaleDateString('en-IN'),pct:pct});rewardWrite('ns_reward_medals',medals)}
+ if(nsDb&&window.NS_CURRENT_USER){const now=new Date(),monthKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0'),weekStart=new Date(now);weekStart.setDate(now.getDate()-((now.getDay()+6)%7));weekStart.setHours(0,0,0,0);const ref=nsDb.collection('students').doc(window.NS_CURRENT_USER.uid);ref.get().then(doc=>{const p=doc.exists?doc.data():{},mk=weekStart.toISOString().slice(0,10);return ref.set({uid:window.NS_CURRENT_USER.uid,displayName:p.displayName||window.NS_CURRENT_USER.displayName||window.NS_CURRENT_USER.name||'विद्यार्थी',pointsAllTime:(Number(p.pointsAllTime)||0)+earned,pointsMonth:(p.scoreMonthKey===monthKey?Number(p.pointsMonth)||0:0)+earned,pointsWeek:(p.scoreWeekKey===mk?Number(p.pointsWeek)||0:0)+earned,scoreMonthKey:monthKey,scoreWeekKey:mk,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}).catch(e=>console.warn('Leaderboard score sync failed',e))}
  return {coins:earned,medal:medal,message:medal?'शानदार! आपने मेडल जीता।':'अच्छा प्रयास! अगली बार मेडल जीतें।'};
 }
 function refreshRewards(){
