@@ -96,9 +96,26 @@ document.getElementById('reportBtn').addEventListener('click',async()=>{
   showInfo('रिपोर्ट Admin टीम को भेज दी गई।');
  }catch(e){showInfo('रिपोर्ट नहीं भेजी जा सकी। कृपया लॉगिन करके प्रयास करें।');}
 });
-firebase.auth().onAuthStateChanged(user=>{
- if(!user){const next=location.pathname+location.search+location.hash;location.replace('./login.html?next='+encodeURIComponent(next));return;}
- loadApprovedVideos();
-});
+// Initialize Firebase before calling Auth. Without this, videos.html can stop
+// with "No Firebase App" before the approved feed is queried.
+try{
+ if(!window.NS_FIREBASE_CONFIG)throw new Error('Firebase config missing');
+ if(!window.firebase||!firebase.auth||!firebase.firestore)throw new Error('Firebase SDK load नहीं हुआ');
+ if(!firebase.apps.length)firebase.initializeApp(window.NS_FIREBASE_CONFIG);
+ firebase.auth().onAuthStateChanged(user=>{
+  if(!user){
+   const box=document.getElementById('approvedFeed');
+   box.className='empty';
+   box.innerHTML='<strong>लॉगिन जरूरी है।</strong>वीडियो देखने के लिए NS Academy में लॉगिन करें। <a href="./index.html" style="text-decoration:underline">लॉगिन पेज खोलें</a>';
+   return;
+  }
+  loadApprovedVideos();
+ });
+}catch(err){
+ const box=document.getElementById('approvedFeed');
+ box.className='empty';
+ box.textContent='वीडियो सेवा शुरू नहीं हुई: '+(err.message||err);
+ console.error(err);
+}
 </script>
 </body></html>
