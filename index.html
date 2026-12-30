@@ -275,7 +275,20 @@ header .brand img.logo{
 @media(max-width:380px){header .brand img.logo{width:68px!important;height:68px!important;min-width:68px!important;min-height:68px!important}}
 </style><style id="ns-video-nav-style">.app-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}.app-nav button{font-size:10px!important}</style></head><body><header><div class="brand"><img class="logo" src="./logo.jpg?v=10" alt="NS Study Academy का पुराना लोगो"><div><h1>NS Study <em>Academy</em></h1><div class="sub">Study Smart... Score High...</div><div class="owner">निर्माता: Niraj Chauhan</div></div></div></header><button id="nsLogout" type="button" hidden aria-hidden="true" tabindex="-1"></button><main>
 <section id="home"><div class="hero"><span class="pill">मुफ्त पढ़ाई • अभ्यास • रिवीजन</span><h2>नमस्ते विद्यार्थी! 👋</h2><p class="muted">एक ही जगह से अपनी पूरी पढ़ाई करें।</p><div class="owner-note">NS Study Academy • पढ़ो • समझो • आगे बढ़ो</div></div>
-<div class="section">🎓 अपनी कक्षा चुनें (Class 6–12)</div>
+<section class="card" id="nsVideoHome" style="margin-top:14px;background:linear-gradient(145deg,#111b4b,#080d35);border:1px solid #6678e8">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><div class="section" style="margin:0 0 4px">▶ NS VIDEO</div><div class="muted">नए और मंजूर किए गए वीडियो</div></div><a href="./videos.html" style="color:#ffe36b;font-weight:800">सभी वीडियो →</a></div>
+ <div id="nsHomeVideoGrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px"><div class="class-status" style="grid-column:1/-1">मंजूर वीडियो लोड हो रहे हैं…</div></div>
+ <div id="nsHomeVideoPlayer" hidden style="margin-top:14px"><div id="nsHomeVideoFrame" style="aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden"></div><b id="nsHomeVideoTitle" style="display:block;margin-top:9px"></b><button type="button" class="primary" onclick="closeNsHomeVideo()">वीडियो बंद करें</button></div>
+ </section>
+ <style>
+ #nsHomeVideoGrid .ns-home-video{min-width:0;cursor:pointer;text-align:left;background:#0b1238;border:1px solid #4b5fc5;border-radius:13px;overflow:hidden;color:#fff;padding:0}
+ #nsHomeVideoGrid .ns-home-thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#263f9d,#111b49);display:grid;place-items:center;font-size:34px;position:relative}
+ #nsHomeVideoGrid .ns-home-thumb img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+ #nsHomeVideoGrid .ns-home-title{font-size:13px;font-weight:800;line-height:1.4;padding:8px 9px 2px}
+ #nsHomeVideoGrid .ns-home-meta{font-size:11px;color:#c5c9e8;padding:0 9px 9px}
+ @media(max-width:360px){#nsHomeVideoGrid{grid-template-columns:1fr}}
+ </style>
+ <div class="section">🎓 अपनी कक्षा चुनें (Class 6–12)</div>
 <div class="class-picker" id="classPicker">
 <button type="button" class="class-chip" data-class="6" onclick="selectClass(6)">कक्षा 6</button><button type="button" class="class-chip" data-class="7" onclick="selectClass(7)">कक्षा 7</button><button type="button" class="class-chip" data-class="8" onclick="selectClass(8)">कक्षा 8</button><button type="button" class="class-chip" data-class="9" onclick="selectClass(9)">कक्षा 9</button><button type="button" class="class-chip" data-class="10" onclick="selectClass(10)">कक्षा 10</button><button type="button" class="class-chip" data-class="11" onclick="selectClass(11)">कक्षा 11</button><button type="button" class="class-chip active" data-class="12" onclick="selectClass(12)">कक्षा 12</button>
 </div>
@@ -413,8 +426,33 @@ async function respondStudentInvite(id,accepted){
   const box=$('inviteInbox');if(box)box.textContent=accepted?'Invite स्वीकार किया गया। Live Battle room अगला चरण है।':'Invite अस्वीकार कर दिया गया।';
  }catch(e){const box=$('inviteInbox');if(box)box.textContent='जवाब सेव नहीं हुआ। Firestore Rules जाँचें।'}
 }
-window.addEventListener('ns-auth-ready',nsInitStudentServices);
-if(window.NS_CURRENT_USER)setTimeout(nsInitStudentServices,0);
+async function loadNsHomeVideos(){
+ const grid=$('nsHomeVideoGrid');if(!grid)return;
+ try{
+  if(!window.firebase||!firebase.firestore)throw new Error('Firebase Firestore SDK लोड नहीं हुआ');
+  const snap=await firebase.firestore().collection('videos').where('status','==','approved').get();
+  if(snap.empty){grid.innerHTML='<div class="class-status" style="grid-column:1/-1">अभी कोई मंजूर वीडियो उपलब्ध नहीं है। Creator Studio से जमा वीडियो Admin मंजूरी के बाद यहाँ दिखेंगे।</div>';return;}
+  grid.innerHTML='';
+  snap.docs.forEach(doc=>{
+   const v=doc.data(),id=String(v.videoId||'').trim();
+   const card=document.createElement('button');card.type='button';card.className='ns-home-video';
+   const thumb=document.createElement('div');thumb.className='ns-home-thumb';thumb.textContent='▶';
+   if(/^[A-Za-z0-9_-]{6,20}$/.test(id)){const img=document.createElement('img');img.loading='lazy';img.alt='वीडियो थंबनेल';img.src='https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg';thumb.textContent='';thumb.appendChild(img);}
+   const title=document.createElement('div');title.className='ns-home-title';title.textContent=v.title||'NS Video';
+   const meta=document.createElement('div');meta.className='ns-home-meta';meta.textContent='NS Study Academy · '+(v.category||'शिक्षा');
+   card.append(thumb,title,meta);card.addEventListener('click',()=>openNsHomeVideo(id,v.title||'NS Video'));grid.appendChild(card);
+  });
+ }catch(e){grid.innerHTML='<div class="class-status" style="grid-column:1/-1">वीडियो लोड नहीं हुए: '+nsEsc(e.code||e.message||'डेटाबेस अनुमति जाँचें')+'</div>';console.error('NS home videos:',e);}
+}
+function openNsHomeVideo(id,title){
+ if(!/^[A-Za-z0-9_-]{6,20}$/.test(id)){alert('इस वीडियो का लिंक सही नहीं है।');return;}
+ $('nsHomeVideoPlayer').hidden=false;$('nsHomeVideoTitle').textContent=title;
+ $('nsHomeVideoFrame').innerHTML='<iframe title="NS Video" width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+ $('nsHomeVideoPlayer').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function closeNsHomeVideo(){$('nsHomeVideoFrame').innerHTML='';$('nsHomeVideoPlayer').hidden=true;}
+window.addEventListener('ns-auth-ready',function(){nsInitStudentServices();loadNsHomeVideos();});
+if(window.NS_CURRENT_USER)setTimeout(function(){nsInitStudentServices();loadNsHomeVideos();},0);
 
 function toggleProfileMenu(force){const m=$('profileMoreMenu');if(!m)return;m.hidden=typeof force==='boolean'?!force:!m.hidden;}
 function toggleProfileSettings(force){const p=$('profileSettingsPanel');if(!p){alert('सेटिंग पैनल नहीं मिला। पेज को रीफ्रेश करें।');return;}const open=typeof force==='boolean'?force:p.hidden;p.hidden=!open;p.style.display=open?'block':'none';if(open){loadProfilePrefs();setTimeout(()=>p.scrollIntoView({behavior:'smooth',block:'nearest'}),50);}}
