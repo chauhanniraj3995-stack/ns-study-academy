@@ -96,6 +96,9 @@ document.getElementById('reportBtn').addEventListener('click',async()=>{
   showInfo('रिपोर्ट Admin टीम को भेज दी गई।');
  }catch(e){showInfo('रिपोर्ट नहीं भेजी जा सकी। कृपया लॉगिन करके प्रयास करें।');}
 });
-loadApprovedVideos();
+firebase.auth().onAuthStateChanged(user=>{
+ if(!user){const next=location.pathname+location.search+location.hash;location.replace('./login.html?next='+encodeURIComponent(next));return;}
+ loadApprovedVideos();
+});
 </script>
 </body></html>
