@@ -60,6 +60,28 @@ service cloud.firestore {
    allow delete:if isSelf(uid);
    allow update:if false;
   }
+  match /videos/{videoId}/dislikes/{uid}{
+   allow read:if signedIn();
+   allow create:if isSelf(uid) && request.resource.data.keys().hasOnly(['uid','createdAt']) && request.resource.data.uid==request.auth.uid;
+   allow delete:if isSelf(uid);
+   allow update:if false;
+  }
+  match /videos/{videoId}/views/{viewId}{
+   allow read:if signedIn();
+   allow create:if signedIn() && request.resource.data.keys().hasOnly(['uid','createdAt']) && request.resource.data.uid==request.auth.uid;
+   allow update,delete:if false;
+  }
+  match /userLibrary/{uid}/watchLater/{videoId}{
+   allow read:if isSelf(uid);
+   allow create:if isSelf(uid) && request.resource.data.keys().hasOnly(['videoId','title','createdAt']) && request.resource.data.videoId==videoId;
+   allow delete:if isSelf(uid);
+   allow update:if false;
+  }
+  match /userLibrary/{uid}/history/{videoId}{
+   allow read:if isSelf(uid);
+   allow create,update:if isSelf(uid) && request.resource.data.keys().hasOnly(['videoId','title','watchedAt']) && request.resource.data.videoId==videoId;
+   allow delete:if isSelf(uid);
+  }
   match /videoReports/{reportId}{
    allow create:if signedIn() && request.resource.data.keys().hasOnly(['videoId','reporterUid','reason','createdAt']) && request.resource.data.reporterUid==request.auth.uid && request.resource.data.videoId is string && request.resource.data.reason is string && request.resource.data.reason.size()<=300;
    allow read,update,delete:if isAdmin();
