@@ -20,7 +20,25 @@ main{margin-left:238px;padding:74px 24px 60px;min-width:0}.chips{position:fixed;
 @media(max-width:1100px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{width:205px}main{margin-left:205px}.chips{left:205px}.left{min-width:185px}.shorts-row{grid-template-columns:repeat(4,minmax(0,1fr))}.short:nth-child(5){display:none}}
 @media(max-width:700px){.top{height:54px;padding:0 10px;gap:8px}.left{min-width:0;gap:5px}.left>.iconbtn{display:none}.brand{font-size:16px;gap:6px}.brand img{width:30px;height:30px}.brand small{display:none}.searchwrap{justify-content:flex-end;flex:1}.search{max-width:210px;height:36px}.search input{padding:0 11px;font-size:12px}.search button{width:42px}.mic,.create{display:none}.right{gap:3px}.avatar{width:29px;height:29px}.sidebar{display:none}.chips{top:54px;left:0;height:51px;padding:0 12px;gap:8px}.chips button{font-size:12px;padding:7px 11px}main{margin:0;padding:118px 12px 82px}.hero{padding:18px 16px;min-height:0}.hero-mark{font-size:45px}.hero p{font-size:12px}.hero h1{font-size:23px}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:21px 10px}.thumb{border-radius:9px;font-size:34px}.video-meta{gap:7px;padding-top:8px}.channel-avatar{width:29px;height:29px;flex-basis:29px;font-size:12px}.video-title{font-size:12px}.meta{font-size:10px}.dots{display:none}.sectionhead h2{font-size:17px}.shorts-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.short:nth-child(5){display:flex}.short:nth-child(n+3){display:none}.studio{padding:15px}.bottom{display:flex;position:fixed;z-index:18;bottom:0;left:0;right:0;justify-content:space-around;background:#0f0f0ff5;border-top:1px solid #303030;padding:7px 2px calc(7px + env(safe-area-inset-bottom))}.bottom a{text-align:center;color:#eee;font-size:10px;min-width:55px}.bottom b{display:block;font-size:20px;font-weight:400;margin-bottom:2px}}
 </style>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script src="./firebase-config.js"></script></head>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script src="./firebase-config.js"></script><style id="ns-watch-page-style">
+.watch-page{margin-top:22px;background:#0f0f0f;border:1px solid #303030;border-radius:14px;padding:14px;max-width:1050px}
+.watch-back{border:0;background:#272727;color:#fff;border-radius:20px;padding:8px 14px;margin-bottom:12px}
+.watch-frame{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.watch-frame iframe{width:100%;height:100%;border:0}
+.watch-title{font-size:20px;font-weight:800;margin:14px 0}
+.watch-channel-row{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.watch-channel-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#343b56;font-weight:900}
+.watch-channel-info{flex:1;min-width:100px}.watch-channel-info b,.watch-channel-info small{display:block}.watch-channel-info small{color:#aaa;font-size:12px;margin-top:3px}
+.watch-sub{border:0;border-radius:22px;padding:10px 17px;background:#f1f1f1;color:#111;font-weight:800}.watch-sub.subscribed{background:#333;color:#fff}
+.watch-actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.watch-action{border:0;border-radius:22px;background:#272727;color:#fff;padding:10px 14px;font-weight:700}.watch-action.active{background:#dbeafe;color:#111}
+.watch-description{background:#272727;border-radius:12px;padding:13px;margin:12px 0;white-space:pre-wrap;color:#eee}
+.watch-comments{margin-top:20px}.watch-comments h3{font-size:17px}.watch-comments h3 span{color:#aaa;font-size:13px}
+.comment-form{display:flex;gap:8px;margin:12px 0}.comment-form input{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px solid #555;padding:10px;color:#fff;outline:none}
+.comment-form button{border:0;border-radius:18px;padding:9px 15px;background:#eee;color:#111;font-weight:800}
+.comment-item{padding:12px 0;border-bottom:1px solid #303030}.comment-item b{font-size:13px}.comment-item p{margin:5px 0 0;white-space:pre-wrap}.comment-item small{color:#aaa}
+@media(max-width:700px){.watch-page{padding:10px;margin-left:-2px;margin-right:-2px}.watch-frame{border-radius:0}.watch-title{font-size:17px}.watch-action{padding:9px 11px;font-size:12px}}
+</style></head>
 <body>
 <header class="top">
  <div class="left"><button class="iconbtn" aria-label="मेन्यू" onclick="toggleSidebar()">☰</button><a class="brand" href="./videos.html"><img src="./logo.jpg" alt="NS"><span>NS Video<small>NS STUDY ACADEMY</small></span></a></div>
@@ -46,7 +64,15 @@ main{margin-left:238px;padding:74px 24px 60px;min-width:0}.chips{position:fixed;
  <section class="hero"><div><h1>देखें • सीखें • आगे बढ़ें</h1><p>NS Video — शिक्षकों के मंजूर किए गए उपयोगी वीडियो।</p><div class="cta"><a class="btn" href="./channel.html">👨‍🏫 शिक्षक आवेदन / Creator Studio</a><a class="btn alt" href="#videos">वीडियो देखें</a></div></div><div class="hero-mark">▶</div></section>
  <div class="sectionhead"><h2>आपके लिए</h2><span>NS Video</span></div>
  <section class="video-grid" id="videos"><div class="empty" id="approvedFeed" style="grid-column:1/-1"><strong>स्वीकृत वीडियो लोड हो रहे हैं…</strong>Admin की मंजूरी के बाद वीडियो यहाँ दिखेंगे।</div></section>
-<section id="videoPlayer" class="studio" style="display:none"><button class="btn alt" id="closePlayer">← वापस</button><div id="playerFrame" style="margin-top:14px;aspect-ratio:16/9;background:#000"></div><h2 id="playerTitle"></h2><div id="playerMeta" class="meta"></div><button class="btn alt" id="reportBtn">वीडियो रिपोर्ट करें</button></section>
+<section id="videoPlayer" class="watch-page" style="display:none">
+ <button class="watch-back" id="closePlayer">← वापस</button>
+ <div id="playerFrame" class="watch-frame"></div>
+ <div class="watch-title" id="playerTitle"></div>
+ <div class="watch-channel-row"><div class="watch-channel-avatar" id="watchAvatar">NS</div><div class="watch-channel-info"><b id="watchChannelName">NS Study Academy</b><small id="watchChannelSubs">चैनल</small></div><button class="watch-sub" id="subscribeBtn">Subscribe</button></div>
+ <div class="watch-actions"><button id="likeBtn" class="watch-action">👍 <span id="likeLabel">Like</span> <b id="likeCount">0</b></button><button id="shareBtn" class="watch-action">↗ Share</button><button id="reportBtn" class="watch-action">⚑ Report</button></div>
+ <div class="watch-description" id="watchDescription">NS Video · वीडियो विवरण</div>
+ <section class="watch-comments"><h3>Comments <span id="commentCount">0</span></h3><form id="commentForm" class="comment-form"><input id="commentInput" maxlength="500" placeholder="एक टिप्पणी जोड़ें…" required><button id="commentSend" type="submit">पोस्ट</button></form><div id="commentList" class="comment-list"><div class="meta">कमेंट लोड हो रहे हैं…</div></div></section>
+</section>
  <section id="shorts"><div class="sectionhead"><h2>▣ Shorts</h2><span>छोटे वीडियो</span></div><div class="shorts-row"><div class="short">पढ़ाई के आसान टिप्स</div><div class="short">विज्ञान के रोचक तथ्य</div><div class="short">टेक्नोलॉजी अपडेट</div><div class="short">करियर जानकारी</div><div class="short">नई स्किल्स</div></div></section>
  <section id="subscriptions"><div class="sectionhead"><h2>Subscriptions</h2><span>आपके चैनल</span></div><div class="empty"><strong>अभी कोई चैनल सब्सक्राइब नहीं किया गया</strong>चैनल और Subscribe सुविधा सक्रिय होने पर यहाँ आपके चैनल दिखेंगे।</div></section>
  <section class="studio" id="creator"><h2>🎥 Creator Studio</h2><p>अपना चैनल शुरू करें और NS Video पर क्रिएटर बनें।</p><a class="btn" href="./channel.html">＋ चैनल बनाएं</a><button class="btn alt" onclick="showInfo('वीडियो अपलोड के लिए सुरक्षित वीडियो स्टोरेज और सर्वर जोड़ना बाकी है।')">⬆ वीडियो अपलोड</button><div class="notice">अभी ₹0 बजट मॉडल: शिक्षक YouTube लिंक जमा करते हैं। Admin की जाँच और मंजूरी के बाद ही वीडियो सार्वजनिक होगा।</div></section>
@@ -76,25 +102,65 @@ async function loadApprovedVideos(){
    title.className='video-title';title.textContent=v.title||'NS Video';
    sub.className='meta';sub.textContent='NS Study Academy · '+(v.category||'शिक्षा');
    info.append(title,sub);meta.append(av,info);card.append(thumb,meta);
-   card.addEventListener('click',()=>openApprovedVideo(doc.id,v.videoId,v.title||'NS Video'));box.append(card);
+   card.addEventListener('click',()=>openApprovedVideo(doc.id,v.videoId,v.title||'NS Video',v));box.append(card);
   });
  }catch(err){box.className='empty';box.textContent='वीडियो अभी लोड नहीं हो सके। कृपया बाद में प्रयास करें।';console.warn(err);}
 }
-let activeVideoId='';
-function openApprovedVideo(docId,videoId,title){
- activeVideoId=docId;document.getElementById('videoPlayer').style.display='block';
- document.getElementById('playerFrame').innerHTML='<iframe title="NS Video player" width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videoId)+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
- document.getElementById('playerTitle').textContent=title;document.getElementById('playerMeta').textContent='NS Study Academy · मंजूर वीडियो';
+let activeVideoId='',activeVideoData=null,activeChannelId='';
+const db=()=>firebase.firestore(),currentUser=()=>firebase.auth().currentUser;
+const safeText=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function openApprovedVideo(docId,videoId,title,data={}){
+ activeVideoId=docId;activeVideoData=data;activeChannelId=data.channelId||'';
+ document.getElementById('videoPlayer').style.display='block';
+ document.getElementById('playerFrame').innerHTML='<iframe title="NS Video player" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videoId)+'?autoplay=1" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+ document.getElementById('playerTitle').textContent=title;
+ document.getElementById('watchDescription').textContent=data.description||'NS Video · मंजूर वीडियो';
+ document.getElementById('watchChannelName').textContent='चैनल लोड हो रहा है…';
+ document.getElementById('watchAvatar').textContent='NS';
  document.getElementById('videoPlayer').scrollIntoView({behavior:'smooth'});
+ await loadWatchActions();
 }
-document.getElementById('closePlayer').addEventListener('click',()=>{document.getElementById('playerFrame').innerHTML='';document.getElementById('videoPlayer').style.display='none';});
-document.getElementById('reportBtn').addEventListener('click',async()=>{
+async function loadWatchActions(){
+ const user=currentUser(),likeRef=db().collection('videos').doc(activeVideoId).collection('likes'),commentRef=db().collection('videos').doc(activeVideoId).collection('comments');
  try{
-  if(!firebase.auth().currentUser)await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());
-  const reason=prompt('वीडियो रिपोर्ट करने का कारण लिखें:');if(!reason)return;
-  await firebase.firestore().collection('videoReports').add({videoId:activeVideoId,reporterUid:firebase.auth().currentUser.uid,reason:reason.slice(0,300),createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-  showInfo('रिपोर्ट Admin टीम को भेज दी गई।');
- }catch(e){showInfo('रिपोर्ट नहीं भेजी जा सकी। कृपया लॉगिन करके प्रयास करें।');}
+  const [likes,comments,ownLike]=await Promise.all([likeRef.get(),commentRef.orderBy('createdAt','desc').limit(50).get(),user?likeRef.doc(user.uid).get():Promise.resolve(null)]);
+  document.getElementById('likeCount').textContent=likes.size;
+  document.getElementById('likeLabel').textContent=ownLike&&ownLike.exists?'Liked':'Like';
+  document.getElementById('likeBtn').classList.toggle('active',!!(ownLike&&ownLike.exists));
+  document.getElementById('commentCount').textContent=comments.size;
+  document.getElementById('commentList').innerHTML=comments.empty?'<div class="meta">अभी कोई कमेंट नहीं। पहला कमेंट करें।</div>':comments.docs.map(d=>{const x=d.data();return '<div class="comment-item"><b>'+safeText(x.authorName||'NS User')+'</b><small> · '+(x.createdAt&&x.createdAt.toDate?x.createdAt.toDate().toLocaleString('hi-IN'):'')+'</small><p>'+safeText(x.text)+'</p></div>'}).join('');
+ }catch(e){document.getElementById('commentList').textContent='Like/Comments लोड नहीं हुए। Firebase Rules प्रकाशित करें।';console.warn(e);}
+ if(activeChannelId){
+  try{
+   const ch=await db().collection('channels').doc(activeChannelId).get(),subsRef=db().collection('channels').doc(activeChannelId).collection('subscribers'),subs=await subsRef.get();
+   document.getElementById('watchChannelName').textContent=ch.exists?(ch.data().channelName||'NS Channel'):'NS Channel';
+   document.getElementById('watchAvatar').textContent=(ch.exists?(ch.data().channelName||'NS').slice(0,2):'NS').toUpperCase();
+   document.getElementById('watchChannelSubs').textContent=subs.size+' subscribers';
+   const mine=user?await subsRef.doc(user.uid).get():null;
+   document.getElementById('subscribeBtn').textContent=mine&&mine.exists?'Subscribed':'Subscribe';
+   document.getElementById('subscribeBtn').classList.toggle('subscribed',!!(mine&&mine.exists));
+  }catch(e){console.warn(e);document.getElementById('watchChannelName').textContent='NS Channel';}
+ }else{document.getElementById('watchChannelName').textContent='NS Study Academy';}
+}
+async function requireLogin(){if(currentUser())return currentUser();showInfo('Like, Subscribe और Comment के लिए पहले Google से लॉगिन करें।');return null;}
+document.getElementById('likeBtn').addEventListener('click',async()=>{
+ const user=await requireLogin();if(!user)return;const ref=db().collection('videos').doc(activeVideoId).collection('likes').doc(user.uid);
+ try{const snap=await ref.get();if(snap.exists)await ref.delete();else await ref.set({uid:user.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});await loadWatchActions();}catch(e){showInfo('Like सेव नहीं हुआ। Firestore Rules प्रकाशित करें।');}
+});
+document.getElementById('subscribeBtn').addEventListener('click',async()=>{
+ const user=await requireLogin();if(!user)return;if(!activeChannelId){showInfo('इस वीडियो का चैनल उपलब्ध नहीं है।');return;}
+ const ref=db().collection('channels').doc(activeChannelId).collection('subscribers').doc(user.uid);
+ try{const snap=await ref.get();if(snap.exists)await ref.delete();else await ref.set({uid:user.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});await loadWatchActions();}catch(e){showInfo('Subscribe सेव नहीं हुआ। Firestore Rules प्रकाशित करें।');}
+});
+document.getElementById('commentForm').addEventListener('submit',async e=>{
+ e.preventDefault();const user=await requireLogin();if(!user)return;const input=document.getElementById('commentInput'),value=input.value.trim();if(!value)return;
+ const btn=document.getElementById('commentSend');btn.disabled=true;
+ try{await db().collection('videos').doc(activeVideoId).collection('comments').add({authorUid:user.uid,authorName:(user.displayName||'NS User').slice(0,50),text:value,createdAt:firebase.firestore.FieldValue.serverTimestamp()});input.value='';await loadWatchActions();}catch(err){showInfo('कमेंट पोस्ट नहीं हुआ। Firestore Rules प्रकाशित करें।');}finally{btn.disabled=false;}
+});
+document.getElementById('shareBtn').addEventListener('click',async()=>{const url=location.origin+location.pathname+'?video='+encodeURIComponent(activeVideoId);try{if(navigator.share)await navigator.share({title:document.getElementById('playerTitle').textContent,url});else{await navigator.clipboard.writeText(url);showInfo('वीडियो लिंक कॉपी हो गया।');}}catch(e){}});
+document.getElementById('closePlayer').addEventListener('click',()=>{document.getElementById('playerFrame').innerHTML='';document.getElementById('videoPlayer').style.display='none';activeVideoId='';});
+document.getElementById('reportBtn').addEventListener('click',async()=>{
+ const user=await requireLogin();if(!user)return;try{const reason=prompt('वीडियो रिपोर्ट करने का कारण लिखें:');if(!reason)return;await db().collection('videoReports').add({videoId:activeVideoId,reporterUid:user.uid,reason:reason.slice(0,300),createdAt:firebase.firestore.FieldValue.serverTimestamp()});showInfo('रिपोर्ट Admin टीम को भेज दी गई।');}catch(e){showInfo('रिपोर्ट नहीं भेजी जा सकी।');}
 });
 // Initialize Firebase before calling Auth. Without this, videos.html can stop
 // with "No Firebase App" before the approved feed is queried.
