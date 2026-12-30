@@ -40,5 +40,31 @@ service cloud.firestore {
         && request.resource.data.status in ['accepted','declined'];
       allow delete: if false;
     }
+
+    // NS Video channels: signed-in users can create and manage their own channel.
+    match /channels/{channelId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['ownerUid','channelName','creatorType','category','description','createdAt'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.channelName is string
+        && request.resource.data.channelName.size() >= 3
+        && request.resource.data.channelName.size() <= 40
+        && request.resource.data.creatorType in ['student','teacher']
+        && request.resource.data.category in ['education','science','technology','career','skills','general']
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 180
+        && request.resource.data.createdAt is timestamp;
+      allow update: if signedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['channelName','category','description'])
+        && request.resource.data.channelName is string
+        && request.resource.data.channelName.size() >= 3
+        && request.resource.data.channelName.size() <= 40
+        && request.resource.data.category in ['education','science','technology','career','skills','general']
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 180;
+      allow delete: if false;
+    }
   }
 }
