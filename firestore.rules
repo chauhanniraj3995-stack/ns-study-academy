@@ -1,70 +1,48 @@
 rules_version = '2';
 service cloud.firestore {
-  match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
-    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
-
-    // Only public display name and class are readable by signed-in students.
-    match /students/{uid} {
-      allow read: if signedIn();
-      allow create: if isSelf(uid)
-        && request.resource.data.keys().hasOnly(['uid','displayName','className','photoDataUrl','updatedAt'])
-        && request.resource.data.uid == uid
-        && request.resource.data.displayName is string
-        && request.resource.data.displayName.size() <= 40
-        && (!('photoDataUrl' in request.resource.data) || (request.resource.data.photoDataUrl is string && request.resource.data.photoDataUrl.size() <= 180000));
-      allow update: if isSelf(uid)
-        && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['displayName','className','photoDataUrl','updatedAt'])
-        && request.resource.data.displayName is string
-        && request.resource.data.displayName.size() <= 40
-        && (!('photoDataUrl' in request.resource.data) || (request.resource.data.photoDataUrl is string && request.resource.data.photoDataUrl.size() <= 180000));
-      allow delete: if false;
-    }
-
-    match /quizInvites/{inviteId} {
-      allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['fromUid','fromName','toUid','status','createdAt'])
-        && request.resource.data.fromUid == request.auth.uid
-        && request.resource.data.toUid is string
-        && request.resource.data.toUid != request.auth.uid
-        && request.resource.data.status == 'pending'
-        && request.resource.data.fromName is string
-        && request.resource.data.fromName.size() <= 40;
-      allow read: if signedIn()
-        && (resource.data.fromUid == request.auth.uid || resource.data.toUid == request.auth.uid);
-      allow update: if signedIn()
-        && resource.data.toUid == request.auth.uid
-        && resource.data.status == 'pending'
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','respondedAt'])
-        && request.resource.data.status in ['accepted','declined'];
-      allow delete: if false;
-    }
-
-    // NS Video channels: signed-in users can create and manage their own channel.
-    match /channels/{channelId} {
-      allow read: if signedIn();
-      allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['ownerUid','channelName','creatorType','category','description','createdAt'])
-        && request.resource.data.ownerUid == request.auth.uid
-        && request.resource.data.channelName is string
-        && request.resource.data.channelName.size() >= 3
-        && request.resource.data.channelName.size() <= 40
-        && request.resource.data.creatorType in ['student','teacher']
-        && request.resource.data.category in ['education','science','technology','career','skills','general']
-        && request.resource.data.description is string
-        && request.resource.data.description.size() <= 180
-        && request.resource.data.createdAt is timestamp;
-      allow update: if signedIn()
-        && resource.data.ownerUid == request.auth.uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['channelName','category','description'])
-        && request.resource.data.channelName is string
-        && request.resource.data.channelName.size() >= 3
-        && request.resource.data.channelName.size() <= 40
-        && request.resource.data.category in ['education','science','technology','career','skills','general']
-        && request.resource.data.description is string
-        && request.resource.data.description.size() <= 180;
-      allow delete: if false;
-    }
+ match /databases/{database}/documents {
+  function signedIn(){return request.auth != null;}
+  function isSelf(uid){return signedIn() && request.auth.uid == uid;}
+  function isAdmin(){return signedIn() && request.auth.uid in ['ADMIN_UID_REPLACE_ME'];}
+  function approvedTeacher(uid){return exists(/databases/$(database)/documents/teacherApprovals/$(uid)) && get(/databases/$(database)/documents/teacherApprovals/$(uid)).data.approved == true;}
+  match /students/{uid}{
+   allow read:if signedIn();
+   allow create:if isSelf(uid) && request.resource.data.keys().hasOnly(['uid','displayName','className','photoDataUrl','updatedAt']) && request.resource.data.uid==uid && request.resource.data.displayName is string && request.resource.data.displayName.size()<=40 && (!('photoDataUrl' in request.resource.data)||(request.resource.data.photoDataUrl is string && request.resource.data.photoDataUrl.size()<=180000));
+   allow update:if isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName','className','photoDataUrl','updatedAt']) && request.resource.data.displayName is string && request.resource.data.displayName.size()<=40 && (!('photoDataUrl' in request.resource.data)||(request.resource.data.photoDataUrl is string && request.resource.data.photoDataUrl.size()<=180000));
+   allow delete:if false;
   }
+  match /quizInvites/{inviteId}{
+   allow create:if signedIn() && request.resource.data.keys().hasOnly(['fromUid','fromName','toUid','status','createdAt']) && request.resource.data.fromUid==request.auth.uid && request.resource.data.toUid is string && request.resource.data.toUid!=request.auth.uid && request.resource.data.status=='pending' && request.resource.data.fromName is string && request.resource.data.fromName.size()<=40;
+   allow read:if signedIn() && (resource.data.fromUid==request.auth.uid || resource.data.toUid==request.auth.uid);
+   allow update:if signedIn() && resource.data.toUid==request.auth.uid && resource.data.status=='pending' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','respondedAt']) && request.resource.data.status in ['accepted','declined'];
+   allow delete:if false;
+  }
+  match /teacherApplications/{uid}{
+   allow create:if isSelf(uid) && request.resource.data.keys().hasOnly(['uid','name','institution','subject','about','status','createdAt']) && request.resource.data.uid==uid && request.resource.data.status=='pending' && request.resource.data.name is string && request.resource.data.name.size()>=2 && request.resource.data.name.size()<=60 && request.resource.data.institution is string && request.resource.data.institution.size()>=2 && request.resource.data.institution.size()<=100 && request.resource.data.subject is string && request.resource.data.subject.size()>=2 && request.resource.data.subject.size()<=80 && request.resource.data.about is string && request.resource.data.about.size()<=500;
+   allow read:if isSelf(uid)||isAdmin();
+   allow update:if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewedAt']) && request.resource.data.status in ['approved','rejected'];
+   allow delete:if false;
+  }
+  match /teacherApprovals/{uid}{
+   allow read:if isSelf(uid)||isAdmin();
+   allow create,update:if isAdmin() && request.resource.data.keys().hasOnly(['approved','approvedAt']) && request.resource.data.approved==true;
+   allow delete:if isAdmin();
+  }
+  match /channels/{channelId}{
+   allow read:if signedIn();
+   allow create:if signedIn() && approvedTeacher(request.auth.uid) && request.resource.data.keys().hasOnly(['ownerUid','channelName','creatorType','category','description','createdAt','updatedAt']) && request.resource.data.ownerUid==request.auth.uid && request.resource.data.creatorType=='teacher' && request.resource.data.channelName is string && request.resource.data.channelName.size()>=3 && request.resource.data.channelName.size()<=40 && request.resource.data.category in ['education','science','technology','career','skills','general'] && request.resource.data.description is string && request.resource.data.description.size()<=180;
+   allow update:if signedIn() && resource.data.ownerUid==request.auth.uid && approvedTeacher(request.auth.uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['channelName','category','description','updatedAt']) && request.resource.data.channelName is string && request.resource.data.channelName.size()>=3 && request.resource.data.channelName.size()<=40 && request.resource.data.category in ['education','science','technology','career','skills','general'] && request.resource.data.description is string && request.resource.data.description.size()<=180;
+   allow delete:if false;
+  }
+  match /videos/{videoId}{
+   allow create:if signedIn() && approvedTeacher(request.auth.uid) && request.resource.data.keys().hasOnly(['ownerUid','channelId','title','url','videoId','category','description','status','createdAt']) && request.resource.data.ownerUid==request.auth.uid && request.resource.data.title is string && request.resource.data.title.size()>=3 && request.resource.data.title.size()<=100 && request.resource.data.url is string && request.resource.data.url.size()<=500 && request.resource.data.videoId is string && request.resource.data.videoId.size()>=6 && request.resource.data.videoId.size()<=20 && request.resource.data.category in ['education','science','technology','career','skills','general'] && request.resource.data.description is string && request.resource.data.description.size()<=500 && request.resource.data.status=='pending';
+   allow read:if signedIn() && (resource.data.status=='approved'||resource.data.ownerUid==request.auth.uid||isAdmin());
+   allow update:if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewedAt']) && request.resource.data.status in ['approved','rejected'];
+   allow delete:if isAdmin();
+  }
+  match /videoReports/{reportId}{
+   allow create:if signedIn() && request.resource.data.keys().hasOnly(['videoId','reporterUid','reason','createdAt']) && request.resource.data.reporterUid==request.auth.uid && request.resource.data.videoId is string && request.resource.data.reason is string && request.resource.data.reason.size()<=300;
+   allow read,update,delete:if isAdmin();
+  }
+ }
 }
