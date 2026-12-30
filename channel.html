@@ -1,96 +1,43 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101114"><title>NS Video Official Channel · NS Study Academy</title>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101114"><title>NS Video · Official Creator Studio</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101114;color:#f4f4f5;font:14px/1.55 Arial,"Noto Sans Devanagari",sans-serif}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.top{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid #333;background:#111}.brand{font-weight:900;font-size:18px}.wrap{max-width:960px;margin:20px auto;padding:0 14px 50px}.hero{padding:22px;border-radius:16px;background:linear-gradient(110deg,#27204f,#16404b);display:flex;justify-content:space-between;align-items:center;gap:12px}.hero h1{font-size:clamp(23px,4vw,32px);margin:4px 0}.muted,.small{color:#aeb2bf}.small{font-size:12px}.card{background:#1a1b22;border:1px solid #333642;border-radius:14px;padding:17px;margin-top:15px}.field{margin:13px 0}.field label{display:block;font-weight:700;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;background:#101116;border:1px solid #454958;border-radius:9px;padding:12px;color:white}.field textarea{min-height:75px}.btn{border:0;border-radius:22px;background:#f1f1f1;color:#111;padding:10px 16px;font-weight:800;cursor:pointer}.btn.red{background:#e83e52;color:white}.btn.dark{background:#30323d;color:white}.btn:disabled{opacity:.5}.hidden{display:none!important}.notice{background:#29243d;color:#e2d9ff;padding:12px;border-radius:10px;margin-top:12px}.status{margin-top:10px;color:#a8e7b7;white-space:pre-wrap}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.item{padding:13px;border:1px solid #393b45;border-radius:10px;margin:10px 0;background:#14151b}.empty{padding:20px;text-align:center;color:#aaa;border:1px dashed #4a4c57;border-radius:10px}@media(max-width:600px){.wrap{margin:12px auto}.hero{padding:16px}.card{padding:13px}.top{padding:0 10px}}
+*{box-sizing:border-box}body{margin:0;background:#101114;color:#f4f4f5;font:14px/1.55 Arial,"Noto Sans Devanagari",sans-serif}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.top{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid #333;background:#111}.brand{font-weight:900;font-size:18px}.wrap{max-width:900px;margin:20px auto;padding:0 14px 50px}.hero{padding:22px;border-radius:16px;background:linear-gradient(110deg,#27204f,#16404b);display:flex;justify-content:space-between;align-items:center;gap:12px}.hero h1{font-size:clamp(23px,4vw,32px);margin:4px 0}.muted,.small{color:#aeb2bf}.small{font-size:12px}.card{background:#1a1b22;border:1px solid #333642;border-radius:14px;padding:17px;margin-top:15px}.field{margin:13px 0}.field label{display:block;font-weight:700;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;background:#101116;border:1px solid #454958;border-radius:9px;padding:12px;color:white}.field textarea{min-height:75px}.btn{border:0;border-radius:22px;background:#f1f1f1;color:#111;padding:10px 16px;font-weight:800;cursor:pointer}.btn.red{background:#e83e52;color:white}.btn.dark{background:#30323d;color:white}.btn:disabled{opacity:.5}.hidden{display:none!important}.notice{background:#29243d;color:#e2d9ff;padding:12px;border-radius:10px;margin-top:12px}.status{margin-top:10px;color:#a8e7b7;white-space:pre-wrap}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.item{padding:13px;border:1px solid #393b45;border-radius:10px;margin:10px 0;background:#14151b}.empty{padding:20px;text-align:center;color:#aaa;border:1px dashed #4a4c57;border-radius:10px}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script src="./firebase-config.js"></script></head>
-<body><header class="top"><a class="brand" href="./videos.html">▶ NS VIDEO · Creator Studio</a><a href="./videos.html">← वीडियो पर वापस</a></header>
-<main class="wrap"><section class="hero"><div><div class="small">NS VIDEO CREATOR STUDIO</div><h1 id="welcome">NS Study Academy — आधिकारिक चैनल</h1><div class="muted">NS Video पर सिर्फ एक आधिकारिक चैनल होगा। लॉगिन करके इसी चैनल पर वीडियो जमा करें।</div></div><div style="font-size:45px">🎬</div></section>
-<section class="card" id="loginCard"><h2>Google से लॉगिन करें</h2><p class="muted">NS Study Academy के एकमात्र आधिकारिक चैनल पर वीडियो जमा करने के लिए लॉगिन जरूरी है।</p><button class="btn" id="googleBtn">🔐 Google से लॉगिन</button><div class="status" id="loginStatus"></div></section>
+<body><header class="top"><a class="brand" href="./videos.html">▶ NS VIDEO · NS STUDY ACADEMY</a><a href="./videos.html">← वीडियो होम</a></header>
+<main class="wrap">
+<section class="hero"><div><div class="small">ONE OFFICIAL CHANNEL</div><h1>NS Study Academy</h1><div class="muted">NS Video पर सिर्फ एक चैनल होगा। सभी स्वीकृत वीडियो इसी चैनल पर प्रकाशित होंगे।</div></div><div style="font-size:45px">▶</div></section>
+<section class="card" id="loginCard"><h2>Google से लॉगिन करें</h2><p class="muted">वीडियो जमा करने, Like, Subscribe और Comment के लिए लॉगिन करें।</p><button class="btn" id="googleBtn">🔐 Google से लॉगिन</button><div class="status" id="loginStatus"></div></section>
 <section id="userArea" class="hidden">
-<section class="card"><div class="row" style="justify-content:space-between"><div><b id="userName">यूजर</b><div class="small" id="userEmail"></div></div><button class="btn dark" id="signOut">लॉगआउट</button></div><div class="notice"><b>▶ NS Study Academy</b><br>यह NS Video का एकमात्र आधिकारिक चैनल है। कोई दूसरा चैनल नहीं बनाया जा सकता। सभी स्वीकृत वीडियो इसी चैनल पर दिखेंगे।</div></section>
-<section class="card" id="videoCard"><h2>⬆ NS Study Academy चैनल पर वीडियो जमा करें</h2><p class="muted">आप वीडियो लिंक जमा कर सकते हैं। Admin की मंजूरी के बाद वीडियो इसी एक चैनल पर प्रकाशित होगा।</p><form id="videoForm"><div class="field"><label>वीडियो का शीर्षक *</label><input id="videoTitle" maxlength="100" required></div><div class="field"><label>YouTube वीडियो लिंक *</label><input id="videoUrl" type="url" required placeholder="https://www.youtube.com/watch?v=..."></div><div class="field"><label>श्रेणी</label><select id="videoCategory"><option value="education">शिक्षा</option><option value="science">विज्ञान</option><option value="technology">टेक्नोलॉजी</option><option value="career">करियर</option><option value="skills">स्किल्स</option><option value="general">सामान्य ज्ञान</option></select></div><div class="field"><label>विवरण</label><textarea id="videoDescription" maxlength="500"></textarea></div><button class="btn red" id="videoBtn">जाँच के लिए जमा करें</button><div class="status" id="videoStatus"></div></form><h3>आपके जमा किए वीडियो</h3><div id="myVideos" class="empty">लोड हो रहा है…</div></section>
-<section class="card hidden" id="adminCard"><h2>🛡️ Admin Approval Desk</h2><p class="muted">सिर्फ वीडियो की समीक्षा करें। मंजूर वीडियो NS Study Academy के एकमात्र चैनल पर प्रकाशित होंगे।</p><div id="adminVideos" class="empty">लोड हो रहा है…</div></section>
-</section></section></main>
+<section class="card"><div class="row" style="justify-content:space-between"><div><b id="userName">यूजर</b><div class="small" id="userEmail"></div></div><button class="btn dark" id="signOut">लॉगआउट</button></div><div class="notice"><b>▶ NS Study Academy — Official Channel</b><br>दूसरा चैनल बनाने का विकल्प बंद है। हर मंजूर क्रिएटर इसी एक चैनल पर वीडियो जमा कर सकता है।</div></section>
+<section class="card hidden" id="applyCard"><h2>शिक्षक / क्रिएटर आवेदन</h2><p class="muted">Admin की मंजूरी के बाद आप आधिकारिक NS Study Academy चैनल पर वीडियो जमा कर सकेंगे।</p><form id="applyForm"><div class="field"><label>पूरा नाम *</label><input id="appName" maxlength="60" required></div><div class="field"><label>स्कूल / संस्थान *</label><input id="institution" maxlength="100" required></div><div class="field"><label>विषय / कंटेंट श्रेणी *</label><input id="appSubject" maxlength="80" required></div><div class="field"><label>परिचय</label><textarea id="appAbout" maxlength="500"></textarea></div><button class="btn red" id="applyBtn">आवेदन जमा करें</button><div class="status" id="applyStatus"></div></form></section>
+<section class="card hidden" id="videoCard"><h2>⬆ NS Study Academy चैनल पर वीडियो जमा करें</h2><p class="muted">अभी YouTube वीडियो लिंक जमा करें। Admin की मंजूरी के बाद यह NS Video पर प्रकाशित होगा।</p><form id="videoForm"><div class="field"><label>वीडियो का शीर्षक *</label><input id="videoTitle" maxlength="100" required></div><div class="field"><label>YouTube वीडियो लिंक *</label><input id="videoUrl" type="url" required placeholder="https://www.youtube.com/watch?v=..."></div><div class="field"><label>श्रेणी</label><select id="videoCategory"><option value="education">शिक्षा</option><option value="science">विज्ञान</option><option value="technology">टेक्नोलॉजी</option><option value="career">करियर</option><option value="skills">स्किल्स</option><option value="general">सामान्य ज्ञान</option><option value="entertainment">मनोरंजन</option></select></div><div class="field"><label>विवरण</label><textarea id="videoDescription" maxlength="500"></textarea></div><button class="btn red" id="videoBtn">वीडियो जाँच के लिए जमा करें</button><div class="status" id="videoStatus"></div></form><h3>आपके जमा किए वीडियो</h3><div id="myVideos" class="empty">लोड हो रहा है…</div></section>
+<section class="card hidden" id="adminCard"><h2>🛡️ Admin Approval Desk</h2><h3>क्रिएटर आवेदन</h3><div id="adminApplications" class="empty">लोड हो रहा है…</div><h3>वीडियो समीक्षा</h3><div id="adminVideos" class="empty">लोड हो रहा है…</div></section>
+</section></main>
 <script>
 (function(){
-const $=id=>document.getElementById(id),ADMIN_UIDS=['2dKnFQuJMshXvukyA8pxSNcg0343'];
-const OFFICIAL_CHANNEL_ID='ns-study-academy';
+const $=id=>document.getElementById(id),ADMIN_UIDS=['2dKnFQuJMshXvukyA8pxSNcg0343'],OFFICIAL_CHANNEL_ID='ns-study-academy';
 let auth,db,user;
-const say=(id,msg)=>$(id).textContent=msg;
-const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function getYoutubeId(raw){
- try{let value=String(raw||'').trim();if(!/^https?:\/\//i.test(value))value='https://'+value;
- const u=new URL(value),host=u.hostname.toLowerCase().replace(/^www\./,'');let id='';
- if(host==='youtu.be')id=u.pathname.split('/').filter(Boolean)[0]||'';
- else if(host==='youtube.com'||host.endsWith('.youtube.com')||host==='youtube-nocookie.com'){
- id=u.searchParams.get('v')||'';if(!id){const p=u.pathname.split('/').filter(Boolean);if(['embed','shorts','live','v'].includes(p[0])&&p[1])id=p[1];}}
- return /^[A-Za-z0-9_-]{11}$/.test(id)?id:null;
- }catch(e){return null;}
-}
-function state(s){return s==='approved'?'मंजूर':s==='rejected'?'अस्वीकृत':'जाँच में';}
-async function myVideos(){
- const q=await db.collection('videos').where('ownerUid','==',user.uid).get();
- $('myVideos').innerHTML=q.empty?'<div class="empty">अभी कोई वीडियो जमा नहीं किया।</div>':
- q.docs.map(d=>'<div class="item"><b>'+esc(d.data().title)+'</b><div class="small">NS Study Academy · '+state(d.data().status)+'</div></div>').join('');
-}
-async function adminLoad(){
- if(!ADMIN_UIDS.includes(user.uid))return;
- $('adminCard').classList.remove('hidden');
- const v=await db.collection('videos').where('status','==','pending').get();
- $('adminVideos').innerHTML=v.empty?'<div class="empty">कोई वीडियो समीक्षा के लिए नहीं है।</div>':
- v.docs.map(d=>'<div class="item"><b>'+esc(d.data().title)+'</b><p class="small">'+esc(d.data().url)+'</p><button class="btn red" onclick="window.nsVideoReview(\''+d.id+'\',true)">मंजूर</button> <button class="btn dark" onclick="window.nsVideoReview(\''+d.id+'\',false)">अस्वीकार</button></div>').join('');
-}
-window.nsVideoReview=async(id,ok)=>{
- try{await db.collection('videos').doc(id).update({status:ok?'approved':'rejected',channelId:OFFICIAL_CHANNEL_ID,channelName:'NS Study Academy',reviewedAt:firebase.firestore.FieldValue.serverTimestamp()});await adminLoad();}
- catch(e){alert('कार्रवाई नहीं हुई: '+e.message);}
-};
+const say=(id,msg)=>$(id).textContent=msg,esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function getYoutubeId(raw){try{let value=String(raw||'').trim();if(!/^https?:\/\//i.test(value))value='https://'+value;const u=new URL(value),host=u.hostname.toLowerCase().replace(/^www\./,'');let id='';if(host==='youtu.be')id=u.pathname.split('/').filter(Boolean)[0]||'';else if(host==='youtube.com'||host.endsWith('.youtube.com')||host==='youtube-nocookie.com'){id=u.searchParams.get('v')||'';if(!id){const p=u.pathname.split('/').filter(Boolean);if(['embed','shorts','live','v'].includes(p[0])&&p[1])id=p[1];}}return /^[A-Za-z0-9_-]{11}$/.test(id)?id:null;}catch(e){return null;}}
+function status(s){return s==='approved'?'मंजूर':s==='rejected'?'अस्वीकृत':'जाँच में';}
+async function myVideos(){const q=await db.collection('videos').where('ownerUid','==',user.uid).get();$('myVideos').innerHTML=q.empty?'<div class="empty">अभी कोई वीडियो जमा नहीं किया।</div>':q.docs.map(d=>'<div class="item"><b>'+esc(d.data().title)+'</b><div class="small">NS Study Academy · '+status(d.data().status)+'</div></div>').join('');}
+async function adminLoad(){if(!ADMIN_UIDS.includes(user.uid))return;$('adminCard').classList.remove('hidden');const [v,a]=await Promise.all([db.collection('videos').where('status','==','pending').get(),db.collection('teacherApplications').where('status','==','pending').get()]);$('adminVideos').innerHTML=v.empty?'<div class="empty">कोई वीडियो समीक्षा के लिए नहीं है।</div>':v.docs.map(d=>'<div class="item"><b>'+esc(d.data().title)+'</b><p class="small">'+esc(d.data().url)+'</p><button class="btn red" onclick="window.nsVideoReview(\''+d.id+'\',true)">मंजूर</button> <button class="btn dark" onclick="window.nsVideoReview(\''+d.id+'\',false)">अस्वीकार</button></div>').join('');$('adminApplications').innerHTML=a.empty?'<div class="empty">कोई नया आवेदन नहीं।</div>':a.docs.map(d=>'<div class="item"><b>'+esc(d.data().name)+'</b><p>'+esc(d.data().institution)+' · '+esc(d.data().subject)+'</p><button class="btn red" onclick="window.nsTeacherReview(\''+d.id+'\',true)">मंजूर</button> <button class="btn dark" onclick="window.nsTeacherReview(\''+d.id+'\',false)">अस्वीकार</button></div>').join('');}
+window.nsTeacherReview=async(id,ok)=>{try{const ref=db.collection('teacherApplications').doc(id),snap=await ref.get();await ref.update({status:ok?'approved':'rejected',reviewedAt:firebase.firestore.FieldValue.serverTimestamp()});if(ok)await db.collection('teacherApprovals').doc(id).set({approved:true,approvedAt:firebase.firestore.FieldValue.serverTimestamp()});await adminLoad();}catch(e){alert('आवेदन अपडेट नहीं हुआ: '+e.message);}};
+window.nsVideoReview=async(id,ok)=>{try{await db.collection('videos').doc(id).update({status:ok?'approved':'rejected',reviewedAt:firebase.firestore.FieldValue.serverTimestamp()});await adminLoad();}catch(e){alert('वीडियो समीक्षा नहीं हुई: '+e.message);}};
 async function loadUser(){
- $('loginCard').classList.add('hidden');$('userArea').classList.remove('hidden');
- $('userName').textContent=user.displayName||'NS Academy User';$('userEmail').textContent=user.email||'';
- await db.collection('channels').doc(OFFICIAL_CHANNEL_ID).set({
-  channelId:OFFICIAL_CHANNEL_ID,channelName:'NS Study Academy',category:'education',
-  description:'NS Video का एकमात्र आधिकारिक चैनल',official:true,updatedAt:firebase.firestore.FieldValue.serverTimestamp()
- },{merge:true});
- await myVideos();if(ADMIN_UIDS.includes(user.uid))await adminLoad();
+ $('loginCard').classList.add('hidden');$('userArea').classList.remove('hidden');$('userName').textContent=user.displayName||'NS Academy User';$('userEmail').textContent=user.email||'';
+ if(ADMIN_UIDS.includes(user.uid)){await db.collection('channels').doc(OFFICIAL_CHANNEL_ID).set({channelId:OFFICIAL_CHANNEL_ID,channelName:'NS Study Academy',category:'education',description:'NS Video का एकमात्र आधिकारिक चैनल',official:true,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}
+ const [approval,application]=await Promise.all([db.collection('teacherApprovals').doc(user.uid).get(),db.collection('teacherApplications').doc(user.uid).get()]);
+ const approved=approval.exists&&approval.data().approved===true;
+ $('applyCard').classList.toggle('hidden',approved||application.exists);$('videoCard').classList.toggle('hidden',!approved);
+ if(application.exists&&!approved){$('applyCard').classList.remove('hidden');$('applyStatus').textContent='आपका आवेदन: '+status(application.data().status);$('applyBtn').disabled=true;}
+ if(approved)await myVideos();if(ADMIN_UIDS.includes(user.uid))await adminLoad();
 }
-async function start(){
- try{
- say('loginStatus','लॉगिन सेवा शुरू हो रही है…');
- if(!window.NS_FIREBASE_CONFIG)throw new Error('firebase-config.js लोड नहीं हुआ।');
- if(!window.firebase||!firebase.auth||!firebase.firestore)throw new Error('Firebase SDK लोड नहीं हुआ।');
- if(!firebase.apps.length)firebase.initializeApp(window.NS_FIREBASE_CONFIG);
- auth=firebase.auth();db=firebase.firestore();
- auth.getRedirectResult().catch(e=>{say('loginStatus','Google लॉगिन त्रुटि: '+(e.code||e.message));$('googleBtn').disabled=false;});
- auth.onAuthStateChanged(async u=>{
-  user=u;if(!u){$('loginCard').classList.remove('hidden');$('userArea').classList.add('hidden');say('loginStatus','Google से लॉगिन करने के लिए बटन दबाएँ।');return;}
-  try{await loadUser();}catch(e){say('loginStatus','प्रोफाइल लोड नहीं हुई: '+(e.code||e.message));}
- });
- }catch(e){say('loginStatus','सेवा शुरू नहीं हुई: '+e.message);$('googleBtn').disabled=false;}
-}
-$('googleBtn').onclick=async()=>{
- try{if(!auth)throw new Error('लॉगिन सेवा तैयार नहीं है। पेज रिफ्रेश करें।');
- const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
- $('googleBtn').disabled=true;say('loginStatus','Google लॉगिन खोला जा रहा है…');await auth.signInWithRedirect(provider);
- }catch(e){$('googleBtn').disabled=false;say('loginStatus','Google लॉगिन नहीं खुला: '+(e.code||e.message));}
-};
-$('videoForm').onsubmit=async e=>{
- e.preventDefault();const url=$('videoUrl').value.trim(),id=getYoutubeId(url);
- if(!id){say('videoStatus','मान्य YouTube वीडियो लिंक डालें।');return;}
- try{
- $('videoBtn').disabled=true;
- await db.collection('videos').add({
-  ownerUid:user.uid,channelId:OFFICIAL_CHANNEL_ID,channelName:'NS Study Academy',
-  title:$('videoTitle').value.trim(),url,videoId:id,category:$('videoCategory').value,
-  description:$('videoDescription').value.trim(),status:'pending',
-  createdAt:firebase.firestore.FieldValue.serverTimestamp()
- });
- say('videoStatus','वीडियो NS Study Academy के एकमात्र चैनल के लिए Admin जाँच में जमा हो गया।');
- $('videoForm').reset();await myVideos();
- }catch(x){say('videoStatus','जमा नहीं हुआ: '+x.message);}
- finally{$('videoBtn').disabled=false;}
-};
-$('signOut').onclick=()=>auth.signOut();
-start();
+async function start(){try{say('loginStatus','लॉगिन सेवा शुरू हो रही है…');if(!window.NS_FIREBASE_CONFIG)throw new Error('firebase-config.js लोड नहीं हुआ।');if(!window.firebase||!firebase.auth||!firebase.firestore)throw new Error('Firebase SDK लोड नहीं हुआ।');if(!firebase.apps.length)firebase.initializeApp(window.NS_FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore();auth.getRedirectResult().catch(e=>{say('loginStatus','Google लॉगिन त्रुटि: '+(e.code||e.message));$('googleBtn').disabled=false;});auth.onAuthStateChanged(async u=>{user=u;if(!u){$('loginCard').classList.remove('hidden');$('userArea').classList.add('hidden');say('loginStatus','Google से लॉगिन करने के लिए बटन दबाएँ।');return;}try{await loadUser();}catch(e){say('loginStatus','प्रोफाइल लोड नहीं हुई: '+(e.code||e.message));}});}catch(e){say('loginStatus','सेवा शुरू नहीं हुई: '+e.message);$('googleBtn').disabled=false;}}
+$('googleBtn').onclick=async()=>{try{if(!auth)throw new Error('लॉगिन सेवा तैयार नहीं है। पेज रिफ्रेश करें।');const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});$('googleBtn').disabled=true;say('loginStatus','Google लॉगिन खोला जा रहा है…');await auth.signInWithRedirect(provider);}catch(e){$('googleBtn').disabled=false;say('loginStatus','Google लॉगिन नहीं खुला: '+(e.code||e.message));}};
+$('applyForm').onsubmit=async e=>{e.preventDefault();$('applyBtn').disabled=true;try{await db.collection('teacherApplications').doc(user.uid).set({uid:user.uid,name:$('appName').value.trim(),institution:$('institution').value.trim(),subject:$('appSubject').value.trim(),about:$('appAbout').value.trim(),status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});say('applyStatus','आवेदन जमा हो गया। Admin की मंजूरी का इंतजार करें।');}catch(x){say('applyStatus','आवेदन जमा नहीं हुआ: '+x.message);$('applyBtn').disabled=false;}};
+$('videoForm').onsubmit=async e=>{e.preventDefault();const url=$('videoUrl').value.trim(),id=getYoutubeId(url);if(!id){say('videoStatus','मान्य YouTube वीडियो लिंक डालें।');return;}try{$('videoBtn').disabled=true;await db.collection('videos').add({ownerUid:user.uid,channelId:OFFICIAL_CHANNEL_ID,channelName:'NS Study Academy',title:$('videoTitle').value.trim(),url,videoId:id,category:$('videoCategory').value,description:$('videoDescription').value.trim(),status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});say('videoStatus','वीडियो एकमात्र NS Study Academy चैनल पर Admin जाँच के लिए जमा हो गया।');$('videoForm').reset();await myVideos();}catch(x){say('videoStatus','जमा नहीं हुआ: '+x.message);}finally{$('videoBtn').disabled=false;}};
+$('signOut').onclick=()=>auth.signOut();start();
 })();
 </script></body></html>
