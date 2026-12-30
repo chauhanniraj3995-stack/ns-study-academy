@@ -3,7 +3,7 @@ service cloud.firestore {
  match /databases/{database}/documents {
   function signedIn(){return request.auth != null;}
   function isSelf(uid){return signedIn() && request.auth.uid == uid;}
-  function isAdmin(){return signedIn() && request.auth.uid in ['ADMIN_UID_REPLACE_ME'];}
+  function isAdmin(){return signedIn() && request.auth.uid in ['2dKnFQuJMshXvukyA8pxSNcg0343'];}
   function approvedTeacher(uid){return exists(/databases/$(database)/documents/teacherApprovals/$(uid)) && get(/databases/$(database)/documents/teacherApprovals/$(uid)).data.approved == true;}
   match /students/{uid}{
    allow read:if signedIn();
