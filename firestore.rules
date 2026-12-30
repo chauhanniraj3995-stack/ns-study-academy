@@ -31,16 +31,23 @@ service cloud.firestore {
   }
   match /channels/{channelId}{
    allow read:if signedIn();
-   // Exactly one official channel. Only the site administrator can create or edit it.
-   allow create,update:if isAdmin() && channelId=='ns-study-academy' && request.resource.data.channelId=='ns-study-academy' && request.resource.data.channelName=='NS Study Academy' && request.resource.data.official==true;
-   allow delete:if false;
+   // A teacher may own exactly one channel: its document ID is their immutable UID.
+   allow create:if signedIn() && approvedTeacher(request.auth.uid) && channelId==request.auth.uid && request.resource.data.keys().hasOnly(['channelId','ownerUid','channelName','description','createdAt','verified']) && request.resource.data.channelId==request.auth.uid && request.resource.data.ownerUid==request.auth.uid && request.resource.data.channelName is string && request.resource.data.channelName.size()>=3 && request.resource.data.channelName.size()<=60 && request.resource.data.description is string && request.resource.data.description.size()<=500 && request.resource.data.verified==false;
+   allow update:if (isSelf(channelId) && resource.data.ownerUid==request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['channelName','description','updatedAt']) && request.resource.data.channelName is string && request.resource.data.channelName.size()>=3 && request.resource.data.channelName.size()<=60 && request.resource.data.description is string && request.resource.data.description.size()<=500) || isAdmin();
+   allow delete:if isAdmin();
+   match /subscribers/{uid}{
+    allow read:if signedIn();
+    allow create:if isSelf(uid) && request.resource.data.keys().hasOnly(['uid','createdAt']) && request.resource.data.uid==request.auth.uid;
+    allow delete:if isSelf(uid);
+    allow update:if false;
+   }
   }
   match /videos/{videoId}{
-   // Every approved creator posts into the same official channel; users cannot create channels.
-   allow create:if signedIn() && approvedTeacher(request.auth.uid) && request.resource.data.keys().hasOnly(['ownerUid','channelId','channelName','title','url','videoId','category','description','status','createdAt']) && request.resource.data.ownerUid==request.auth.uid && request.resource.data.channelId=='ns-study-academy' && request.resource.data.channelName=='NS Study Academy' && request.resource.data.title is string && request.resource.data.title.size()>=3 && request.resource.data.title.size()<=100 && request.resource.data.url is string && request.resource.data.url.size()<=500 && request.resource.data.videoId is string && request.resource.data.videoId.size()>=6 && request.resource.data.videoId.size()<=20 && request.resource.data.category in ['education','science','technology','career','skills','general','entertainment'] && request.resource.data.description is string && request.resource.data.description.size()<=500 && request.resource.data.status=='pending';
+   // Every approved teacher can add unlimited videos, but only to their one channel.
+   allow create:if signedIn() && approvedTeacher(request.auth.uid) && ownsChannel(request.auth.uid,request.resource.data.channelId) && request.resource.data.keys().hasOnly(['ownerUid','channelId','channelName','title','url','videoId','category','description','status','createdAt']) && request.resource.data.ownerUid==request.auth.uid && request.resource.data.channelId==request.auth.uid && request.resource.data.channelName is string && request.resource.data.title is string && request.resource.data.title.size()>=3 && request.resource.data.title.size()<=100 && request.resource.data.url is string && request.resource.data.url.size()<=500 && request.resource.data.videoId is string && request.resource.data.videoId.size()>=6 && request.resource.data.videoId.size()<=20 && request.resource.data.category in ['education','science','technology','career','skills','general','entertainment'] && request.resource.data.description is string && request.resource.data.description.size()<=500 && request.resource.data.status=='pending';
    allow read:if signedIn() && (resource.data.status=='approved'||resource.data.ownerUid==request.auth.uid||isAdmin());
    allow update:if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewedAt']) && request.resource.data.status in ['approved','rejected'];
-   allow delete:if isAdmin();
+   allow delete:if isAdmin() || (signedIn() && resource.data.ownerUid==request.auth.uid && resource.data.status!='approved');
   }
   match /videos/{videoId}/likes/{uid}{
    allow read:if signedIn();
