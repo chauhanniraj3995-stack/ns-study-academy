@@ -5,6 +5,7 @@ service cloud.firestore {
   function isSelf(uid){return signedIn() && request.auth.uid == uid;}
   function isAdmin(){return signedIn() && request.auth.uid in ['2dKnFQuJMshXvukyA8pxSNcg0343'];}
   function approvedTeacher(uid){return exists(/databases/$(database)/documents/teacherApprovals/$(uid)) && get(/databases/$(database)/documents/teacherApprovals/$(uid)).data.approved == true;}
+  function ownsChannel(uid, channelId){return channelId is string && exists(/databases/$(database)/documents/channels/$(channelId)) && get(/databases/$(database)/documents/channels/$(channelId)).data.ownerUid == uid;}
   match /students/{uid}{
    allow read:if signedIn();
    allow create:if isSelf(uid) && request.resource.data.keys().hasOnly(['uid','displayName','className','photoDataUrl','updatedAt']) && request.resource.data.uid==uid && request.resource.data.displayName is string && request.resource.data.displayName.size()<=40 && (!('photoDataUrl' in request.resource.data)||(request.resource.data.photoDataUrl is string && request.resource.data.photoDataUrl.size()<=180000));
@@ -35,7 +36,7 @@ service cloud.firestore {
    allow delete:if false;
   }
   match /videos/{videoId}{
-   allow create:if signedIn() && approvedTeacher(request.auth.uid) && request.resource.data.keys().hasOnly(['ownerUid','channelId','title','url','videoId','category','description','status','createdAt']) && request.resource.data.ownerUid==request.auth.uid && request.resource.data.title is string && request.resource.data.title.size()>=3 && request.resource.data.title.size()<=100 && request.resource.data.url is string && request.resource.data.url.size()<=500 && request.resource.data.videoId is string && request.resource.data.videoId.size()>=6 && request.resource.data.videoId.size()<=20 && request.resource.data.category in ['education','science','technology','career','skills','general'] && request.resource.data.description is string && request.resource.data.description.size()<=500 && request.resource.data.status=='pending';
+   allow create:if signedIn() && approvedTeacher(request.auth.uid) && request.resource.data.keys().hasOnly(['ownerUid','channelId','title','url','videoId','category','description','status','createdAt']) && request.resource.data.ownerUid==request.auth.uid && ownsChannel(request.auth.uid,request.resource.data.channelId) && request.resource.data.title is string && request.resource.data.title.size()>=3 && request.resource.data.title.size()<=100 && request.resource.data.url is string && request.resource.data.url.size()<=500 && request.resource.data.videoId is string && request.resource.data.videoId.size()>=6 && request.resource.data.videoId.size()<=20 && request.resource.data.category in ['education','science','technology','career','skills','general'] && request.resource.data.description is string && request.resource.data.description.size()<=500 && request.resource.data.status=='pending';
    allow read:if signedIn() && (resource.data.status=='approved'||resource.data.ownerUid==request.auth.uid||isAdmin());
    allow update:if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewedAt']) && request.resource.data.status in ['approved','rejected'];
    allow delete:if isAdmin();
