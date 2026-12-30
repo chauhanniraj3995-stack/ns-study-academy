@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d35">
+<meta name="description" content="NS Study Academy Video Hub — सुरक्षित वीडियो साझा करने के नियम और Creator visibility विकल्प।">
+<title>Video Hub | NS Study Academy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#263b9b,#080d2d 55%);color:#f8faff;font-family:system-ui,'Noto Sans Devanagari',sans-serif;line-height:1.6}.wrap{max-width:850px;margin:auto;padding:18px 14px 50px}a{color:#ffe36b;text-decoration:none}.top{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:50%;border:2px solid #ffd43b;object-fit:cover}.card{background:linear-gradient(145deg,#182768,#11183f);border:1px solid #5364c6;border-radius:20px;padding:17px;margin:14px 0;box-shadow:0 10px 25px #02061755}h1{font-size:25px;margin:5px 0}h2{font-size:19px;margin:0 0 9px}.muted{color:#c5c9e8;font-size:13px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.choice{border:1px solid #7585ee;background:#111b49;color:#fff;border-radius:13px;padding:12px 5px;font:inherit;font-weight:800;cursor:pointer}.choice.active{background:linear-gradient(120deg,#ffd43b,#ffad20);color:#172044;border:2px solid white}.preview{padding:12px;border-radius:13px;background:#0b1238;border:1px solid #5365c5;margin-top:12px}.rule{padding:10px 0;border-bottom:1px solid #ffffff20}.rule:last-child{border:0}.tag{display:inline-block;border-radius:20px;padding:4px 10px;background:#453a12;color:#ffe56a;font-size:11px;font-weight:800}.notice{border-left:4px solid #facc15;padding:12px;background:#0b1238;border-radius:10px;font-size:13px}.back{display:inline-block;margin-top:14px;padding:10px 14px;border-radius:12px;background:#243b91;color:#fff;font-weight:800}@media(max-width:420px){.choices{grid-template-columns:1fr}.choice{text-align:left;padding:12px}}
+</style>
+</head>
+<body><main class="wrap">
+<div class="top"><img class="logo" src="./logo.jpg" alt="NS Study Academy logo"><div><strong>NS STUDY ACADEMY</strong><div class="muted">Video Hub • सुरक्षित और उपयोगी कंटेंट</div></div></div>
+<section class="card"><span class="tag">CREATOR VIDEO SETTINGS</span><h1>वीडियो की Visibility</h1><p class="muted">शिक्षक वीडियो बनाते समय इनमें से एक विकल्प चुन सकेंगे।</p>
+<div class="choices" role="group" aria-label="वीडियो visibility">
+<button class="choice active" data-mode="public" type="button">🌍 Public</button>
+<button class="choice" data-mode="private" type="button">🔒 Private</button>
+<button class="choice" data-mode="unlisted" type="button">🔗 Unlisted</button>
+</div>
+<div class="preview" id="modePreview" aria-live="polite"><strong>Public — सभी के लिए</strong><div class="muted">वीडियो मंजूरी मिलने के बाद सभी दर्शक उसे देख सकेंगे।</div></div>
+</section>
+<section class="card"><h2>🛡️ कंटेंट सुरक्षा नीति</h2>
+<div class="rule">🚫 अश्लील, वयस्क या यौन सामग्री प्रतिबंधित।</div>
+<div class="rule">🚫 नफरत, धमकी, बुलिंग और उत्पीड़न प्रतिबंधित।</div>
+<div class="rule">🚫 हिंसा, खतरनाक चैलेंज और नुकसानदेह गतिविधियों को बढ़ावा देना प्रतिबंधित।</div>
+<div class="rule">🚫 धोखाधड़ी, जानबूझकर भ्रामक दावे और स्पैम प्रतिबंधित।</div>
+<div class="rule">🚫 बिना अनुमति कॉपीराइट सामग्री अपलोड करना प्रतिबंधित।</div>
+<p class="notice"><strong>पहले एडमिन समीक्षा:</strong> प्रस्तावित व्यवस्था में हर नया वीडियो जाँच के बाद ही सार्वजनिक होगा। नियम तोड़ने वाले वीडियो हटाए जा सकते हैं और चैनल पर रोक लग सकती है।</p>
+</section>
+<section class="card"><h2>📣 Report और समीक्षा</h2><p class="muted">हर प्रकाशित वीडियो पर Report विकल्प होगा। रिपोर्ट किए गए कंटेंट की समीक्षा की जाएगी। AI जाँच मदद करेगी, लेकिन अंतिम सुरक्षा के लिए मानव एडमिन समीक्षा भी जरूरी होगी।</p></section>
+<section class="card"><h2>🚧 अभी की स्थिति</h2><p class="muted">यह Video Hub का शुरुआती नियम और सेटिंग पेज है। वास्तविक वीडियो अपलोड, प्लेयर, चैनल, सब्सक्राइब, लाइव स्ट्रीम और एडमिन अप्रूवल सिस्टम अभी सक्रिय नहीं हैं। इन्हें सुरक्षित सर्वर और वीडियो स्टोरेज सेवा के साथ अलग चरण में जोड़ना होगा।</p></section>
+<a class="back" href="./index.html">← मुख्य वेबसाइट पर वापस जाएँ</a>
+</main>
+<script>
+const details={
+ public:['Public — सभी के लिए','वीडियो मंजूरी मिलने के बाद सभी दर्शक उसे देख सकेंगे।'],
+ private:['Private — सिर्फ आपके लिए','वीडियो केवल अपलोड करने वाले शिक्षक के लिए निजी रहेगा।'],
+ unlisted:['Unlisted — लिंक से','वीडियो खोज और सार्वजनिक सूची में नहीं दिखेगा; लिंक रखने वाले लोग देख सकेंगे।']
+};
+document.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('active',x===btn));
+ const d=details[btn.dataset.mode];document.getElementById('modePreview').innerHTML='<strong>'+d[0]+'</strong><div class="muted">'+d[1]+'</div>';
+}));
+</script></body></html>
