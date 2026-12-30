@@ -15,7 +15,7 @@
 </section></main>
 <script>
 (function(){
-const $=id=>document.getElementById(id),ADMIN_UIDS=['ADMIN_UID_REPLACE_ME'];let auth,db,user,approved=false,channelRef=null;
+const $=id=>document.getElementById(id),ADMIN_UIDS=['2dKnFQuJMshXvukyA8pxSNcg0343'];let auth,db,user,approved=false,channelRef=null;
 const say=(id,msg)=>$(id).textContent=msg,esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function getYoutubeId(raw){try{const u=new URL(raw);if(u.hostname==='youtu.be')return u.pathname.slice(1).split('/')[0];if(['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname)){if(u.pathname==='/watch')return u.searchParams.get('v');const p=u.pathname.split('/');if((p[1]==='embed'||p[1]==='shorts')&&p[2])return p[2];}}catch(e){}return null;}
 function state(s){return s==='approved'?'मंजूर':s==='rejected'?'अस्वीकृत':'जाँच में';}
