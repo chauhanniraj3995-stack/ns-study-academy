@@ -20,7 +20,7 @@ main{margin-left:238px;padding:74px 24px 60px;min-width:0}.chips{position:fixed;
 @media(max-width:1100px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{width:205px}main{margin-left:205px}.chips{left:205px}.left{min-width:185px}.shorts-row{grid-template-columns:repeat(4,minmax(0,1fr))}.short:nth-child(5){display:none}}
 @media(max-width:700px){.top{height:54px;padding:0 10px;gap:8px}.left{min-width:0;gap:5px}.left>.iconbtn{display:none}.brand{font-size:16px;gap:6px}.brand img{width:30px;height:30px}.brand small{display:none}.searchwrap{justify-content:flex-end;flex:1}.search{max-width:210px;height:36px}.search input{padding:0 11px;font-size:12px}.search button{width:42px}.mic,.create{display:none}.right{gap:3px}.avatar{width:29px;height:29px}.sidebar{display:none}.chips{top:54px;left:0;height:51px;padding:0 12px;gap:8px}.chips button{font-size:12px;padding:7px 11px}main{margin:0;padding:118px 12px 82px}.hero{padding:18px 16px;min-height:0}.hero-mark{font-size:45px}.hero p{font-size:12px}.hero h1{font-size:23px}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:21px 10px}.thumb{border-radius:9px;font-size:34px}.video-meta{gap:7px;padding-top:8px}.channel-avatar{width:29px;height:29px;flex-basis:29px;font-size:12px}.video-title{font-size:12px}.meta{font-size:10px}.dots{display:none}.sectionhead h2{font-size:17px}.shorts-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.short:nth-child(5){display:flex}.short:nth-child(n+3){display:none}.studio{padding:15px}.bottom{display:flex;position:fixed;z-index:18;bottom:0;left:0;right:0;justify-content:space-around;background:#0f0f0ff5;border-top:1px solid #303030;padding:7px 2px calc(7px + env(safe-area-inset-bottom))}.bottom a{text-align:center;color:#eee;font-size:10px;min-width:55px}.bottom b{display:block;font-size:20px;font-weight:400;margin-bottom:2px}}
 </style>
-</head>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script src="./firebase-config.js"></script></head>
 <body>
 <header class="top">
  <div class="left"><button class="iconbtn" aria-label="मेन्यू" onclick="toggleSidebar()">☰</button><a class="brand" href="./videos.html"><img src="./logo.jpg" alt="NS"><span>NS Video<small>NS STUDY ACADEMY</small></span></a></div>
@@ -43,19 +43,13 @@ main{margin-left:238px;padding:74px 24px 60px;min-width:0}.chips{position:fixed;
  <button class="active" data-cat="all">सभी</button><button data-cat="education">शिक्षा</button><button data-cat="science">विज्ञान</button><button data-cat="technology">टेक्नोलॉजी</button><button data-cat="career">करियर</button><button data-cat="skills">स्किल्स</button><button data-cat="general">सामान्य ज्ञान</button><button data-cat="entertainment">मनोरंजन</button>
 </div>
 <main>
- <section class="hero"><div><h1>देखें • सीखें • आगे बढ़ें</h1><p>NS Video — सीखने और उपयोगी जानकारी का अपना मंच।</p><div class="cta"><a class="btn" href="./channel.html">＋ अपना चैनल बनाएं</a><a class="btn alt" href="#videos">वीडियो देखें</a></div></div><div class="hero-mark">▶</div></section>
+ <section class="hero"><div><h1>देखें • सीखें • आगे बढ़ें</h1><p>NS Video — शिक्षकों के मंजूर किए गए उपयोगी वीडियो।</p><div class="cta"><a class="btn" href="./channel.html">👨‍🏫 शिक्षक आवेदन / Creator Studio</a><a class="btn alt" href="#videos">वीडियो देखें</a></div></div><div class="hero-mark">▶</div></section>
  <div class="sectionhead"><h2>आपके लिए</h2><span>NS Video</span></div>
- <section class="video-grid" id="videos">
-  <article class="video-card" data-cat="education" onclick="showInfo('यह डेमो कार्ड है। वास्तविक वीडियो अपलोड सुविधा अभी जुड़नी बाकी है।')"><div class="thumb">📚<span class="duration">वीडियो</span></div><div class="video-meta"><div class="channel-avatar">NS</div><div><p class="video-title">बिहार बोर्ड परीक्षा की तैयारी — NS Study Academy</p><div class="meta">NS Study Academy<br>वीडियो फीड शुरू होने पर Views यहाँ दिखेंगे</div></div><span class="dots">⋮</span></div></article>
-  <article class="video-card" data-cat="science" onclick="showInfo('यह डेमो कार्ड है। वास्तविक वीडियो अपलोड सुविधा अभी जुड़नी बाकी है।')"><div class="thumb t2">🔬<span class="duration">वीडियो</span></div><div class="video-meta"><div class="channel-avatar">S</div><div><p class="video-title">विज्ञान की रोचक बातें और नई खोजें</p><div class="meta">Science Zone<br>वीडियो फीड शुरू होने पर Views यहाँ दिखेंगे</div></div><span class="dots">⋮</span></div></article>
-  <article class="video-card" data-cat="technology" onclick="showInfo('यह डेमो कार्ड है। वास्तविक वीडियो अपलोड सुविधा अभी जुड़नी बाकी है।')"><div class="thumb t3">💻<span class="duration">वीडियो</span></div><div class="video-meta"><div class="channel-avatar">T</div><div><p class="video-title">मोबाइल और टेक्नोलॉजी की जानकारी</p><div class="meta">Tech World<br>वीडियो फीड शुरू होने पर Views यहाँ दिखेंगे</div></div><span class="dots">⋮</span></div></article>
-  <article class="video-card" data-cat="career" onclick="showInfo('यह डेमो कार्ड है। वास्तविक वीडियो अपलोड सुविधा अभी जुड़नी बाकी है।')"><div class="thumb t4">🎯<span class="duration">वीडियो</span></div><div class="video-meta"><div class="channel-avatar">C</div><div><p class="video-title">करियर और पढ़ाई से जुड़े मार्गदर्शन</p><div class="meta">Career Guide<br>वीडियो फीड शुरू होने पर Views यहाँ दिखेंगे</div></div><span class="dots">⋮</span></div></article>
-  <article class="video-card" data-cat="skills" onclick="showInfo('यह डेमो कार्ड है। वास्तविक वीडियो अपलोड सुविधा अभी जुड़नी बाकी है।')"><div class="thumb t5">🧠<span class="duration">वीडियो</span></div><div class="video-meta"><div class="channel-avatar">K</div><div><p class="video-title">नई स्किल्स सीखें और आगे बढ़ें</p><div class="meta">Skill Studio<br>वीडियो फीड शुरू होने पर Views यहाँ दिखेंगे</div></div><span class="dots">⋮</span></div></article>
-  <article class="video-card" data-cat="general" onclick="showInfo('यह डेमो कार्ड है। वास्तविक वीडियो अपलोड सुविधा अभी जुड़नी बाकी है।')"><div class="thumb t6">🌍<span class="duration">वीडियो</span></div><div class="video-meta"><div class="channel-avatar">G</div><div><p class="video-title">दुनिया की उपयोगी और रोचक जानकारी</p><div class="meta">Knowledge Hub<br>वीडियो फीड शुरू होने पर Views यहाँ दिखेंगे</div></div><span class="dots">⋮</span></div></article>
- </section>
+ <section class="video-grid" id="videos"><div class="empty" id="approvedFeed" style="grid-column:1/-1"><strong>स्वीकृत वीडियो लोड हो रहे हैं…</strong>Admin की मंजूरी के बाद वीडियो यहाँ दिखेंगे।</div></section>
+<section id="videoPlayer" class="studio" style="display:none"><button class="btn alt" id="closePlayer">← वापस</button><div id="playerFrame" style="margin-top:14px;aspect-ratio:16/9;background:#000"></div><h2 id="playerTitle"></h2><div id="playerMeta" class="meta"></div><button class="btn alt" id="reportBtn">वीडियो रिपोर्ट करें</button></section>
  <section id="shorts"><div class="sectionhead"><h2>▣ Shorts</h2><span>छोटे वीडियो</span></div><div class="shorts-row"><div class="short">पढ़ाई के आसान टिप्स</div><div class="short">विज्ञान के रोचक तथ्य</div><div class="short">टेक्नोलॉजी अपडेट</div><div class="short">करियर जानकारी</div><div class="short">नई स्किल्स</div></div></section>
  <section id="subscriptions"><div class="sectionhead"><h2>Subscriptions</h2><span>आपके चैनल</span></div><div class="empty"><strong>अभी कोई चैनल सब्सक्राइब नहीं किया गया</strong>चैनल और Subscribe सुविधा सक्रिय होने पर यहाँ आपके चैनल दिखेंगे।</div></section>
- <section class="studio" id="creator"><h2>🎥 Creator Studio</h2><p>अपना चैनल शुरू करें और NS Video पर क्रिएटर बनें।</p><a class="btn" href="./channel.html">＋ चैनल बनाएं</a><button class="btn alt" onclick="showInfo('वीडियो अपलोड के लिए सुरक्षित वीडियो स्टोरेज और सर्वर जोड़ना बाकी है।')">⬆ वीडियो अपलोड</button><div class="notice">ध्यान दें: यह नया YouTube-जैसा इंटरफेस है। वास्तविक वीडियो अपलोड, प्लेयर, Shorts publishing, Subscribe, Views, Comments और लाइव स्ट्रीम के लिए अगला बैकएंड/वीडियो होस्टिंग चरण बाकी है। डेमो कार्ड असली प्रकाशित वीडियो नहीं हैं।</div></section>
+ <section class="studio" id="creator"><h2>🎥 Creator Studio</h2><p>अपना चैनल शुरू करें और NS Video पर क्रिएटर बनें।</p><a class="btn" href="./channel.html">＋ चैनल बनाएं</a><button class="btn alt" onclick="showInfo('वीडियो अपलोड के लिए सुरक्षित वीडियो स्टोरेज और सर्वर जोड़ना बाकी है।')">⬆ वीडियो अपलोड</button><div class="notice">अभी ₹0 बजट मॉडल: शिक्षक YouTube लिंक जमा करते हैं। Admin की जाँच और मंजूरी के बाद ही वीडियो सार्वजनिक होगा।</div></section>
 </main>
 <nav class="bottom"><a href="./videos.html"><b>⌂</b>होम</a><a href="#shorts"><b>▣</b>Shorts</a><a href="./channel.html"><b>＋</b>Create</a><a href="#subscriptions"><b>▤</b>Subscriptions</a><a href="./index.html"><b>📚</b>Academy</a><a href="./channel.html"><b>◉</b>You</a></nav>
 <div class="toast" id="toast"></div>
@@ -64,5 +58,44 @@ function showInfo(msg){const t=document.getElementById('toast');t.textContent=ms
 function toggleSidebar(){document.getElementById('sidebar').style.display=document.getElementById('sidebar').style.display==='none'?'block':''}
 document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.video-card').forEach(v=>v.style.display=b.dataset.cat==='all'||v.dataset.cat===b.dataset.cat?'':'none')}));
 document.getElementById('search').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('q').value.trim().toLowerCase();document.querySelectorAll('.video-card').forEach(v=>v.style.display=!q||v.innerText.toLowerCase().includes(q)?'':'none')});
+
+async function loadApprovedVideos(){
+ const box=document.getElementById('approvedFeed');
+ try{
+  if(!window.NS_FIREBASE_CONFIG)throw new Error('Firebase config missing');
+  if(!firebase.apps.length)firebase.initializeApp(window.NS_FIREBASE_CONFIG);
+  const q=await firebase.firestore().collection('videos').where('status','==','approved').get();
+  if(q.empty){box.className='empty';box.innerHTML='<strong>अभी कोई मंजूर वीडियो उपलब्ध नहीं है।</strong>शिक्षक आवेदन करें और Admin की मंजूरी के बाद वीडियो यहाँ दिखेंगे।';return;}
+  box.className='';box.innerHTML='';
+  q.docs.forEach(doc=>{
+   const v=doc.data(),card=document.createElement('article');card.className='video-card';card.dataset.cat=v.category||'education';
+   const thumb=document.createElement('div');thumb.className='thumb';thumb.textContent='▶';
+   const meta=document.createElement('div');meta.className='video-meta';
+   const av=document.createElement('div');av.className='channel-avatar';av.textContent='NS';
+   const info=document.createElement('div'),title=document.createElement('p'),sub=document.createElement('div');
+   title.className='video-title';title.textContent=v.title||'NS Video';
+   sub.className='meta';sub.textContent='NS Study Academy · '+(v.category||'शिक्षा');
+   info.append(title,sub);meta.append(av,info);card.append(thumb,meta);
+   card.addEventListener('click',()=>openApprovedVideo(doc.id,v.videoId,v.title||'NS Video'));box.append(card);
+  });
+ }catch(err){box.className='empty';box.textContent='वीडियो अभी लोड नहीं हो सके। कृपया बाद में प्रयास करें।';console.warn(err);}
+}
+let activeVideoId='';
+function openApprovedVideo(docId,videoId,title){
+ activeVideoId=docId;document.getElementById('videoPlayer').style.display='block';
+ document.getElementById('playerFrame').innerHTML='<iframe title="NS Video player" width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videoId)+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+ document.getElementById('playerTitle').textContent=title;document.getElementById('playerMeta').textContent='NS Study Academy · मंजूर वीडियो';
+ document.getElementById('videoPlayer').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('closePlayer').addEventListener('click',()=>{document.getElementById('playerFrame').innerHTML='';document.getElementById('videoPlayer').style.display='none';});
+document.getElementById('reportBtn').addEventListener('click',async()=>{
+ try{
+  if(!firebase.auth().currentUser)await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());
+  const reason=prompt('वीडियो रिपोर्ट करने का कारण लिखें:');if(!reason)return;
+  await firebase.firestore().collection('videoReports').add({videoId:activeVideoId,reporterUid:firebase.auth().currentUser.uid,reason:reason.slice(0,300),createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  showInfo('रिपोर्ट Admin टीम को भेज दी गई।');
+ }catch(e){showInfo('रिपोर्ट नहीं भेजी जा सकी। कृपया लॉगिन करके प्रयास करें।');}
+});
+loadApprovedVideos();
 </script>
 </body></html>
