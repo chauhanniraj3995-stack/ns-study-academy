@@ -93,7 +93,7 @@ async function loadApprovedVideos(){
   const q=await firebase.firestore().collection('videos').where('status','==','approved').get();
   if(q.empty){box.className='empty';box.innerHTML='<strong>अभी कोई मंजूर वीडियो उपलब्ध नहीं है।</strong>शिक्षक आवेदन करें और Admin की मंजूरी के बाद वीडियो यहाँ दिखेंगे।';return;}
   box.className='';box.innerHTML='';
-  q.docs.forEach(doc=>{
+  q.docs.filter(doc=>(doc.data().visibility||'public')==='public').forEach(doc=>{
    const v=doc.data(),card=document.createElement('article');card.className='video-card';card.dataset.cat=v.category||'education';
    const thumb=document.createElement('div');thumb.className='thumb';thumb.style.backgroundSize='cover';thumb.style.backgroundPosition='center';thumb.textContent='▶';if(v.thumbnailUrl){thumb.style.backgroundImage='url('+v.thumbnailUrl+')';thumb.textContent='';}else if(v.videoId){thumb.style.backgroundImage='url(https://img.youtube.com/vi/'+encodeURIComponent(v.videoId)+'/hqdefault.jpg)';thumb.textContent='';}
    const meta=document.createElement('div');meta.className='video-meta';
