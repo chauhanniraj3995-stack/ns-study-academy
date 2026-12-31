@@ -99,7 +99,7 @@ async function loadApprovedVideos(){
  try{
   if(!window.NS_FIREBASE_CONFIG)throw new Error('Firebase config missing');
   if(!firebase.apps.length)firebase.initializeApp(window.NS_FIREBASE_CONFIG);
-  const q=await firebase.firestore().collection('videos').where('status','==','approved').get();
+  const q=await firebase.firestore().collection('videos').where('status','==','approved').where('visibility','==','public').get();
   if(q.empty){box.className='empty';box.innerHTML='<strong>अभी कोई मंजूर वीडियो उपलब्ध नहीं है।</strong>शिक्षक आवेदन करें और Admin की मंजूरी के बाद वीडियो यहाँ दिखेंगे।';return;}
   box.className='';box.innerHTML='';
   const publicDocs=q.docs.filter(doc=>(doc.data().visibility||'public')==='public' && doc.data().videoUrl);if(!publicDocs.length){box.className='empty';box.innerHTML='<div class="empty-emoji">🎬🌟</div><strong>अभी वीडियो नहीं आए हैं!</strong>जल्द ही यहाँ NS Study Academy के वीडियो दिखाई देंगे।';return;}publicDocs.forEach(doc=>{
