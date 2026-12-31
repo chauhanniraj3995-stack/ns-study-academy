@@ -50,7 +50,11 @@ export default {
  async fetch(request,env) {
   const allowed=env.ALLOWED_ORIGIN||DEFAULT_ORIGIN;
   const origin=request.headers.get("Origin")||"";
-  if(request.method==="OPTIONS") return json({},204,origin,allowed);
+  if(request.method==="OPTIONS") {
+    const headers={"Vary":"Origin","Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Authorization, Content-Type"};
+    if(origin===allowed) headers["Access-Control-Allow-Origin"]=allowed;
+    return new Response(null,{status:204,headers});
+  }
   if(origin && origin!==allowed) return json({error:"Origin not allowed"},403,origin,allowed);
   if(request.method!=="POST") return json({error:"Use POST"},405,origin,allowed);
   for(const key of ["LIVEKIT_API_KEY","LIVEKIT_API_SECRET","LIVEKIT_URL","FIREBASE_API_KEY","FIREBASE_PROJECT_ID"])
