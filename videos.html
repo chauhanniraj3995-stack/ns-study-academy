@@ -177,15 +177,7 @@ try{
  if(!window.NS_FIREBASE_CONFIG)throw new Error('Firebase config missing');
  if(!window.firebase||!firebase.auth||!firebase.firestore)throw new Error('Firebase SDK load नहीं हुआ');
  if(!firebase.apps.length)firebase.initializeApp(window.NS_FIREBASE_CONFIG);
- firebase.auth().onAuthStateChanged(user=>{
-  if(!user){
-   const box=document.getElementById('approvedFeed');
-   box.className='empty';
-   box.innerHTML='<strong>लॉगिन जरूरी है।</strong>वीडियो देखने के लिए NS Academy में लॉगिन करें। <a href="./index.html" style="text-decoration:underline">लॉगिन पेज खोलें</a>';
-   return;
-  }
-  loadApprovedVideos();
- });
+ firebase.auth().onAuthStateChanged(()=>{ loadApprovedVideos(); });
 }catch(err){
  const box=document.getElementById('approvedFeed');
  box.className='empty';
