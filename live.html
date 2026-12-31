@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="hi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10134b">
+<title>Live Class | NS Study Academy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080d2d;color:#f7f8ff;font:15px/1.5 Arial,"Noto Sans Devanagari",sans-serif}.top{padding:15px 18px;background:#11194f;border-bottom:1px solid #35458d;display:flex;justify-content:space-between;align-items:center}.top a{color:#fff;text-decoration:none}.wrap{max-width:900px;margin:22px auto;padding:0 14px}.card{background:#111a49;border:1px solid #34458e;border-radius:16px;padding:18px;margin:14px 0}.muted{color:#c2c9ed;font-size:13px}.field{margin:12px 0}label{display:block;margin-bottom:6px;font-weight:700}input{width:100%;padding:12px;border-radius:9px;border:1px solid #5566a8;background:#080f36;color:#fff;font-size:16px}.btn{border:0;border-radius:22px;padding:11px 17px;margin:5px 5px 5px 0;font-weight:800;background:#ffdc35;color:#17152d}.btn.alt{background:#26377f;color:white;border:1px solid #687bd0}.btn:disabled{opacity:.5}.status{white-space:pre-wrap;color:#b8f2c4;margin-top:10px}.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.tile{background:#050713;border:1px solid #46558f;border-radius:12px;min-height:170px;overflow:hidden;display:grid;place-items:center}.tile video{width:100%;max-height:480px;object-fit:contain}.hidden{display:none!important}.tag{display:inline-block;background:#243879;border-radius:20px;padding:4px 10px;font-size:12px;margin:0 5px 5px 0}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="./firebase-config.js"></script></head>
+<body><header class="top"><b>🔴 NS STUDY ACADEMY · LIVE CLASS</b><a href="./videos.html">← वीडियो होम</a></header>
+<main class="wrap">
+<section class="card" id="loginCard"><h2>Live Class में शामिल हों</h2><p class="muted">पहले अपने NS Study Academy Google अकाउंट से लॉगिन करें।</p><button class="btn" id="loginBtn">Google से लॉगिन</button><div class="status" id="loginStatus"></div></section>
+<section class="card hidden" id="roomCard"><h2>Live Class कनेक्शन</h2><p class="muted">Teacher को मंजूरशुदा शिक्षक ID से Host चुनना है। विद्यार्थी Student चुनकर उसी Room Code से जुड़ें।</p>
+<div class="field"><label for="roomCode">Room Code (Teacher से लें)</label><input id="roomCode" maxlength="50" value="ns-class-01" autocomplete="off"></div>
+<button class="btn" id="hostBtn">मैं Teacher हूँ — Live शुरू करें</button><button class="btn alt" id="studentBtn">मैं Student हूँ — Live देखें</button><div class="status" id="roomStatus"></div></section>
+<section class="card hidden" id="liveCard"><div><span class="tag" id="roleTag">Connected</span><span class="tag" id="roomTag"></span></div><h2 id="liveHeading">Live Class</h2><div class="video-grid" id="videoGrid"></div><p class="muted" id="liveHint">कनेक्शन चालू है।</p><button class="btn" id="endBtn">क्लास से बाहर निकलें</button></section>
+</main>
+<script type="module">
+import {Room,RoomEvent,Track} from "https://esm.sh/livekit-client@2.15.6";
+const TOKEN_ENDPOINT="PASTE_CLOUDFLARE_LIVEKIT_WORKER_URL_HERE";
+const $=id=>document.getElementById(id);let auth,currentUser,room;
+function status(id,message){$(id).textContent=message||""}
+function attachTrack(track,label){const box=document.createElement("div");box.className="tile";box.setAttribute("aria-label",label);const el=track.attach();box.appendChild(el);$("videoGrid").appendChild(box);if(track.kind===Track.Kind.Video)el.playsInline=true}
+async function connect(role){
+ const roomName=$("roomCode").value.trim();if(!/^[a-zA-Z0-9_-]{3,50}$/.test(roomName)){status("roomStatus","Room Code 3–50 English अक्षर/अंक/-/_ का होना चाहिए।");return}
+ if(!currentUser){status("roomStatus","पहले Google लॉगिन करें।");return}
+ $("hostBtn").disabled=$("studentBtn").disabled=true;
+ try{
+  if(TOKEN_ENDPOINT.includes("PASTE_CLOUDFLARE"))throw new Error("पहले Cloudflare Worker URL को live.html में सेट करना बाकी है।");
+  const idToken=await currentUser.getIdToken(true);
+  const response=await fetch(TOKEN_ENDPOINT,{method:"POST",headers:{"Authorization":"Bearer "+idToken,"Content-Type":"application/json"},body:JSON.stringify({room:roomName,role})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||"Live token नहीं मिला।");
+  room=new Room({adaptiveStream:true,dynacast:true});
+  room.on(RoomEvent.TrackSubscribed,(track,publication,participant)=>attachTrack(track,participant.identity));
+  room.on(RoomEvent.ParticipantDisconnected,p=>status("liveHint",p.identity+" क्लास से बाहर गए।"));
+  room.on(RoomEvent.Disconnected,()=>{$("liveCard").classList.add("hidden");$("roomCard").classList.remove("hidden");$("videoGrid").replaceChildren()});
+  await room.connect(data.serverUrl,data.token);
+  $("roomCard").classList.add("hidden");$("liveCard").classList.remove("hidden");
+  $("roleTag").textContent=role==="host"?"TEACHER LIVE":"STUDENT VIEW";$("roomTag").textContent="Room: "+roomName;
+  $("liveHeading").textContent=role==="host"?"आपकी Live Class शुरू है":"आप Live Class देख रहे हैं";
+  if(role==="host"){
+   await room.localParticipant.setCameraEnabled(true);await room.localParticipant.setMicrophoneEnabled(true);
+   for(const pub of room.localParticipant.videoTrackPublications.values())if(pub.track)attachTrack(pub.track,"Teacher (आप)");
+   status("liveHint","आप लाइव हैं। विद्यार्थियों को यही Room Code दें।");
+  }else status("liveHint","Teacher के जुड़ने पर वीडियो यहाँ दिखाई देगा।");
+ }catch(e){status("roomStatus",e.message||"कनेक्शन नहीं हो पाया।");if(room){try{await room.disconnect()}catch{}room=null}}
+ finally{$("hostBtn").disabled=$("studentBtn").disabled=false}
+}
+$("hostBtn").onclick=()=>connect("host");$("studentBtn").onclick=()=>connect("student");$("endBtn").onclick=async()=>{if(room){await room.disconnect();room=null}};
+if(!window.NS_FIREBASE_CONFIG)status("loginStatus","Firebase config नहीं मिला।");
+else{if(!firebase.apps.length)firebase.initializeApp(window.NS_FIREBASE_CONFIG);auth=firebase.auth();auth.onAuthStateChanged(user=>{currentUser=user;if(user){$("loginCard").classList.add("hidden");$("roomCard").classList.remove("hidden");status("roomStatus","लॉगिन सफल: "+(user.displayName||"NS विद्यार्थी"))}else{$("loginCard").classList.remove("hidden");$("roomCard").classList.add("hidden")}})}
+$("loginBtn").onclick=async()=>{try{const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await auth.signInWithRedirect(provider)}catch(e){status("loginStatus","लॉगिन नहीं हुआ: "+e.message)}};
+</script></body></html>
