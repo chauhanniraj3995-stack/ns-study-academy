@@ -85,7 +85,7 @@ main{margin-left:238px;padding:74px 24px 60px;min-width:0}.chips{position:fixed;
  
  
 </main>
-<nav class="bottom"><a href="./videos.html"><b>⌂</b>होम</a><a href="#shorts"><b>▣</b>Shorts</a><a href="#" class="create-bottom" onclick="event.preventDefault();openCreateMenu()"><b>＋</b></a><a href="#subscriptions"><b>▤</b>Subscriptions</a><a href="./index.html"><b>📚</b>Academy</a><a href="./channel.html"><b>◉</b>You</a></nav>
+<nav class="bottom"><a href="./videos.html"><b>⌂</b>होम</a><a href="#shorts"><b>▣</b>Shorts</a><a href="#" class="create-bottom" onclick="event.preventDefault();openCreateMenu()"><b>＋</b></a><a href="#subscriptions"><b>▤</b>Subscriptions</a><a href="./index.html"><b>📚</b>Academy</a></nav>
 <div class="create-menu" id="createMenu" onclick="if(event.target===this)closeCreateMenu()"><div class="create-sheet"><button class="create-close" onclick="closeCreateMenu()" aria-label="बंद करें">×</button><h2>NS Study Academy · Create</h2><button class="create-choice" onclick="location.href='./channel.html#videoCard'"><span>▣</span><span>Upload Video<small style="display:block;color:#bbb;font-weight:400">Gallery से वीडियो चुनें और जमा करें</small></span></button><button class="create-choice" onclick="location.href='./live.html'"><span>🔴</span><span>Go Live / Live Class<small style="display:block;color:#bbb;font-weight:400">Live Class शुरू करें</small></span></button><p class="meta">अपलोड किए गए वीडियो Admin की मंजूरी के बाद सार्वजनिक होंगे।</p></div></div><div class="toast" id="toast"></div>
 <script>
 function openCreateMenu(){document.getElementById('createMenu').classList.add('open')}function closeCreateMenu(){document.getElementById('createMenu').classList.remove('open')}
